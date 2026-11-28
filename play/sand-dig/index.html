@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sand Dig: Letter S Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free letter S game for LKG kids: rub the sand to dig up hidden pictures, then put sun, sock, sofa and seahorse in the bucket. Works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/sand-dig/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Sand Dig: Letter S Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free letter S game for LKG kids: rub the sand to dig up hidden pictures, then put sun, sock, sofa and seahorse in the bucket. Works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/sand-dig/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .game-card { position: relative; max-width: 480px; margin: 0 auto 20px; padding: 12px 10px 14px; border-radius: 24px; background: var(--bg, #FDEFF4); text-align: center; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .go { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: rgba(255, 255, 255, .55); }
+    .go[hidden] { display: none; }
+    .tip { margin: 8px 0 0; font-size: 15px; color: #5A6377; }
+    .heard { margin: 4px 0 0; min-height: 30px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .win { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px 14px;
+      border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44, 53, 80, 0.18); }
+    .win[hidden] { display: none; }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win-big { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+    .win-text { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .btn-print { background: var(--green); }
+    .game-help { max-width: 480px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
+    .game-card { --bg: #FFF3D6; }
+    .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.82; border-radius: 18px; overflow: hidden; background: #E9B464 url(beach.webp) center bottom / cover no-repeat; }
+    .mound { position: absolute; width: 23%; aspect-ratio: 1 / 0.86; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+    .mound img { position: absolute; left: 19%; top: 14%; width: 62%; height: 72%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+    .mound canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .35s; }
+    .mound.open canvas { opacity: 0; }
+    .mound.open { cursor: pointer; }
+    .mound.open::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 4%; height: 26%; border-radius: 50%; background: rgba(120, 70, 20, .22); }
+    .mound:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; border-radius: 14px; }
+    .mound.used { visibility: hidden; }
+    .mound.nope::after { content: "✕"; position: absolute; right: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #E5533D; color: #FFFFFF; border: 3px solid #FFFFFF; font-size: 16px; font-weight: 800; line-height: 22px; }
+    .mound.wig { animation: wiggle .45s ease-in-out; }
+    .mound.dig { animation: dig .25s ease-out; }
+    .bucket-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 18px; background: #FFFFFF; }
+    .bucket-bar > img { width: 60px; height: 60px; object-fit: contain; }
+    .seat { width: 54px; height: 54px; border-radius: 50%; background: #FFF8E8; border: 3px dashed #E9C98A; display: flex; align-items: center; justify-content: center; }
+    .seat.full { border: 3px solid #F39A1E; background: #FFFFFF; }
+    .seat img { width: 78%; height: 78%; object-fit: contain; }
+    .fly { position: fixed; z-index: 40; pointer-events: none; transition: left .5s ease-in, top .5s ease-in, width .5s ease-in; }
+    .fly img { width: 100%; }
+    @keyframes dig { 0% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(.94, 1.04); } 100% { transform: translate(-50%, -50%) scale(1); } }
+    @media (max-width: 400px) { .seat { width: 46px; height: 46px; } .bucket-bar > img { width: 50px; height: 50px; } }
+    @media (prefers-reduced-motion: reduce) { .mound, .fly, .mound canvas { animation: none !important; transition: none !important; } }
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Sand Dig","item":"https://vidyaplay.in/play/sand-dig/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Pre-writing</a></li>
+          <li><a href="../../nursery/colours/">Colours</a></li>
+          <li><a href="../../nursery/colouring/">Colouring</a></li>
+          <li><a href="../../nursery/dot-painting/">Dot painting</a></li>
+          <li><a href="../../nursery/cutting/">Cutting</a></li>
+          <li><a href="../../nursery/looking/">Looking and thinking</a></li>
+          <li><a href="../../nursery/diwali/">Festivals: Diwali</a></li>
+          <li><a href="../../festivals/christmas/">Festivals: Christmas</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li class="nav-group">English</li>
+          <li><a class="sub" href="../../lkg/english/">Letters A to Z</a></li>
+          <li><a class="sub" href="../../play/phonics/">Phonics lessons (new)</a></li>
+          <li><a class="sub" href="../../lkg/english/action-words/">Words and vocabulary</a></li>
+          <li><a class="sub" href="../../lkg/english/a-to-z/">A to Z activities</a></li>
+          <li><a class="sub" href="../../lkg/english/a-to-e-revision/">A to E Revision</a></li>
+          <li><a class="sub" href="../../lkg/english/f-to-j-revision/">F to J Revision</a></li>
+          <li class="nav-group">Maths</li>
+          <li><a class="sub" href="../../lkg/maths/">Numbers 1 to 20</a></li>
+          <li class="nav-group">EVS</li>
+          <li><a class="sub" href="../../lkg/evs/">EVS worksheets</a></li>
+          <li class="nav-group">Brain games</li>
+          <li><a class="sub" href="../../lkg/brain-games/">Brain games</a></li>
+          <li class="nav-group">Colouring</li>
+          <li><a class="sub" href="../../lkg/colouring/">Colouring pages</a></li>
+          <li class="nav-group">Festivals</li>
+          <li><a class="sub" href="../../lkg/diwali/">Diwali</a></li>
+          <li><a class="sub" href="../../festivals/christmas/">Christmas</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Sand Dig</span>
+    </nav>
+    <!-- back-to-letter --><p class="back-link"><a class="button btn-download" href="../../lkg/english/letter-s/">&larr; Back to Letter S worksheets</a></p><!--/ back-to-letter -->
+
+    <h1 class="page-title">Sand Dig</h1>
+    <p class="facts">LKG English · Letter S · Ages 3.5 to 5</p>
+
+    <section class="game-card" id="card" aria-label="Sand Dig game">
+      <div class="game-top">
+        <p class="game-ask" id="ask">Rub the sand to find hidden pictures. Tap the ones that start with <span class="orange">S</span>.</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="stage" id="stage" aria-label="The beach">
+        <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
+      </div>
+      <div class="bucket-bar" aria-hidden="true"><img src="bucket.webp" alt="" width="60" height="60"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat"></span></div>
+      <p class="tip" id="tip">Rub or tap a sand heap to dig.</p>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <p class="score-text" id="score" aria-live="polite">0 of 4 in the bucket</p>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">🏖️✨🪣</div>
+        <p class="win-big">Super digging! You found all the S things!</p>
+        <p class="win-text">Sun, sock, sofa and seahorse all start with S.</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-print" href="../../downloads/L-EN-S4_Cross_the_Odd_Ones.pdf" download>Print the Cross the Odd Ones worksheet (PDF)</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 5 minutes. Let your child rub the sand with a finger, then say each picture slowly: sun, sock, sofa, seahorse. Cat, dog and ball do not start with S. Then print the Cross the Odd Ones worksheet.
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // Sand Dig: rub (or tap 3 times) a sand heap to uncover a picture; tap the S pictures to put them in the bucket.
+    var THINGS = [["sun", true, "y_sun", "Yes! Sss, sun!"], ["sock", true, "y_sock", "Yes! Sss, sock!"], ["sofa", true, "y_sofa", "Yes! Sss, sofa!"], ["seahorse", true, "seahorse", "Yes! Seahorse!"],
+                  ["cat", false, "n_cat", "Oh no! Cat starts with c."], ["dog", false, "n_dog", "Oh no! Dog starts with d."], ["ball", false, "n_ball", "Oh no! Ball starts with b."]];
+    var SPOTS = [[15, 50], [38, 46], [62, 50], [85, 46], [26, 80], [50, 78], [74, 80]];
+    var NAMES = ["ins_sand", "y_sun", "y_sock", "y_sofa", "seahorse", "n_cat", "n_dog", "n_ball", "sand_done"];
+    var ASK = "Rub the sand to find hidden pictures. Tap the ones that start with s.";
+
+    var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        if (kind === "click") { tone(900, 1300, 0, 0.08, 0.25); tone(1300, 1600, 0.06, 0.06, 0.18); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+        if (kind === "ding") { tone(880, 1760, 0, 0.25, 0.22); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) { /* no sound: the game still works */ }
+    }
+    var clips = {};
+    NAMES.forEach(function (k) {
+      var a = new Audio(); a.preload = "auto";
+      a.addEventListener("canplaythrough", function () { a._ok = true; }); a.addEventListener("error", function () { a._ok = false; });
+      a.src = "audio/" + k + ".mp3"; clips[k] = a;
+    });
+    function stopClips() { NAMES.forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); }
+    var voice = null;
+    function pickVoice() {
+      if (!window.speechSynthesis) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return v.localService && /^en/i.test(v.lang); })[0] || null;
+    }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var pendingT = [];
+    function later(fn, ms) { pendingT.push(setTimeout(fn, ms)); }
+    function cancelLater() { pendingT.forEach(clearTimeout); pendingT = []; }
+    function speak(text, then) {
+      var done = false; function once() { if (done) return; done = true; if (then) then(); }
+      if (!window.speechSynthesis) { if (then) later(once, 900); return; }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85;
+        if (then) { u.onend = once; later(once, 4200); } window.speechSynthesis.speak(u); } catch (e) { if (then) later(once, 900); }
+    }
+    function say(names, text, then) {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (!soundOn) { if (then) later(then, 900); return; }
+      var list = names.map(function (n) { return clips[n]; });
+      if (list.some(function (c) { return !c || c._ok === false; })) { speak(text, then); return; }
+      var i = 0;
+      (function next() {
+        if (i >= list.length) { if (then) then(); return; }
+        var c = list[i++]; c.currentTime = 0; c.onended = function () { c.onended = null; next(); };
+        var pr = c.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (err && (err.name === "NotAllowedError" || err.name === "NotSupportedError")) { c.onended = null; speak(text, then); } });
+      })();
+    }
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+      if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    });
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.4) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+
+    var stage = document.getElementById("stage"), seats = document.querySelectorAll(".seat");
+    var heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
+    var got = 0, started = false, finished = false, busy = false, items = [], idleT = null, hints = 0, timers = [];
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var sandImg = new Image(); sandImg.src = "beach.webp";
+    function askNow() { say(["ins_sand"], ASK); }
+    document.getElementById("hear").addEventListener("click", askNow);
+    function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function pulse(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, ms); }
+    function armIdle(again) {
+      clearTimeout(idleT); if (!again) hints = 0;
+      idleT = setTimeout(function () {
+        if (!started || finished) return;
+        var left = items.filter(function (i) { return i.ok && !i.used; });
+        if (!busy && left.length && hints < 3) { pulse(left[hints % left.length].el, "wig", 480); hints++; if (hints === 3) askNow(); }
+        armIdle(true);
+      }, 9000);
+    }
+    // ---- sand heap drawn on a canvas; rubbing erases it ----
+    var CW = 200, CH = 172;
+    function drawHeap(c) {
+      var g = c.getContext("2d"); g.clearRect(0, 0, CW, CH); g.save();
+      g.beginPath(); g.moveTo(4, CH - 14);
+      g.bezierCurveTo(14, 40, 60, 6, 100, 6); g.bezierCurveTo(140, 6, 186, 40, 196, CH - 14); g.quadraticCurveTo(100, CH + 6, 4, CH - 14); g.closePath(); g.clip();
+      if (sandImg.complete && sandImg.naturalWidth) { var iw = sandImg.naturalWidth, ih = sandImg.naturalHeight; g.drawImage(sandImg, iw * 0.3, ih * 0.55, iw * 0.2, ih * 0.3, 0, 0, CW, CH); }
+      else { g.fillStyle = "#E6A84E"; g.fillRect(0, 0, CW, CH); }
+      var r = g.createRadialGradient(80, 40, 10, 100, 90, 120); r.addColorStop(0, "rgba(255,240,200,.45)"); r.addColorStop(.6, "rgba(255,220,150,0)"); r.addColorStop(1, "rgba(120,70,20,.45)");
+      g.fillStyle = r; g.fillRect(0, 0, CW, CH); g.restore();
+      g.strokeStyle = "rgba(150,90,30,.35)"; g.lineWidth = 3; g.beginPath(); g.moveTo(4, CH - 14);
+      g.bezierCurveTo(14, 40, 60, 6, 100, 6); g.bezierCurveTo(140, 6, 186, 40, 196, CH - 14); g.stroke();
+      var d = g.getImageData(0, 0, CW, CH).data, n = 0; for (var i = 3; i < d.length; i += 16) if (d[i] > 0) n++; c._full = n;
+    }
+    function left(c) { var d = c.getContext("2d").getImageData(0, 0, CW, CH).data, n = 0; for (var i = 3; i < d.length; i += 16) if (d[i] > 40) n++; return n / c._full; }
+    function erase(c, x, y, r) { var g = c.getContext("2d"); g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore(); }
+    function reveal(it) {
+      if (it.open) return; it.open = true; it.openAt = Date.now(); it.el.classList.add("open"); it.el.setAttribute("aria-label", it.name + ". Tap if it starts with S.");
+      play("ding"); armIdle();
+    }
+    function dig(it, x, y, big) {
+      erase(it.cv, x, y, big ? 46 : 24); it.rubs++;
+      if (big) { it.taps++; pulse(it.el, "dig", 260); play("click"); }
+      if (it.taps >= 3 || (it.rubs % 4 === 0 && left(it.cv) < 0.5)) reveal(it);
+    }
+    function intoBucket(it) {
+      var seat = seats[got], dst = seat.getBoundingClientRect(), src = it.el.querySelector("img").getBoundingClientRect();
+      var fly = document.createElement("div"); fly.className = "fly"; fly.innerHTML = '<img alt="">'; fly.querySelector("img").src = it.name + ".webp";
+      fly.style.left = src.left + "px"; fly.style.top = src.top + "px"; fly.style.width = src.width + "px"; document.body.appendChild(fly);
+      it.used = true; it.el.classList.add("used"); it.el.tabIndex = -1;
+      void fly.offsetWidth; fly.style.left = dst.left + 4 + "px"; fly.style.top = dst.top + 4 + "px"; fly.style.width = dst.width - 8 + "px";
+      setTimeout(function () { fly.remove(); seat.classList.add("full"); seat.innerHTML = '<img alt="">'; seat.querySelector("img").src = it.name + ".webp"; play("click"); }, still ? 0 : 520);
+    }
+    function choose(it) {
+      if (!started || finished || busy || it.used) return;
+      armIdle();
+      if (!it.ok) {
+        it.el.classList.add("nope"); pulse(it.el, "wig", 480); setTimeout(function () { it.el.classList.remove("nope"); }, 1400); play("nope");
+        heard.textContent = it.no; say([it.clip], it.no); return;
+      }
+      busy = true; intoBucket(it); got++; score.textContent = got + " of 4 in the bucket"; heard.textContent = it.no;
+      if (got === 4) {
+        finished = true; clearTimeout(idleT); lock(true);
+        var w = false; function done() { if (w) return; w = true; play("win"); timers.push(setTimeout(function () { win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["sand_done"], "Super digging! You found all the s things!"); }, 500)); }
+        say([it.clip], it.no, done); timers.push(setTimeout(done, 4000)); return;
+      }
+      say([it.clip], it.no); setTimeout(function () { busy = false; }, 650);
+    }
+    function lock(on) { items.forEach(function (i) { if (on) i.el.setAttribute("inert", ""); else i.el.removeAttribute("inert"); }); }
+    function pos(it, e) { var b = it.cv.getBoundingClientRect(); return [(e.clientX - b.left) * CW / b.width, (e.clientY - b.top) * CH / b.height]; }
+    function newGame() {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = [];
+      got = 0; finished = false; busy = false; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 4 in the bucket";
+      seats.forEach(function (s) { s.className = "seat"; s.innerHTML = ""; });
+      items.forEach(function (i) { i.el.remove(); }); items = [];
+            var spots = shuffle(SPOTS.slice());
+      THINGS.forEach(function (t, k) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mound"; b.setAttribute("aria-label", "Sand heap " + (k + 1) + ". Tap to dig.");
+        b.style.left = spots[k][0] + "%"; b.style.top = spots[k][1] + "%";
+        b.innerHTML = '<img alt="" width="120" height="120"><canvas width="' + CW + '" height="' + CH + '"></canvas>'; b.querySelector("img").src = t[0] + ".webp";
+        var it = { name: t[0], ok: t[1], clip: t[2], no: t[3], el: b, cv: b.querySelector("canvas"), open: false, used: false, taps: 0, rubs: 0, down: false, moved: 0 };
+        drawHeap(it.cv);
+        b.addEventListener("pointerdown", function (e) { if (!started || it.open) return; it.down = true; it.moved = 0; var p = pos(it, e); it.sx = p[0]; it.sy = p[1]; });
+        b.addEventListener("pointermove", function (e) { if (!it.down || it.open) return; var p = pos(it, e); it.moved += Math.abs(p[0] - it.sx) + Math.abs(p[1] - it.sy); it.sx = p[0]; it.sy = p[1]; if (it.moved > 6) dig(it, p[0], p[1], false); });
+        ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { b.addEventListener(ev, function () { it.down = false; }); });
+        b.addEventListener("click", function () {
+          if (!started || finished) return;
+          if (!it.open) { if (it.moved > 30) { it.moved = 0; return; } dig(it, 70 + Math.random() * 60, 60 + Math.random() * 50, true); return; }
+          if (Date.now() - it.openAt < 350) return;
+          choose(it);
+        });
+        items.push(it); stage.appendChild(b);
+      });
+      lock(!started);
+      if (started) { armIdle(); askNow(); }
+    }
+    sandImg.onload = function () { items.forEach(function (i) { if (!i.open) drawHeap(i.cv); }); };
+    document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; lock(false); armIdle(); askNow(); top(); if (items[0]) items[0].el.focus({ preventScroll: true }); });
+    document.getElementById("again").addEventListener("click", function () { newGame(); top(); if (items[0]) items[0].el.focus({ preventScroll: true }); });
+    newGame();
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>
