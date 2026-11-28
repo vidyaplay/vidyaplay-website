@@ -52,12 +52,12 @@
     @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
     .game-card { --bg: #FFF3D6; }
     .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.82; border-radius: 18px; overflow: hidden; background: #E9B464 url(beach.webp) center bottom / cover no-repeat; }
-    .mound { position: absolute; width: 23%; aspect-ratio: 1 / 0.86; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
-    .mound img { position: absolute; left: 19%; top: 14%; width: 62%; height: 72%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+    .mound { position: absolute; width: 24%; aspect-ratio: 1 / 0.86; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+    .mound img { position: absolute; left: 8%; top: 4%; width: 84%; height: 90%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
     .mound canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .35s; }
     .mound.open canvas { opacity: 0; }
     .mound.open { cursor: pointer; }
-    .mound.open::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 4%; height: 26%; border-radius: 50%; background: rgba(120, 70, 20, .22); }
+    .mound.open::before { content: ""; position: absolute; left: 4%; right: 4%; top: 2%; bottom: 2%; border-radius: 22px; background: rgba(255, 255, 255, .78); box-shadow: 0 3px 0 rgba(120, 70, 20, .25); }
     .mound:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; border-radius: 14px; }
     .mound.used { visibility: hidden; }
     .mound.nope::after { content: "✕"; position: absolute; right: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #E5533D; color: #FFFFFF; border: 3px solid #FFFFFF; font-size: 16px; font-weight: 800; line-height: 22px; }
@@ -208,10 +208,10 @@
   <script>
   (function () {
     // Sand Dig: rub (or tap 3 times) a sand heap to uncover a picture; tap the S pictures to put them in the bucket.
-    var THINGS = [["sun", true, "y_sun", "Yes! Sss, sun!"], ["sock", true, "y_sock", "Yes! Sss, sock!"], ["sofa", true, "y_sofa", "Yes! Sss, sofa!"], ["seahorse", true, "seahorse", "Yes! Seahorse!"],
+    var THINGS = [["sun", true, "y_sun", "Yes! Sss, sun!"], ["sock", true, "y_sock", "Yes! Sss, sock!"], ["sofa", true, "y_sofa", "Yes! Sss, sofa!"], ["seahorse", true, ["yes", "seahorse"], "Yes! Seahorse!"],
                   ["cat", false, "n_cat", "Oh no! Cat starts with c."], ["dog", false, "n_dog", "Oh no! Dog starts with d."], ["ball", false, "n_ball", "Oh no! Ball starts with b."]];
     var SPOTS = [[15, 50], [38, 46], [62, 50], [85, 46], [26, 80], [50, 78], [74, 80]];
-    var NAMES = ["ins_sand", "y_sun", "y_sock", "y_sofa", "seahorse", "n_cat", "n_dog", "n_ball", "sand_done"];
+    var NAMES = ["yes", "ins_sand", "y_sun", "y_sock", "y_sofa", "seahorse", "n_cat", "n_dog", "n_ball", "sand_done"];
     var ASK = "Rub the sand to find hidden pictures. Tap the ones that start with s.";
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
@@ -330,15 +330,15 @@
       armIdle();
       if (!it.ok) {
         it.el.classList.add("nope"); pulse(it.el, "wig", 480); setTimeout(function () { it.el.classList.remove("nope"); }, 1400); play("nope");
-        heard.textContent = it.no; say([it.clip], it.no); return;
+        heard.textContent = it.no; say([].concat(it.clip), it.no); return;
       }
       busy = true; intoBucket(it); got++; score.textContent = got + " of 4 in the bucket"; heard.textContent = it.no;
       if (got === 4) {
         finished = true; clearTimeout(idleT); lock(true);
         var w = false; function done() { if (w) return; w = true; play("win"); timers.push(setTimeout(function () { win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["sand_done"], "Super digging! You found all the s things!"); }, 500)); }
-        say([it.clip], it.no, done); timers.push(setTimeout(done, 4000)); return;
+        say([].concat(it.clip), it.no, done); timers.push(setTimeout(done, 4000)); return;
       }
-      say([it.clip], it.no); setTimeout(function () { busy = false; }, 650);
+      say([].concat(it.clip), it.no); setTimeout(function () { busy = false; }, 650);
     }
     function lock(on) { items.forEach(function (i) { if (on) i.el.setAttribute("inert", ""); else i.el.removeAttribute("inert"); }); }
     function pos(it, e) { var b = it.cv.getBoundingClientRect(); return [(e.clientX - b.left) * CW / b.width, (e.clientY - b.top) * CH / b.height]; }
@@ -348,7 +348,7 @@
       seats.forEach(function (s) { s.className = "seat"; s.innerHTML = ""; });
       items.forEach(function (i) { i.el.remove(); }); items = [];
             var spots = shuffle(SPOTS.slice());
-      THINGS.forEach(function (t, k) {
+      shuffle(THINGS.slice()).forEach(function (t, k) {
         var b = document.createElement("button"); b.type = "button"; b.className = "mound"; b.setAttribute("aria-label", "Sand heap " + (k + 1) + ". Tap to dig.");
         b.style.left = spots[k][0] + "%"; b.style.top = spots[k][1] + "%";
         b.innerHTML = '<img alt="" width="120" height="120"><canvas width="' + CW + '" height="' + CH + '"></canvas>'; b.querySelector("img").src = t[0] + ".webp";
@@ -359,8 +359,9 @@
         ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { b.addEventListener(ev, function () { it.down = false; }); });
         b.addEventListener("click", function () {
           if (!started || finished) return;
-          if (!it.open) { if (it.moved > 30) { it.moved = 0; return; } dig(it, 70 + Math.random() * 60, 60 + Math.random() * 50, true); return; }
-          if (Date.now() - it.openAt < 350) return;
+          if (it.moved > 30) { it.moved = 0; return; }   // a rub is never a pick (review 28 Nov)
+          if (!it.open) { dig(it, 70 + Math.random() * 60, 60 + Math.random() * 50, true); return; }
+          if (Date.now() - it.openAt < 800) return;
           choose(it);
         });
         items.push(it); stage.appendChild(b);
