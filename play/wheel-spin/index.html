@@ -51,25 +51,27 @@
     .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
     @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
     .game-card { --bg: #E4F4EC; }
-    .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.92; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 55%, #FFFFFF, #CDEBDB); }
+    .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.8; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 55%, #FFFFFF, #CDEBDB); }
     .pointer { position: absolute; left: 50%; top: 2%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid #E5533D; z-index: 3; filter: drop-shadow(0 2px 0 #9E2F22); }
-    .wheel { position: absolute; left: 50%; top: 52%; width: 84%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(0deg); border-radius: 50%; border: 8px solid #13234A;
+    .wheel { position: absolute; left: 50%; top: 53%; width: 76%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(0deg); border-radius: 50%; border: 8px solid #13234A;
       background: conic-gradient(#FFD23F 0 45deg, #7ED3F7 45deg 90deg, #FF9EB5 90deg 135deg, #A8E6A1 135deg 180deg, #FFD23F 180deg 225deg, #7ED3F7 225deg 270deg, #FF9EB5 270deg 315deg, #A8E6A1 315deg 360deg);
       transition: transform 2.6s cubic-bezier(.15, .75, .2, 1); box-shadow: 0 6px 0 rgba(19, 35, 74, .25); }
-    .wheel::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #13234A; border: 5px solid #FFFFFF; }
+    
     .seg { position: absolute; width: 19%; aspect-ratio: 1; transform: translate(-50%, -50%); }
     .seg img { width: 100%; height: 100%; object-fit: contain; }
     .seg.done img { opacity: .25; }
     .seg.done::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; color: #2E9E4F; }
-    .controls { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; }
-    .spin { font-size: 22px; padding: 12px 34px; } .spin:disabled { opacity: .4; cursor: default; }
-    .shown { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; }
-    .shown img { width: 90px; height: 90px; object-fit: contain; }
+    .hub { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); z-index: 4; width: 25%; aspect-ratio: 1; border-radius: 50%; border: 5px solid #FFFFFF;
+      background: #F39A1E; color: #FFFFFF; font: inherit; font-size: clamp(16px, 5vw, 22px); font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #C06D0B; padding: 0; }
+    .hub:disabled { background: #13234A; box-shadow: none; cursor: default; color: transparent; }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; }
+    .shown { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; flex: none; border-radius: 16px; background: #F4FBF6; }
+    .shown img { width: 68px; height: 68px; object-fit: contain; }
     .thumbs { display: flex; gap: 14px; }
-    .thumb { width: 96px; height: 72px; border: 0; border-radius: 18px; font-size: 40px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .thumb { width: 84px; height: 72px; border: 0; border-radius: 18px; font-size: 40px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .thumb.up { background: #DFF5E3; box-shadow: inset 0 -5px 0 #A8DDB3; } .thumb.down { background: #FDE3E0; box-shadow: inset 0 -5px 0 #F2B3AB; }
     .thumb:disabled { opacity: .35; cursor: default; }
-    .thumb:focus-visible, .spin:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
+    .thumb:focus-visible, .hub:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
     .thumb.wig { animation: shake .45s ease-in-out; }
     @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
     @media (prefers-reduced-motion: reduce) { .wheel { transition: none !important; } .thumb { animation: none !important; } }
@@ -168,17 +170,16 @@
 
     <section class="game-card" id="card" aria-label="Wheel Spin game">
       <div class="game-top">
-        <p class="game-ask" id="ask">Spin the wheel! Does it start with <span class="orange">W</span>? Tap 👍 or 👎.</p>
+        <p class="game-ask" id="ask">Spin! Does it start with <span class="orange">W</span>? Tap 👍 or 👎.</p>
         <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
         <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
       </div>
       <div class="stage" id="stage" aria-label="The picture wheel">
-        <div class="pointer"></div><div class="wheel" id="wheel"></div>
+        <div class="pointer"></div><div class="wheel" id="wheel"></div><button class="hub" id="spin" type="button">Spin!</button>
         <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
       </div>
       <div class="controls">
         <div class="shown" id="shown" aria-live="polite"></div>
-        <button class="button btn-play spin" id="spin" type="button">Spin!</button>
         <div class="thumbs"><button class="thumb up" id="yes" type="button" aria-label="Yes, it starts with W" disabled>👍</button><button class="thumb down" id="no" type="button" aria-label="No, it does not start with W" disabled>👎</button></div>
       </div>
       <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
@@ -274,7 +275,7 @@
       soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
       if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
     });
-    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.4) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
 
     var wheel = document.getElementById("wheel"), shown = document.getElementById("shown"), spinB = document.getElementById("spin"), yesB = document.getElementById("yes"), noB = document.getElementById("no");
     var heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
@@ -295,8 +296,7 @@
       var now = ((angle % 360) + 360) % 360, add = ((target - now) % 360 + 360) % 360;
       angle += add + 360 * 3; wheel.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
       after(function () {
-        play("ding"); shown.innerHTML = '<img alt="" width="90" height="90"><span class="score-text"></span>'; shown.querySelector("img").src = s.name + ".webp";
-        shown.querySelector("span").textContent = cap(s.name) + "?"; heard.textContent = cap(s.name) + ". Does it start with w?";
+        play("ding"); shown.innerHTML = '<img alt="" width="68" height="68">'; shown.querySelector("img").src = s.name + ".webp"; heard.textContent = cap(s.name) + ". Does it start with w?";
         setThumbs(true); say([s.name], cap(s.name)); yesB.focus({ preventScroll: true });
       }, still ? 50 : 2700);
     }

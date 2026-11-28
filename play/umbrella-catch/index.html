@@ -273,7 +273,7 @@
       soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
       if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
     });
-    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.4) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
 
     var stage = document.getElementById("stage"), umb = document.getElementById("umb"), jar = document.getElementById("jar");
     var heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");

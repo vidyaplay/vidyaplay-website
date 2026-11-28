@@ -58,7 +58,7 @@
     .house.out { transform: translateX(140%); }
     .house.happy::after { content: "💜"; position: absolute; left: 50%; top: -8%; transform: translateX(-50%); font-size: 30px; animation: pop .6s ease-out; }
     .van { position: absolute; bottom: 4%; left: 4%; width: 36%; transition: left 1.4s ease-in-out; z-index: 2; }
-    .van img { width: 100%; height: auto; display: block; }
+    .van img { width: 100%; height: auto; display: block; transform: scaleX(-1); }   /* her van picture faces left: turn it to face the house */
     .van.drive img { animation: rumble .18s linear infinite; }
     .parcels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; } .parcels > * { min-width: 0; }
     .parcel { position: relative; aspect-ratio: 1 / 0.9; border: 0; border-radius: 16px; cursor: pointer; padding: 14% 12% 8%; -webkit-tap-highlight-color: transparent;
@@ -75,7 +75,7 @@
     .stops span { width: 26px; height: 26px; border-radius: 8px; background: #FFFFFF; border: 2px dashed #B9A6E6; }
     .stops span.full { background: #7B4CC9; border: 2px solid #5B32A6; }
     @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 50% { transform: rotate(7deg); } 75% { transform: rotate(-4deg); } }
-    @keyframes rumble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2%); } }
+    @keyframes rumble { 0%, 100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-2%); } }
     @keyframes pop { from { transform: translate(-50%, 30%) scale(.3); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .van, .van img, .house, .parcel, .fly { animation: none !important; transition: none !important; } }
   </style>
@@ -278,7 +278,7 @@
       soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
       if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
     });
-    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.4) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
 
     var van = document.getElementById("van"), house = document.getElementById("house"), parcels = document.getElementById("parcels"), stops = document.querySelectorAll("#stops span");
     var heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
