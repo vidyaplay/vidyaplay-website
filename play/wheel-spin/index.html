@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wheel Spin: Letter W Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free letter W game for LKG kids: spin the picture wheel and say thumbs up or down: does it start with W? Watch, wolf, worm and more. Works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/wheel-spin/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Wheel Spin: Letter W Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free letter W game for LKG kids: spin the picture wheel and say thumbs up or down: does it start with W? Watch, wolf, worm and more. Works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/wheel-spin/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .game-card { position: relative; max-width: 480px; margin: 0 auto 20px; padding: 12px 10px 14px; border-radius: 24px; background: var(--bg, #FDEFF4); text-align: center; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .go { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: rgba(255, 255, 255, .55); }
+    .go[hidden] { display: none; }
+    .tip { margin: 8px 0 0; font-size: 15px; color: #5A6377; }
+    .heard { margin: 4px 0 0; min-height: 30px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .win { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px 14px;
+      border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44, 53, 80, 0.18); }
+    .win[hidden] { display: none; }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win-big { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+    .win-text { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .btn-print { background: var(--green); }
+    .game-help { max-width: 480px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
+    .game-card { --bg: #E4F4EC; }
+    .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.92; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 55%, #FFFFFF, #CDEBDB); }
+    .pointer { position: absolute; left: 50%; top: 2%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid #E5533D; z-index: 3; filter: drop-shadow(0 2px 0 #9E2F22); }
+    .wheel { position: absolute; left: 50%; top: 52%; width: 84%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(0deg); border-radius: 50%; border: 8px solid #13234A;
+      background: conic-gradient(#FFD23F 0 45deg, #7ED3F7 45deg 90deg, #FF9EB5 90deg 135deg, #A8E6A1 135deg 180deg, #FFD23F 180deg 225deg, #7ED3F7 225deg 270deg, #FF9EB5 270deg 315deg, #A8E6A1 315deg 360deg);
+      transition: transform 2.6s cubic-bezier(.15, .75, .2, 1); box-shadow: 0 6px 0 rgba(19, 35, 74, .25); }
+    .wheel::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #13234A; border: 5px solid #FFFFFF; }
+    .seg { position: absolute; width: 19%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+    .seg img { width: 100%; height: 100%; object-fit: contain; }
+    .seg.done img { opacity: .25; }
+    .seg.done::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; color: #2E9E4F; }
+    .controls { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; }
+    .spin { font-size: 22px; padding: 12px 34px; } .spin:disabled { opacity: .4; cursor: default; }
+    .shown { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; }
+    .shown img { width: 90px; height: 90px; object-fit: contain; }
+    .thumbs { display: flex; gap: 14px; }
+    .thumb { width: 96px; height: 72px; border: 0; border-radius: 18px; font-size: 40px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .thumb.up { background: #DFF5E3; box-shadow: inset 0 -5px 0 #A8DDB3; } .thumb.down { background: #FDE3E0; box-shadow: inset 0 -5px 0 #F2B3AB; }
+    .thumb:disabled { opacity: .35; cursor: default; }
+    .thumb:focus-visible, .spin:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
+    .thumb.wig { animation: shake .45s ease-in-out; }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+    @media (prefers-reduced-motion: reduce) { .wheel { transition: none !important; } .thumb { animation: none !important; } }
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Wheel Spin","item":"https://vidyaplay.in/play/wheel-spin/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Pre-writing</a></li>
+          <li><a href="../../nursery/colours/">Colours</a></li>
+          <li><a href="../../nursery/colouring/">Colouring</a></li>
+          <li><a href="../../nursery/dot-painting/">Dot painting</a></li>
+          <li><a href="../../nursery/cutting/">Cutting</a></li>
+          <li><a href="../../nursery/looking/">Looking and thinking</a></li>
+          <li><a href="../../nursery/diwali/">Festivals: Diwali</a></li>
+          <li><a href="../../festivals/christmas/">Festivals: Christmas</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li class="nav-group">English</li>
+          <li><a class="sub" href="../../lkg/english/">Letters A to Z</a></li>
+          <li><a class="sub" href="../../play/phonics/">Phonics lessons (new)</a></li>
+          <li><a class="sub" href="../../lkg/english/action-words/">Words and vocabulary</a></li>
+          <li><a class="sub" href="../../lkg/english/a-to-z/">A to Z activities</a></li>
+          <li><a class="sub" href="../../lkg/english/a-to-e-revision/">A to E Revision</a></li>
+          <li><a class="sub" href="../../lkg/english/f-to-j-revision/">F to J Revision</a></li>
+          <li class="nav-group">Maths</li>
+          <li><a class="sub" href="../../lkg/maths/">Numbers 1 to 20</a></li>
+          <li class="nav-group">EVS</li>
+          <li><a class="sub" href="../../lkg/evs/">EVS worksheets</a></li>
+          <li class="nav-group">Brain games</li>
+          <li><a class="sub" href="../../lkg/brain-games/">Brain games</a></li>
+          <li class="nav-group">Colouring</li>
+          <li><a class="sub" href="../../lkg/colouring/">Colouring pages</a></li>
+          <li class="nav-group">Festivals</li>
+          <li><a class="sub" href="../../lkg/diwali/">Diwali</a></li>
+          <li><a class="sub" href="../../festivals/christmas/">Christmas</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Wheel Spin</span>
+    </nav>
+    <!-- back-to-letter --><p class="back-link"><a class="button btn-download" href="../../lkg/english/letter-w/">&larr; Back to Letter W worksheets</a></p><!--/ back-to-letter -->
+
+    <h1 class="page-title">Wheel Spin</h1>
+    <p class="facts">LKG English · Letter W · Ages 3.5 to 5</p>
+
+    <section class="game-card" id="card" aria-label="Wheel Spin game">
+      <div class="game-top">
+        <p class="game-ask" id="ask">Spin the wheel! Does it start with <span class="orange">W</span>? Tap 👍 or 👎.</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="stage" id="stage" aria-label="The picture wheel">
+        <div class="pointer"></div><div class="wheel" id="wheel"></div>
+        <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
+      </div>
+      <div class="controls">
+        <div class="shown" id="shown" aria-live="polite"></div>
+        <button class="button btn-play spin" id="spin" type="button">Spin!</button>
+        <div class="thumbs"><button class="thumb up" id="yes" type="button" aria-label="Yes, it starts with W" disabled>👍</button><button class="thumb down" id="no" type="button" aria-label="No, it does not start with W" disabled>👎</button></div>
+      </div>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <p class="score-text" id="score" aria-live="polite">0 of 8 done</p>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">🎡🧙✨</div>
+        <p class="win-big">Wow! You are a W wizard!</p>
+        <p class="win-text">Watch, watermelon, window, wolf and worm start with W. Sun, dog and hen do not.</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-print" href="../../downloads/L-EN-W4_Wolf_or_Worm.pdf" download>Print the Wolf or Worm worksheet (PDF)</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 5 minutes. After each spin, say the picture name slowly and ask: does it start with w? Watch, watermelon, window, wolf and worm do. Sun, dog and hen do not. Then print the Wolf or Worm worksheet.
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // Wheel Spin: 8 pictures on a wheel. Spin, it stops on a picture not done yet; thumbs up if it starts with W, thumbs down if not.
+    var ITEMS = [["watch", true], ["watermelon", true], ["window", true], ["wolf", true], ["worm", true], ["sun", false], ["dog", false], ["hen", false]];
+    var NAMES = ["ins_wheel", "watch", "watermelon", "window", "wolf", "worm", "sun", "dog", "hen", "yes_w", "no_w", "try_again", "w_win"];
+    var ASK = "Spin the wheel! Does it start with w? Tap thumbs up or thumbs down.";
+
+    var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        if (kind === "click") { tone(900, 1300, 0, 0.08, 0.25); tone(1300, 1600, 0.06, 0.06, 0.18); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+        if (kind === "ding") { tone(880, 1760, 0, 0.25, 0.22); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) { /* no sound: the game still works */ }
+    }
+    var clips = {};
+    NAMES.forEach(function (k) {
+      var a = new Audio(); a.preload = "auto";
+      a.addEventListener("canplaythrough", function () { a._ok = true; }); a.addEventListener("error", function () { a._ok = false; });
+      a.src = "audio/" + k + ".mp3"; clips[k] = a;
+    });
+    function stopClips() { NAMES.forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); }
+    var voice = null;
+    function pickVoice() {
+      if (!window.speechSynthesis) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return v.localService && /^en/i.test(v.lang); })[0] || null;
+    }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var pendingT = [];
+    function later(fn, ms) { pendingT.push(setTimeout(fn, ms)); }
+    function cancelLater() { pendingT.forEach(clearTimeout); pendingT = []; }
+    function speak(text, then) {
+      var done = false; function once() { if (done) return; done = true; if (then) then(); }
+      if (!window.speechSynthesis) { if (then) later(once, 900); return; }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85;
+        if (then) { u.onend = once; later(once, 4200); } window.speechSynthesis.speak(u); } catch (e) { if (then) later(once, 900); }
+    }
+    function say(names, text, then) {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (!soundOn) { if (then) later(then, 900); return; }
+      var list = names.map(function (n) { return clips[n]; });
+      if (list.some(function (c) { return !c || c._ok === false; })) { speak(text, then); return; }
+      var i = 0;
+      (function next() {
+        if (i >= list.length) { if (then) then(); return; }
+        var c = list[i++]; c.currentTime = 0; c.onended = function () { c.onended = null; next(); };
+        var pr = c.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (err && (err.name === "NotAllowedError" || err.name === "NotSupportedError")) { c.onended = null; speak(text, then); } });
+      })();
+    }
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+      if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    });
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.4) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+
+    var wheel = document.getElementById("wheel"), shown = document.getElementById("shown"), spinB = document.getElementById("spin"), yesB = document.getElementById("yes"), noB = document.getElementById("no");
+    var heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
+    var order = [], segs = [], cur = null, done = 0, angle = 0, started = false, finished = false, timers = [];
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function askNow() { say(["ins_wheel"], ASK); }
+    document.getElementById("hear").addEventListener("click", askNow);
+    function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+    function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function after(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function pulse(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, ms); }
+    function setThumbs(on) { yesB.disabled = !on; noB.disabled = !on; spinB.disabled = on || finished; }
+    function spin() {
+      if (!started || finished || cur) return;
+      var left = segs.filter(function (s) { return !s.done; }), s = left[Math.floor(Math.random() * left.length)];
+      cur = s; spinB.disabled = true; shown.innerHTML = ""; heard.innerHTML = "&nbsp;"; play("click");
+      var target = -(22.5 + 45 * s.i);            // that segment under the pointer at the top
+      var now = ((angle % 360) + 360) % 360, add = ((target - now) % 360 + 360) % 360;
+      angle += add + 360 * 3; wheel.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
+      after(function () {
+        play("ding"); shown.innerHTML = '<img alt="" width="90" height="90"><span class="score-text"></span>'; shown.querySelector("img").src = s.name + ".webp";
+        shown.querySelector("span").textContent = cap(s.name) + "?"; heard.textContent = cap(s.name) + ". Does it start with w?";
+        setThumbs(true); say([s.name], cap(s.name)); yesB.focus({ preventScroll: true });
+      }, still ? 50 : 2700);
+    }
+    function answer(saysYes, btn) {
+      if (!cur) return;
+      if (saysYes !== cur.ok) { pulse(btn, "wig", 480); play("nope"); heard.textContent = "Try again! Say it slowly: " + cur.name + "."; say(["try_again", cur.name], "Try again! " + cur.name); return; }
+      var s = cur; cur = null; setThumbs(false); spinB.disabled = true; s.done = true; s.el.classList.add("done"); done++; score.textContent = done + " of 8 done"; play("ding");
+      var t = s.ok ? "Yes! " + cap(s.name) + " starts with w." : "No. " + cap(s.name) + " does not start with w.";
+      heard.textContent = t;
+      var moved = false;
+      function next() {
+        if (moved) return; moved = true;
+        if (done === 8) { finished = true; play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["w_win"], "Wow! You are a W wizard!"); return; }
+        spinB.disabled = false; spinB.focus({ preventScroll: true });
+      }
+      say([s.ok ? "yes_w" : "no_w"], s.ok ? "Yes! It starts with w." : "No. It does not start with w.", function () { later(next, 300); }); after(next, 3200);
+    }
+    yesB.addEventListener("click", function () { answer(true, yesB); });
+    noB.addEventListener("click", function () { answer(false, noB); });
+    spinB.addEventListener("click", spin);
+    function newGame() {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = [];
+      done = 0; finished = false; cur = null; win.hidden = true; heard.innerHTML = "&nbsp;"; shown.innerHTML = ""; score.textContent = "0 of 8 done";
+      wheel.innerHTML = ""; segs = [];
+      shuffle(ITEMS.slice()).forEach(function (it, i) {
+        var a = (22.5 + 45 * i) * Math.PI / 180, d = document.createElement("div"); d.className = "seg";
+        d.style.left = 50 + 33 * Math.sin(a) + "%"; d.style.top = 50 - 33 * Math.cos(a) + "%"; d.style.transform = "translate(-50%, -50%) rotate(" + (22.5 + 45 * i) + "deg)";
+        d.innerHTML = '<img alt="" width="80" height="80">'; d.querySelector("img").src = it[0] + ".webp"; wheel.appendChild(d);
+        segs.push({ name: it[0], ok: it[1], i: i, el: d, done: false });
+      });
+      setThumbs(false); spinB.disabled = !started;
+      if (started) askNow();
+    }
+    document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; spinB.disabled = false; askNow(); top(); spinB.focus({ preventScroll: true }); });
+    document.getElementById("again").addEventListener("click", function () { newGame(); top(); spinB.focus({ preventScroll: true }); });
+    newGame();
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>
