@@ -170,7 +170,7 @@
 
     <section class="game-card" id="card" aria-label="Wheel Spin game">
       <div class="game-top">
-        <p class="game-ask" id="ask">Spin! Does it start with <span class="orange">W</span>? Tap 👍 or 👎.</p>
+        <p class="game-ask" id="ask">Spin the wheel! Does it start with <span class="orange">W</span>? Tap 👍 or 👎.</p>
         <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
         <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
       </div>
@@ -187,7 +187,7 @@
       <div class="win" id="win" hidden>
         <div class="win-icons" aria-hidden="true">🎡🧙✨</div>
         <p class="win-big">Wow! You are a W wizard!</p>
-        <p class="win-text">Watch, watermelon, window, wolf and worm start with W. Sun, dog and hen do not.</p>
+        <p class="win-text">Watch, watermelon, window, wolf and worm start with W. Sun, cat and hen do not.</p>
         <button class="button btn-play" id="again" type="button">Play again</button>
       </div>
     </section>
@@ -200,7 +200,7 @@
     </div>
 
     <p class="parent-note">
-      <strong>For parents:</strong> play together for about 5 minutes. After each spin, say the picture name slowly and ask: does it start with w? Watch, watermelon, window, wolf and worm do. Sun, dog and hen do not. Then print the Wolf or Worm worksheet.
+      <strong>For parents:</strong> play together for about 5 minutes. After each spin, say the picture name slowly and ask: does it start with w? Watch, watermelon, window, wolf and worm do. Sun, cat and hen do not. Then print the Wolf or Worm worksheet.
     </p>
 
   </main>
@@ -213,8 +213,8 @@
   <script>
   (function () {
     // Wheel Spin: 8 pictures on a wheel. Spin, it stops on a picture not done yet; thumbs up if it starts with W, thumbs down if not.
-    var ITEMS = [["watch", true], ["watermelon", true], ["window", true], ["wolf", true], ["worm", true], ["sun", false], ["dog", false], ["hen", false]];
-    var NAMES = ["ins_wheel", "watch", "watermelon", "window", "wolf", "worm", "sun", "dog", "hen", "yes_w", "no_w", "try_again", "w_win"];
+    var ITEMS = [["watch", true], ["watermelon", true], ["window", true], ["wolf", true], ["worm", true], ["sun", false], ["cat", false], ["hen", false]];
+    var NAMES = ["ins_wheel", "watch", "watermelon", "window", "wolf", "worm", "sun", "cat", "hen", "yes_w", "no_w", "try_again", "w_win"];
     var ASK = "Spin the wheel! Does it start with w? Tap thumbs up or thumbs down.";
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
@@ -302,9 +302,9 @@
     }
     function answer(saysYes, btn) {
       if (!cur) return;
-      if (saysYes !== cur.ok) { pulse(btn, "wig", 480); play("nope"); heard.textContent = "Try again! Say it slowly: " + cur.name + "."; say(["try_again", cur.name], "Try again! " + cur.name); return; }
+      if (saysYes !== cur.ok) { pulse(btn, "wig", 480); play("nope"); heard.textContent = "Try again! " + cap(cur.name) + "."; say(["try_again", cur.name], "Try again! " + cur.name); return; }
       var s = cur; cur = null; setThumbs(false); spinB.disabled = true; s.done = true; s.el.classList.add("done"); done++; score.textContent = done + " of 8 done"; play("ding");
-      var t = s.ok ? "Yes! " + cap(s.name) + " starts with w." : "No. " + cap(s.name) + " does not start with w.";
+      var t = s.ok ? "Yes! It starts with w." : "No. It does not start with w.";
       heard.textContent = t;
       var moved = false;
       function next() {

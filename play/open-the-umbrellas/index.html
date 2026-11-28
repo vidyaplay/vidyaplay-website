@@ -306,7 +306,7 @@
           after(function () { win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["open_win"], "Hooray! All the U umbrellas are open!"); }, 1000); }
         say(["u_umbrella"], "U, u, umbrella!", function () { later(done, 200); }); after(done, 3000); return;
       }
-      say(["u_umbrella"], "U, u, umbrella!"); setTimeout(function () { busy = false; }, 600);
+      say(["u_umbrella"], "U, u, umbrella!"); setTimeout(function () { busy = false; }, 250);
     }
     function newGame() {
       cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
