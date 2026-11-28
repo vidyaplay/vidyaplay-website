@@ -35,7 +35,7 @@
     .game-ask { margin: 0; font-size: 20px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
     .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
     .meadow { display: block; width: 100%; height: auto; touch-action: manipulation; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 8px 6px 8px; perspective: 700px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 8px 6px 8px; perspective: 700px; } .grid > * { min-width: 0; }
     .card-btn { position: relative; width: 100%; aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .card-in { position: absolute; inset: 0; transition: transform 0.45s; transform-style: preserve-3d; }
     .card-btn.open .card-in, .card-btn.matched .card-in { transform: rotateY(180deg); }

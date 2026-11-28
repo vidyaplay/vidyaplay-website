@@ -46,7 +46,7 @@
     .stack { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; margin-top: 2px; min-height: 86px; }
     .stack img { width: 40px; height: 40px; object-fit: contain; pointer-events: none; animation: pop 0.35s ease-out; }
     .bin.yes { animation: bounce 0.5s ease-in-out; } .bin.no { animation: shake 0.5s ease-in-out; }
-    .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding: 10px 8px; background: #FFFFFF; border-radius: 18px; }
+    .tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 10px 8px; background: #FFFFFF; border-radius: 18px; } .tray > * { min-width: 0; }
     .food { position: relative; width: 100%; aspect-ratio: 1 / 1; padding: 8px; border: 4px solid #2C3550; border-radius: 20px; background: #FFFFFF;
       cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
     .food img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }

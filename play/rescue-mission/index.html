@@ -42,7 +42,7 @@
     .scene span { flex: 1; font-size: 24px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
     .say-word { margin: 4px 0; min-height: 28px; font-size: 20px; font-weight: 800; color: var(--navy); }
     .say-word .no { color: #C0392B; }
-    .helpers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .helpers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .helpers > * { min-width: 0; }
     .helper { position: relative; border: 4px solid #FFFFFF; border-radius: 18px; background: #FFFFFF; padding: 6px 4px 4px; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; min-height: 44px; }
     .helper img { width: 100%; aspect-ratio: 1.2; object-fit: contain; pointer-events: none; }
     .helper b { display: block; font-size: 15px; color: var(--navy); }

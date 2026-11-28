@@ -43,7 +43,7 @@
     .tray .it b { position: absolute; top: -4px; right: -2px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px;
       background: var(--navy); color: #FFFFFF; font-size: 15px; line-height: 24px; font-weight: 800; animation: pop 0.3s ease-out; }
     .tray.happy { animation: pop 0.45s ease-out; border-color: var(--green); }
-    .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 2px 0; }
+    .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 2px 0; } .nums > * { min-width: 0; }
     .num { min-height: 84px; border: 3px solid #D9E1F0; border-radius: 22px; background: #FFFFFF; cursor: pointer;
       font-family: inherit; font-size: 46px; font-weight: 800; line-height: 1; color: var(--navy); touch-action: manipulation; }
     .num:focus-visible { outline: 4px solid var(--blue); outline-offset: 2px; }

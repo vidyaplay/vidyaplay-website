@@ -42,7 +42,7 @@
     .lion-wrap.chomp img { animation: chomp 0.5s ease-in-out; }
     .lion-wrap.no img { animation: shake 0.5s ease-in-out; }
     .lion-wrap.full img { animation: dance 0.8s ease-in-out infinite; }
-    .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 8px; background: linear-gradient(#C8E6C9, #E8F5E9); border-radius: 18px; }
+    .tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 8px; background: linear-gradient(#C8E6C9, #E8F5E9); border-radius: 18px; } .tray > * { min-width: 0; }
     .food { position: relative; width: 100%; aspect-ratio: 1 / 1; padding: 8px; border: 4px solid #2C3550; border-radius: 20px; background: #FFFFFF;
       cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
     .food img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }

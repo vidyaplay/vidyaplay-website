@@ -63,7 +63,7 @@
       border: 6px solid #2C3550; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .5s; z-index: 3; }
     .oven::after { content: ""; width: 74%; height: 56%; border-radius: 10px; background: radial-gradient(#FFB347, #E5533D); animation: glow .8s ease-in-out infinite alternate; }
     .oven.on { opacity: 1; }
-    .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; }
+    .tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; } .tray > * { min-width: 0; }
     .food { position: relative; aspect-ratio: 1; border: 3px solid #F3D9B0; border-radius: 16px; background: #FFFDF8; padding: 8%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .food img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
     .food:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }

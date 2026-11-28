@@ -71,7 +71,7 @@
     .seat img { width: 78%; height: 78%; object-fit: contain; }
     .count { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 4; font-size: 96px; font-weight: 800; color: #FFD23F; text-shadow: 0 4px 0 #E5533D; pointer-events: none; }
     .count:empty { display: none; }
-    .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; }
+    .tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; padding: 10px; border-radius: 18px; background: #FFFFFF; } .tray > * { min-width: 0; }
     .food { position: relative; aspect-ratio: 1; border: 3px solid #CBD5F5; border-radius: 16px; background: #FBFCFF; padding: 8%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .food img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
     .food:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }

@@ -47,7 +47,7 @@
     .bead .let { font-size: clamp(30px, 9vw, 46px); font-weight: 800; line-height: 1; color: var(--navy); }
     .on-string .bead { border-width: 3px; padding: 8%; cursor: default; box-shadow: 0 2px 0 rgba(44, 53, 80, .25); }
     .on-string .bead .let { font-size: clamp(14px, 4vw, 22px); }
-    .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; }
+    .tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; } .tray > * { min-width: 0; }
     .tray .bead:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
     .bead.used { visibility: hidden; }
     .bead.nope::after { content: "✕"; position: absolute; right: -6px; top: -6px; width: 28px; height: 28px; border-radius: 50%;
