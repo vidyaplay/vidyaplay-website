@@ -60,8 +60,8 @@
     .game-card { --bg: #FFF3D6; }
     .stage { background: linear-gradient(#BFE6FF, #E9F7FF); padding: 112px 8px 10px; }
     .rail { position: absolute; left: 0; right: 0; top: 8px; height: 12px; background: #8A5A2B; }
-    .string { position: absolute; z-index: 5; top: 18px; width: 3px; margin-left: -1.5px; height: 24px; background: #13234A; transition: left .35s ease, height .45s ease-in; pointer-events: none; }
-    .yo { position: absolute; z-index: 6; top: 36px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; border: 6px solid #B3261E; background: radial-gradient(circle, #FFD23F 0 9px, #1E5BB8 10px 15px, #E5533D 16px); transition: left .35s ease, top .45s ease-in, transform .45s linear; pointer-events: none; }
+    .string { position: absolute; z-index: 5; top: 18px; width: 3px; margin-left: -1.5px; height: 24px; background: #13234A; transition: left .18s ease, height .26s ease-in; pointer-events: none; }
+    .yo { position: absolute; z-index: 6; top: 36px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; border: 6px solid #B3261E; background: radial-gradient(circle, #FFD23F 0 9px, #1E5BB8 10px 15px, #E5533D 16px); transition: left .18s ease, top .26s ease-in, transform .26s linear; pointer-events: none; }
     .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .board > * { min-width: 0; }
     .pic { position: relative; aspect-ratio: 1 / 1.05; border: 0; border-radius: 16px; padding: 8%; cursor: pointer; background: #FFFFFF; box-shadow: 0 5px 0 #A9CBE3; -webkit-tap-highlight-color: transparent; }
     .pic img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
@@ -194,7 +194,7 @@
     </div>
 
     <p class="parent-note">
-      <strong>For parents:</strong> play together for about 5 minutes. Say each picture slowly and listen to the start: yak, yarn, yo-yo. Cat, ball, sun and fish do not start with y. Then print the yarn and yo-yo worksheet.
+      <strong>For parents:</strong> play together for about 5 minutes. Say each picture slowly and listen to the start: yak (a big hairy animal), yarn (wool), yo-yo. Cat, ball, sun and fish do not start with y. Then print the yarn and yo-yo worksheet.
     </p>
 
   </main>
@@ -276,29 +276,32 @@
       if (busy || finished || el.classList.contains("got")) return; busy = true; armIdle(); play("click");
       var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - s.left + r.width / 2, y = r.top - s.top - 6;
       place(x, 36, 0);
-      after(function () { place(x, y, 720); }, still ? 0 : 360);
+      after(function () { place(x, y, 720); }, still ? 0 : 180);
       after(function () {
         pulse(el);
         if (ok) { el.classList.add("got"); play("ding"); addStar(name); say([name, "yes"], label(name) + "! Yes!"); if (found === 3) finish(); }
         else { el.classList.add("nope"); wrong(name); after(function () { el.classList.remove("nope"); }, 1600); }
         place(x, 36, 0); busy = false; armIdle();
-      }, still ? 20 : 880);
+      }, still ? 20 : 470);
     }
     function hint() { var g = board.querySelector('[data-ok="1"]:not(.got)'); if (g) pulse(g); }
     function setup() {
       board.innerHTML = "";
       shuffle(["yak", "yarn", "yoyo"].concat(shuffle(["cat", "ball", "sun", "fish"]).slice(0, 3))).forEach(function (n) {
-        var ok = n.charAt(0) === "y", el = document.createElement("button"); el.type = "button"; el.className = "pic"; el.dataset.ok = ok ? "1" : "0"; el.setAttribute("aria-label", label(n));
+        var ok = n.charAt(0) === "y", el = document.createElement("button"); el.type = "button"; el.className = "pic"; el.dataset.ok = ok ? "1" : "0"; el.setAttribute("aria-label", label(n)); el.dataset.name = n;
         el.innerHTML = '<img alt="" width="160" height="160">'; el.querySelector("img").src = n + ".webp";
         el.addEventListener("click", function () { drop(el, n, ok); }); board.appendChild(el);
       });
       place(stage.clientWidth / 2, 36, 0);
+      afterAsk = function () { var pics = board.querySelectorAll(".pic"), i = 0, r = run;
+        (function next() { if (r !== run || i >= pics.length || finished) return; var el = pics[i++], n = el.dataset.name; pulse(el); say([n], label(n), function () { later(next, 250); }); })(); };
     }
 
     var board = document.getElementById("board"), heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
     var stars = document.querySelectorAll("#stars span"), found = 0, started = false, finished = false, busy = true, timers = [], idleT = null, run = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function askNow() { say([INS], ASK); }
+    var afterAsk = null;
+    function askNow() { say([INS], ASK, afterAsk); }
     document.getElementById("hear").addEventListener("click", askNow);
     function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
     function label(w) { return w === "yoyo" ? "Yo-yo" : cap(w); }
@@ -315,7 +318,7 @@
     function newGame() {
       run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
       found = 0; finished = false; busy = !started; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 3 found"; stars.forEach(function (s) { s.className = ""; });
-      setup(); if (started) { askNow(); armIdle(); }
+      setup(); if (started) { askNow(); armIdle(); var f = board.querySelector("button:not([disabled])"); if (f) f.focus({ preventScroll: true }); }
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });

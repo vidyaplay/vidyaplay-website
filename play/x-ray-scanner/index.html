@@ -196,7 +196,7 @@
     </div>
 
     <p class="parent-note">
-      <strong>For parents:</strong> play together for about 5 minutes. Say each picture slowly and listen to the END sound: bo-x, fo-x, si-x. Cat, dog, sun and hen do not end with x. Then print the letter X worksheet.
+      <strong>For parents:</strong> play together for about 5 minutes. Say each picture slowly and listen to the END sound: bo-x, fo-x, si-x. Fish, dog, sun and hen do not end with x. Then print the letter X worksheet.
     </p>
 
   </main>
@@ -209,7 +209,7 @@
   <script>
   (function () {
     // X-Ray Scanner: scan a box (drag the lens or tap), hear the picture, tap it again if it ENDS with x.
-    var NAMES = ["ins_xray", "box", "fox", "six", "cat", "dog", "sun", "hen", "yes", "not_x", "x_win"];
+    var NAMES = ["ins_xray", "box", "fox", "six", "fish", "dog", "sun", "hen", "yes", "not_x", "x_win"];
     var INS = "ins_xray", ASK = "Slide the scanner over a box. Tap the pictures that end with x.", NOT = "not_x", NOTTEXT = "That does not end with x.", WIN = "x_win", WINTEXT = "Super scanning! You found them all.";
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
@@ -272,13 +272,13 @@
     });
     function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
 
-    var lens = document.getElementById("lens"), stage = document.getElementById("stage"), cases = [], current = null, dragging = false;
+    var lens = document.getElementById("lens"), stage = document.getElementById("stage"), cases = [], current = null, dragging = false, scannedAt = 0, downX = 0, downY = 0;
     function centre(el) { var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - s.left + r.width / 2, r.top - s.top + r.height / 2]; }
     function moveLens(x, y) { lens.style.left = x + "px"; lens.style.top = y + "px"; }
     function scan(c) {
       if (c === current || c.el.classList.contains("got")) return;
       if (current) current.el.classList.remove("seen");
-      current = c; c.el.classList.add("seen"); c.el.setAttribute("aria-label", c.name + ", tap to choose"); play("click"); heard.textContent = label(c.name); say([c.name], label(c.name)); armIdle();
+      current = c; scannedAt = Date.now(); c.el.classList.add("seen"); c.el.setAttribute("aria-label", c.name + ", tap to choose"); play("click"); heard.textContent = label(c.name); say([c.name], label(c.name)); armIdle();
     }
     function choose(c) {
       if (c.ok) { c.el.classList.remove("seen"); c.el.classList.add("got"); current = null; play("ding"); addStar(c.name); say([c.name, "yes"], label(c.name) + "! Yes!"); if (found === 3) finish(); armIdle(); }
@@ -286,19 +286,20 @@
     }
     function tap(c) {
       if (busy || finished || c.el.classList.contains("got")) return;
-      if (current !== c) { var p = centre(c.el); moveLens(p[0] + c.el.offsetWidth * .3, p[1] + c.el.offsetHeight * .22); scan(c); } else choose(c);
+      if (current !== c) { var p = centre(c.el); moveLens(p[0] + c.el.offsetWidth * .3, p[1] + c.el.offsetHeight * .22); scan(c); } else if (Date.now() - scannedAt > 700) choose(c);
     }
-    lens.addEventListener("pointerdown", function (e) { if (busy || finished) return; dragging = true; lens.classList.add("drag"); lens.setPointerCapture(e.pointerId); e.preventDefault(); });
+    lens.addEventListener("pointerdown", function (e) { if (busy || finished) return; dragging = true; downX = e.clientX; downY = e.clientY; lens.classList.add("drag"); lens.setPointerCapture(e.pointerId); e.preventDefault(); });
     lens.addEventListener("pointermove", function (e) {
       if (!dragging) return; var s = stage.getBoundingClientRect(), x = Math.max(0, Math.min(s.width, e.clientX - s.left)), y = Math.max(0, Math.min(s.height, e.clientY - s.top)); moveLens(x, y);
       cases.forEach(function (c) { var r = c.el.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) scan(c); });
     });
-    function drop() { dragging = false; lens.classList.remove("drag"); if (current) { var p = centre(current.el); moveLens(p[0] + current.el.offsetWidth * .3, p[1] + current.el.offsetHeight * .22); } }
+    function drop(e) { if (dragging && e && e.type === "pointerup" && Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) < 8 && current) { dragging = false; lens.classList.remove("drag"); tap(current); return; }
+      dragging = false; lens.classList.remove("drag"); if (current) { var p = centre(current.el); moveLens(p[0] + current.el.offsetWidth * .3, p[1] + current.el.offsetHeight * .22); } }
     lens.addEventListener("pointerup", drop); lens.addEventListener("pointercancel", drop);
     function hint() { var c = cases.filter(function (k) { return k.ok && !k.el.classList.contains("got"); })[0]; if (c) pulse(c.el); }
     function setup() {
       board.innerHTML = ""; current = null; dragging = false;
-      var list = shuffle(["box", "fox", "six"].concat(shuffle(["cat", "dog", "sun", "hen"]).slice(0, 3)));
+      var list = shuffle(["box", "fox", "six"].concat(shuffle(["fish", "dog", "sun", "hen"]).slice(0, 3)));
       cases = list.map(function (n, i) {
         var el = document.createElement("button"); el.type = "button"; el.className = "case"; el.dataset.ok = /x$/.test(n) ? "1" : "0"; el.setAttribute("aria-label", "Closed box " + (i + 1));
         el.innerHTML = '<span class="q">?</span><img alt="" width="160" height="160">'; el.querySelector("img").src = n + ".webp";
@@ -310,7 +311,8 @@
     var board = document.getElementById("board"), heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
     var stars = document.querySelectorAll("#stars span"), found = 0, started = false, finished = false, busy = true, timers = [], idleT = null, run = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function askNow() { say([INS], ASK); }
+    var afterAsk = null;
+    function askNow() { say([INS], ASK, afterAsk); }
     document.getElementById("hear").addEventListener("click", askNow);
     function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
     function label(w) { return w === "yoyo" ? "Yo-yo" : cap(w); }
@@ -327,7 +329,7 @@
     function newGame() {
       run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
       found = 0; finished = false; busy = !started; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 3 found"; stars.forEach(function (s) { s.className = ""; });
-      setup(); if (started) { askNow(); armIdle(); }
+      setup(); if (started) { askNow(); armIdle(); var f = board.querySelector("button:not([disabled])"); if (f) f.focus({ preventScroll: true }); }
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });

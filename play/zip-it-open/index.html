@@ -71,6 +71,8 @@
     .pull::before { content: ""; position: absolute; left: 13px; top: 6px; width: 30px; height: 24px; border-radius: 8px; background: #C9D1DC; border: 3px solid #13234A; }
     .pull::after { content: "▼"; position: absolute; left: 16px; top: 32px; width: 18px; height: 30px; border-radius: 12px; background: #FFD23F; border: 3px solid #13234A; color: #13234A; font-size: 13px; line-height: 30px; }
     .bag.open .flap, .bag.open .pull { display: none; }
+    .bag:not(.open) { cursor: pointer; touch-action: none; } .bag:not(.open) .item { pointer-events: none; }
+    .pull.nudge { animation: nudge .6s ease-in-out; } @keyframes nudge { 0%, 100% { transform: translate(-50%, -20%); } 50% { transform: translate(-50%, 10%); } }
     .bag.got { box-shadow: 0 0 0 6px #2E9E4F; background: #E4F8E6; }
     .bag.got::after { content: "✓"; position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 21px; font-weight: 800; line-height: 32px; }
     .bag.dim { opacity: .45; }
@@ -180,7 +182,7 @@
         <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
       </div>
       <div class="stars" id="stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
-      <p class="tip" id="tip">Open both zips. Then tap the picture that starts with Z.</p>
+      <p class="tip" id="tip">Tap or pull a zip to open the bag. Then tap the picture that starts with Z.</p>
       <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
       <p class="score-text" id="score" aria-live="polite">0 of 3 found</p>
       <div class="win" id="win" hidden>
@@ -278,7 +280,7 @@
     var rounds = [], bags = [];
     function setP(b, p) { b.p = p; b.el.style.setProperty("--p", (p * 100) + "%"); b.el.style.setProperty("--w", Math.min(100, p * 130) + "%"); }
     function opened(b) {
-      if (b.open) return; b.open = true; setP(b, 1); b.el.classList.add("open"); b.item.disabled = false; b.item.setAttribute("aria-label", label(b.name)); play("click"); heard.textContent = label(b.name); say([b.name], label(b.name)); armIdle();
+      if (b.open) return; b.open = true; setP(b, 1); b.el.classList.add("open"); b.item.disabled = false; b.item.setAttribute("aria-label", label(b.name)); b.item.focus({ preventScroll: true }); play("click"); heard.textContent = label(b.name); say([b.name], label(b.name)); armIdle();
     }
     function slide(b) {   // a tap on the zip opens it smoothly
       if (busy || finished || b.open || b.sliding) return; b.sliding = true;
@@ -290,17 +292,17 @@
       if (!b.ok) { pulse(b.el); wrong(b.name); return; }
       busy = true; b.el.classList.add("got"); bags.forEach(function (o) { if (o !== b) o.el.classList.add("dim"); }); play("ding"); addStar(b.name); say([b.name, "yes"], label(b.name) + "! Yes!");
       if (found === 3) { finish(); return; }
-      after(function () { heard.innerHTML = "&nbsp;"; round(); busy = false; armIdle(); }, 2200);
+      after(function () { heard.innerHTML = "&nbsp;"; round(); busy = false; armIdle(); var f = board.querySelector(".pull"); if (f) f.focus({ preventScroll: true }); }, 2200);
     }
     function makeBag(name, ok, colour) {
       var el = document.createElement("div"); el.className = "bag"; el.style.setProperty("--c", colour); el.dataset.ok = ok ? "1" : "0";
       el.innerHTML = '<button class="item" type="button" disabled aria-label="Zipped bag"><img alt="" width="200" height="200"></button><div class="flap l"></div><div class="flap r"></div><button class="pull" type="button" aria-label="Open the zip"></button>';
       el.querySelector("img").src = name + ".webp"; var b = { el: el, name: name, ok: ok, open: false, sliding: false, item: el.querySelector(".item") }, pull = el.querySelector(".pull"), startY = 0, dragging = false;
       setP(b, .06);
-      pull.addEventListener("pointerdown", function (e) { if (busy || finished || b.open) return; dragging = true; startY = e.clientY; pull.setPointerCapture(e.pointerId); e.preventDefault(); });
-      pull.addEventListener("pointermove", function (e) { if (!dragging || b.open) return; var r = el.getBoundingClientRect(), p = Math.max(.06, (e.clientY - r.top) / r.height); if (p > .7) { dragging = false; opened(b); } else setP(b, p); });
-      pull.addEventListener("pointerup", function (e) { if (!dragging) return; dragging = false; if (Math.abs(e.clientY - startY) < 10) slide(b); });
-      pull.addEventListener("pointercancel", function () { dragging = false; });
+      el.addEventListener("pointerdown", function (e) { if (busy || finished || b.open) return; dragging = true; startY = e.clientY; el.setPointerCapture(e.pointerId); e.preventDefault(); });
+      el.addEventListener("pointermove", function (e) { if (!dragging || b.open) return; var r = el.getBoundingClientRect(), p = Math.max(.06, (e.clientY - r.top) / r.height); if (p > .7) { dragging = false; opened(b); } else setP(b, p); });
+      el.addEventListener("pointerup", function (e) { if (!dragging) return; dragging = false; if (Math.abs(e.clientY - startY) < 10) slide(b); });
+      el.addEventListener("pointercancel", function () { dragging = false; });
       pull.addEventListener("click", function (e) { if (e.detail === 0) slide(b); });   // keyboard
       b.item.addEventListener("click", function () { choose(b); });
       return b;
@@ -309,13 +311,14 @@
       board.innerHTML = ""; var colours = shuffle(["#7B4CC9", "#E8456B", "#1E5BB8", "#F39A1E"]), pair = rounds[found];
       bags = shuffle([[pair[0], true], [pair[1], false]]).map(function (p, i) { var b = makeBag(p[0], p[1], colours[i]); board.appendChild(b.el); return b; });
     }
-    function hint() { var b = bags.filter(function (k) { return !k.open; })[0] || bags.filter(function (k) { return k.ok; })[0]; if (b) pulse(b.el); }
+    function hint() { var b = bags.filter(function (k) { return !k.open; })[0]; if (b) { var q = b.el.querySelector(".pull"); q.classList.remove("nudge"); void q.offsetWidth; q.classList.add("nudge"); return; } b = bags.filter(function (k) { return k.ok; })[0]; if (b) pulse(b.el); }
     function setup() { var z = shuffle(["zebra", "zip", "zoo"]), n = shuffle(["dog", "hen", "apple"]); rounds = z.map(function (w, i) { return [w, n[i]]; }); round(); }
 
     var board = document.getElementById("board"), heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go");
     var stars = document.querySelectorAll("#stars span"), found = 0, started = false, finished = false, busy = true, timers = [], idleT = null, run = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function askNow() { say([INS], ASK); }
+    var afterAsk = null;
+    function askNow() { say([INS], ASK, afterAsk); }
     document.getElementById("hear").addEventListener("click", askNow);
     function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
     function label(w) { return w === "yoyo" ? "Yo-yo" : cap(w); }
@@ -332,7 +335,7 @@
     function newGame() {
       run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
       found = 0; finished = false; busy = !started; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 3 found"; stars.forEach(function (s) { s.className = ""; });
-      setup(); if (started) { askNow(); armIdle(); }
+      setup(); if (started) { askNow(); armIdle(); var f = board.querySelector("button:not([disabled])"); if (f) f.focus({ preventScroll: true }); }
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
