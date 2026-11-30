@@ -54,7 +54,7 @@
     .stage { position: relative; width: 100%; border-radius: 18px; background: #FFFFFF; padding: 12px 10px 14px; }
     .who { display: flex; align-items: center; gap: 10px; min-height: 96px; }
     .who img { width: 92px; height: 88px; object-fit: contain; flex: none; }
-    .bubble { position: relative; flex: 1; padding: 10px 14px; border-radius: 18px; background: #FFF3D6; font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
+    .bubble { position: relative; flex: 1; min-height: 96px; display: flex; align-items: center; padding: 10px 14px; border-radius: 18px; background: #FFF3D6; font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
     .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #FFF3D6; border-left: 0; }
     .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; } .opts > * { min-width: 0; }
     .opt { position: relative; aspect-ratio: 1; border: 0; border-radius: 20px; background: #FFF8E6; box-shadow: inset 0 0 0 4px #F0D79A, 0 5px 0 #E2C98B; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
@@ -282,7 +282,7 @@
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     function line(r) { return r.ask === "big" ? "Papa Elephant wants the big one. Tap it!" : "Baby Mouse wants the small one. Tap it!"; }
     function askNow() { if (rounds[n]) say([rounds[n].ask === "big" ? "want_big" : "want_small"], line(rounds[n])); }
-    document.getElementById("hear").addEventListener("click", function () { if (started) askNow(); });
+    document.getElementById("hear").addEventListener("click", function () { if (started && !busy && !finished) askNow(); });
     function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
     function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
     function pulse(el) { el.classList.remove("wig"); void el.offsetWidth; el.classList.add("wig"); setTimeout(function () { el.classList.remove("wig"); }, 520); }
@@ -309,9 +309,15 @@
       if (size !== r.ask) { pulse(b); play("nope"); heard.textContent = "Try again!"; say(["try_again"], "Try again!"); return; }
       busy = true; play("ding"); b.classList.add("got"); opts.querySelectorAll(".opt").forEach(function (o) { if (o !== b) o.classList.add("dim"); }); who.classList.add("happy");
       dots[n].className = "full"; n++; score.textContent = n + " of 6 done";
-      var l = (size === "big" ? "Big" : "Small") + "! Yes!"; heard.textContent = l; say([size, "yes"], l);
-      if (n === 6) { finished = true; clearTimeout(idleT); after(function () { play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["bs_win"], "Well done! Everyone is happy."); }, still ? 200 : 1600); return; }
-      after(show, still ? 100 : 2200);
+      var l = (size === "big" ? "Big" : "Small") + "! Yes!"; heard.textContent = l;
+      // go on only when BOTH the minimum pause is over AND her "Big! Yes!" has finished (review 30 Nov: yes was cut off)
+      var last = n === 6, waitT = false, waitV = false, gone = false, myRun = run;
+      function next() { if (gone || myRun !== run || !waitT || !waitV) return; gone = true;
+        if (last) { finished = true; clearTimeout(idleT); play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["bs_win"], "Well done! Everyone is happy."); } else show(); }
+      after(function () { waitT = true; next(); }, still ? 100 : 1800);
+      say([size, "yes"], l, function () { later(function () { waitV = true; next(); }, 450); });
+      after(function () { waitV = true; next(); }, 5000);   // safety if a clip never ends
+      if (last) finished = true;
     }
     function newGame() {
       run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
