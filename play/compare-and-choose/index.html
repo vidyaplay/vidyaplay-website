@@ -54,15 +54,16 @@
     .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.62; border-radius: 18px; background: radial-gradient(circle at 50% 60%, #FFFFFF, #FFE9B8); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .frame { position: relative; width: 62%; aspect-ratio: 1; border: 4px dashed #E2B861; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .6); }
     .item { display: block; height: auto; transition: transform .7s ease-in, opacity .7s; }
-    .item.big { width: 88%; } .item.small { width: 24%; }
+    .item.big { width: 88%; } .item.small { width: 30%; }
     .item.pop { animation: pop .45s ease-out; }
     .animals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; } .animals > * { min-width: 0; }
     .animal { position: relative; border: 0; border-radius: 20px; padding: 10px 6px 8px; background: #FFFFFF; box-shadow: 0 5px 0 #E2C98B; cursor: pointer; font: inherit; color: var(--navy); -webkit-tap-highlight-color: transparent; }
-    .animal img { display: block; margin: 0 auto; width: 70%; height: auto; max-height: 120px; object-fit: contain; pointer-events: none; }
+    .animal img { display: block; margin: 0 auto; width: var(--w, 70%); height: auto; max-height: 120px; object-fit: contain; pointer-events: none; }
     .animal b { display: block; margin-top: 4px; font-size: 18px; } .animal span { display: block; font-size: 15px; color: #5A6377; }
     .animal:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
     .animal.happy::after { content: "💛"; position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-size: 30px; animation: pop .6s ease-out; }
     .animal.wig { animation: shake .5s ease-in-out; }
+    .animal.hint { animation: glow .8s ease-in-out 2; } @keyframes glow { 0%, 100% { box-shadow: 0 5px 0 #E2C98B; } 50% { box-shadow: 0 0 0 6px #FFD23F, 0 5px 0 #E2C98B; transform: translateY(-4px); } }
     .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .dots span { width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 3px solid #E2B861; }
     .dots span.full { background: #F39A1E; border-color: #C06D0B; }
     @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -173,7 +174,7 @@
       </div>
       <div class="animals" id="animals">
         <button class="animal" id="bigBtn" type="button" aria-label="Papa Elephant, for big things"><img src="elephant.webp" alt="" width="150" height="130"><b>Papa Elephant</b><span>big things</span></button>
-        <button class="animal" id="smallBtn" type="button" aria-label="Baby Mouse, for small things"><img src="mouse.webp" alt="" width="150" height="110"><b>Baby Mouse</b><span>small things</span></button>
+        <button class="animal" id="smallBtn" style="--w: 50%" type="button" aria-label="Baby Mouse, for small things"><img src="mouse.webp" alt="" width="150" height="110"><b>Baby Mouse</b><span>small things</span></button>
       </div>
       <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <p class="tip" id="tip">Look at the picture. Is it big or small? Tap who wants it.</p>
@@ -282,11 +283,13 @@
     function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
     function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
     function pulse(el) { el.classList.remove("wig"); void el.offsetWidth; el.classList.add("wig"); setTimeout(function () { el.classList.remove("wig"); }, 520); }
-    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return; if (!busy) pulse(rounds[n].size === "big" ? bigBtn : smallBtn); armIdle(); }, 9000); }
-    function plan() {   // 6 rounds: 3 big, 3 small, different pictures, never the same picture twice in a row
-      var c = CONCEPTS["big-small"], list = [], items = shuffle(c.items.slice());
-      for (var i = 0; i < 6; i++) list.push({ item: items[i % items.length], size: i % 2 ? "small" : "big" });
-      list = shuffle(list); for (var j = 1; j < list.length; j++) if (list[j].item === list[j - 1].item) { var k = (j + 1) % list.length; var t = list[j]; list[j] = list[k]; list[k] = t; }
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return; if (!busy) { var hb = rounds[n].size === "big" ? bigBtn : smallBtn; hb.classList.remove("hint"); void hb.offsetWidth; hb.classList.add("hint"); setTimeout(function () { hb.classList.remove("hint"); }, 1600); } armIdle(); }, 9000); }
+    function plan() {   // 6 rounds from 3 pictures: each picture once BIG and once SMALL; never the same picture twice in a row; no more than 2 of the same size in a row
+      var c = CONCEPTS["big-small"], pics = shuffle(c.items.slice()).slice(0, 3), list, ok, tries = 0;
+      do {
+        list = []; pics.forEach(function (p) { list.push({ item: p, size: "big" }); list.push({ item: p, size: "small" }); }); list = shuffle(list); ok = true;
+        for (var j = 1; j < 6; j++) { if (list[j].item === list[j - 1].item) ok = false; if (j > 1 && list[j].size === list[j - 1].size && list[j].size === list[j - 2].size) ok = false; }
+      } while (!ok && ++tries < 200);
       return list;
     }
     function show() {
@@ -294,12 +297,13 @@
       heard.innerHTML = "&nbsp;"; busy = false; armIdle();
     }
     function choose(kind) {
-      if (busy || finished || !started) return; var r = rounds[n]; armIdle();
-      if (kind !== r.size) { pulse(kind === "big" ? bigBtn : smallBtn); play("nope"); var t = (r.size === "big" ? "Big" : "Small") + ". Try again!"; heard.textContent = t; say([r.size, "try_again"], t); return; }
+      if (!started) { document.getElementById("start").click(); return; }
+      if (busy || finished) return; var r = rounds[n]; armIdle();
+      if (kind !== r.size) { pulse(kind === "big" ? bigBtn : smallBtn); play("nope"); var t = "Try again!"; heard.textContent = t; say(["try_again"], t); return; }
       busy = true; play("ding"); dots[n].className = "full"; n++; score.textContent = n + " of 6 fed";
       var btn = kind === "big" ? bigBtn : smallBtn, img = frame.querySelector(".item"), a = img.getBoundingClientRect(), b = btn.getBoundingClientRect();
       img.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + b.height / 2 - a.top - a.height / 2) + "px) scale(.2)"; img.style.opacity = ".15"; btn.classList.add("happy");
-      var line = (r.size === "big" ? "Big!" : "Small!") + " Yes!"; heard.textContent = line; say([r.size, "yes"], line);
+      var line = (r.size === "big" ? "Big " : "Small ") + r.item + "! Yes!"; heard.textContent = line; say([clips[r.size] ? r.size : r.item, "yes"], line);
       after(function () { btn.classList.remove("happy"); }, 900);
       if (n === 6) { finished = true; clearTimeout(idleT); after(function () { play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["bs_win"], "Well done! Everyone is happy."); }, still ? 200 : 1300); return; }
       after(show, still ? 100 : 1500);
