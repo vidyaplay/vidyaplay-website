@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare and Choose: Big and Small Game for Kids | VidyaPlay</title>
-  <meta name="description" content="Free pre-maths game for ages 3 to 5: Papa Elephant likes big things, Baby Mouse likes small things. Tap who wants each picture. Works on phones.">
+  <meta name="description" content="Free pre-maths game for ages 3 to 5: Papa Elephant wants the big one, Baby Mouse the small one. Compare two pictures and tap the right one. Works on phones.">
 
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VidyaPlay">
   <meta property="og:title" content="Compare and Choose: Big and Small Game for Kids | VidyaPlay">
-  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: Papa Elephant likes big things, Baby Mouse likes small things. Tap who wants each picture. Works on phones.">
+  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: Papa Elephant wants the big one, Baby Mouse the small one. Compare two pictures and tap the right one. Works on phones.">
   <meta property="og:url" content="https://vidyaplay.in/play/compare-and-choose/">
   <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
   <meta property="og:image:width" content="1200">
@@ -51,24 +51,28 @@
     .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
     @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
     .game-card { --bg: #FFF3D6; }
-    .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.62; border-radius: 18px; background: radial-gradient(circle at 50% 60%, #FFFFFF, #FFE9B8); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .frame { position: relative; width: 62%; aspect-ratio: 1; border: 4px dashed #E2B861; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .6); }
-    .item { display: block; height: auto; transition: transform .7s ease-in, opacity .7s; }
-    .item.big { width: 88%; } .item.small { width: 30%; }
-    .item.pop { animation: pop .45s ease-out; }
-    .animals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; } .animals > * { min-width: 0; }
-    .animal { position: relative; border: 0; border-radius: 20px; padding: 10px 6px 8px; background: #FFFFFF; box-shadow: 0 5px 0 #E2C98B; cursor: pointer; font: inherit; color: var(--navy); -webkit-tap-highlight-color: transparent; }
-    .animal img { display: block; margin: 0 auto; width: var(--w, 70%); height: auto; max-height: 120px; object-fit: contain; pointer-events: none; }
-    .animal b { display: block; margin-top: 4px; font-size: 18px; } .animal span { display: block; font-size: 15px; color: #5A6377; }
-    .animal:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
-    .animal.happy::after { content: "💛"; position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-size: 30px; animation: pop .6s ease-out; }
-    .animal.wig { animation: shake .5s ease-in-out; }
-    .animal.hint { animation: glow .8s ease-in-out 2; } @keyframes glow { 0%, 100% { box-shadow: 0 5px 0 #E2C98B; } 50% { box-shadow: 0 0 0 6px #FFD23F, 0 5px 0 #E2C98B; transform: translateY(-4px); } }
+    .stage { position: relative; width: 100%; border-radius: 18px; background: #FFFFFF; padding: 12px 10px 14px; }
+    .who { display: flex; align-items: center; gap: 10px; min-height: 96px; }
+    .who img { width: 92px; height: 88px; object-fit: contain; flex: none; }
+    .bubble { position: relative; flex: 1; padding: 10px 14px; border-radius: 18px; background: #FFF3D6; font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
+    .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #FFF3D6; border-left: 0; }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; } .opts > * { min-width: 0; }
+    .opt { position: relative; aspect-ratio: 1; border: 0; border-radius: 20px; background: #FFF8E6; box-shadow: inset 0 0 0 4px #F0D79A, 0 5px 0 #E2C98B; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
+    .opt img { display: block; height: auto; pointer-events: none; }
+    .opt img.big { width: 86%; } .opt img.small { width: 30%; }
+    .opt:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
+    .opt.got { background: #E4F8E6; box-shadow: inset 0 0 0 5px #2E9E4F; cursor: default; }
+    .opt.got::after { content: "✓"; position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 22px; font-weight: 800; line-height: 34px; }
+    .opt.dim { opacity: .4; }
+    .opt.wig { animation: shake .5s ease-in-out; }
+    .opt.hint { animation: glow .8s ease-in-out 2; }
+    .who.happy::after { content: "💛"; position: absolute; left: 14px; top: 6px; font-size: 26px; animation: pop .6s ease-out; }
     .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .dots span { width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 3px solid #E2B861; }
     .dots span.full { background: #F39A1E; border-color: #C06D0B; }
     @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
-    @media (prefers-reduced-motion: reduce) { .item, .animal, .item.pop { animation: none !important; transition: none !important; } }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); } }
+    @keyframes glow { 0%, 100% { transform: none; } 50% { transform: translateY(-4px); box-shadow: inset 0 0 0 4px #F0D79A, 0 0 0 6px #FFD23F; } }
+    @media (prefers-reduced-motion: reduce) { .opt, .who::after { animation: none !important; transition: none !important; } }
 
   </style>
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
@@ -165,25 +169,23 @@
 
     <section class="game-card" id="card" aria-label="Compare and Choose game">
       <div class="game-top">
-        <p class="game-ask" id="ask">Papa Elephant likes <span class="orange">big</span> things. Baby Mouse likes <span class="orange">small</span> things. Who wants it?</p>
+        <p class="game-ask" id="ask">Who wants which one? Tap the right <span class="orange">picture</span>.</p>
         <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
         <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
       </div>
-      <div class="stage" id="stage" aria-label="The thing to give away"><div class="frame" id="frame"></div>
+      <div class="stage" id="stage">
+        <div class="who" id="who"><img id="whoImg" src="elephant.webp" alt="" width="150" height="130"><p class="bubble" id="bubble" aria-live="polite">Papa Elephant wants the big one. Tap it!</p></div>
+        <div class="opts" id="opts"></div>
         <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
       </div>
-      <div class="animals" id="animals">
-        <button class="animal" id="bigBtn" type="button" aria-label="Papa Elephant, for big things"><img src="elephant.webp" alt="" width="150" height="130"><b>Papa Elephant</b><span>big things</span></button>
-        <button class="animal" id="smallBtn" style="--w: 50%" type="button" aria-label="Baby Mouse, for small things"><img src="mouse.webp" alt="" width="150" height="110"><b>Baby Mouse</b><span>small things</span></button>
-      </div>
       <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="tip" id="tip">Look at the picture. Is it big or small? Tap who wants it.</p>
+      <p class="tip" id="tip">Look at both pictures. Which one is big? Which one is small?</p>
       <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
-      <p class="score-text" id="score" aria-live="polite">0 of 6 fed</p>
+      <p class="score-text" id="score" aria-live="polite">0 of 6 done</p>
       <div class="win" id="win" hidden>
         <div class="win-icons" aria-hidden="true">🐘🐭💛</div>
         <p class="win-big">Well done! Everyone is happy.</p>
-        <p class="win-text">Big things for Papa Elephant. Small things for Baby Mouse.</p>
+        <p class="win-text">Big for Papa Elephant. Small for Baby Mouse.</p>
         <button class="button btn-play" id="again" type="button">Play again</button>
       </div>
     </section>
@@ -197,7 +199,7 @@
     </div>
 
     <p class="parent-note">
-      <strong>For parents:</strong> play together for about 3 minutes. Before your child taps, ask: is it big or small? Then find something big and something small at home. A new comparing idea is added to this game as each new pre-maths concept comes out.
+      <strong>For parents:</strong> play together for about 3 minutes. Each time there are two pictures of the same thing, one big and one small. Ask: which one is big? Which one is small? Then find a big thing and a small thing at home. A new comparing idea is added to this game as each new pre-maths concept comes out.
     </p>
 
   </main>
@@ -209,10 +211,10 @@
 
   <script>
   (function () {
-    // Compare and Choose. CONCEPTS: one entry per comparing idea (more are added as the sheets come out).
+    // Compare and Choose. Each round: two pictures of the SAME thing, one big and one small. Papa Elephant wants the big one, Baby Mouse the small one.
+    // CONCEPTS: one entry per comparing idea (more are added as the sheets come out).
     var CONCEPTS = { "big-small": { kinds: ["big", "small"], items: ["ball", "apple", "cup", "fish"] } };
-    var NAMES = ['ball', 'cup', 'apple', 'fish', 'yes', 'try_again', 'ins_bs', 'big', 'small', 'bs_win'];
-    var ASK = "Papa Elephant likes big things. Baby Mouse likes small things. Tap who wants it.";
+    var NAMES = ['yes', 'try_again', 'want_big', 'want_small', 'big', 'small', 'bs_win'];
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
     function tone(freq, endFreq, start, length, volume) {
@@ -274,45 +276,47 @@
     });
     function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
 
-    var frame = document.getElementById("frame"), bigBtn = document.getElementById("bigBtn"), smallBtn = document.getElementById("smallBtn"), heard = document.getElementById("heard"),
+    var whoImg = document.getElementById("whoImg"), who = document.getElementById("who"), bubble = document.getElementById("bubble"), opts = document.getElementById("opts"), heard = document.getElementById("heard"),
         score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go"), dots = document.querySelectorAll("#dots span");
     var rounds = [], n = 0, started = false, finished = false, busy = true, timers = [], idleT = null, run = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function askNow() { say(["ins_bs"], ASK); }
-    document.getElementById("hear").addEventListener("click", askNow);
+    function line(r) { return r.ask === "big" ? "Papa Elephant wants the big one. Tap it!" : "Baby Mouse wants the small one. Tap it!"; }
+    function askNow() { if (rounds[n]) say([rounds[n].ask === "big" ? "want_big" : "want_small"], line(rounds[n])); }
+    document.getElementById("hear").addEventListener("click", function () { if (started) askNow(); });
     function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
     function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
     function pulse(el) { el.classList.remove("wig"); void el.offsetWidth; el.classList.add("wig"); setTimeout(function () { el.classList.remove("wig"); }, 520); }
-    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return; if (!busy) { var hb = rounds[n].size === "big" ? bigBtn : smallBtn; hb.classList.remove("hint"); void hb.offsetWidth; hb.classList.add("hint"); setTimeout(function () { hb.classList.remove("hint"); }, 1600); } armIdle(); }, 9000); }
-    function plan() {   // 6 rounds from 3 pictures: each picture once BIG and once SMALL; never the same picture twice in a row; no more than 2 of the same size in a row
-      var c = CONCEPTS["big-small"], pics = shuffle(c.items.slice()).slice(0, 3), list, ok, tries = 0;
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return; if (!busy) { var g = opts.querySelector('[data-ok="1"]'); if (g) { g.classList.remove("hint"); void g.offsetWidth; g.classList.add("hint"); setTimeout(function () { g.classList.remove("hint"); }, 1700); } } armIdle(); }, 9000); }
+    function plan() {   // 6 rounds from 3 pictures: each picture asked once for BIG and once for SMALL; same picture never twice in a row; max 2 of the same ask in a row; big on the left in 3 rounds, on the right in 3
+      var pics = shuffle(CONCEPTS["big-small"].items.slice()).slice(0, 3), list, ok, tries = 0;
       do {
-        list = []; pics.forEach(function (p) { list.push({ item: p, size: "big" }); list.push({ item: p, size: "small" }); }); list = shuffle(list); ok = true;
-        for (var j = 1; j < 6; j++) { if (list[j].item === list[j - 1].item) ok = false; if (j > 1 && list[j].size === list[j - 1].size && list[j].size === list[j - 2].size) ok = false; }
+        list = []; pics.forEach(function (p) { list.push({ item: p, ask: "big" }); list.push({ item: p, ask: "small" }); }); list = shuffle(list); ok = true;
+        for (var j = 1; j < 6; j++) { if (list[j].item === list[j - 1].item) ok = false; if (j > 1 && list[j].ask === list[j - 1].ask && list[j].ask === list[j - 2].ask) ok = false; }
       } while (!ok && ++tries < 200);
+      var sides = shuffle([true, true, true, false, false, false]); list.forEach(function (r, i) { r.bigLeft = sides[i]; });
       return list;
     }
     function show() {
-      frame.innerHTML = ""; var r = rounds[n], img = document.createElement("img"); img.className = "item " + r.size + " pop"; img.alt = ""; img.width = 200; img.height = 200; img.src = r.item + ".webp"; frame.appendChild(img);
-      heard.innerHTML = "&nbsp;"; busy = false; armIdle();
+      var r = rounds[n]; whoImg.src = (r.ask === "big" ? "elephant" : "mouse") + ".webp"; bubble.textContent = line(r); opts.innerHTML = ""; who.classList.remove("happy");
+      (r.bigLeft ? ["big", "small"] : ["small", "big"]).forEach(function (size) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.dataset.ok = size === r.ask ? "1" : "0"; b.setAttribute("aria-label", size + " " + r.item);
+        b.innerHTML = '<img class="' + size + '" alt="" width="200" height="200">'; b.querySelector("img").src = r.item + ".webp"; b.addEventListener("click", function () { pick(b, size); }); opts.appendChild(b);
+      });
+      heard.innerHTML = "&nbsp;"; askNow(); busy = false; armIdle(); opts.firstChild.focus({ preventScroll: true });
     }
-    function choose(kind) {
-      if (!started) { document.getElementById("start").click(); return; }
-      if (busy || finished) return; var r = rounds[n]; armIdle();
-      if (kind !== r.size) { pulse(kind === "big" ? bigBtn : smallBtn); play("nope"); var t = "Try again!"; heard.textContent = t; say(["try_again"], t); return; }
-      busy = true; play("ding"); dots[n].className = "full"; n++; score.textContent = n + " of 6 fed";
-      var btn = kind === "big" ? bigBtn : smallBtn, img = frame.querySelector(".item"), a = img.getBoundingClientRect(), b = btn.getBoundingClientRect();
-      img.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + b.height / 2 - a.top - a.height / 2) + "px) scale(.2)"; img.style.opacity = ".15"; btn.classList.add("happy");
-      var line = (r.size === "big" ? "Big " : "Small ") + r.item + "! Yes!"; heard.textContent = line; say([clips[r.size] ? r.size : r.item, "yes"], line);
-      after(function () { btn.classList.remove("happy"); }, 900);
-      if (n === 6) { finished = true; clearTimeout(idleT); after(function () { play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["bs_win"], "Well done! Everyone is happy."); }, still ? 200 : 1300); return; }
-      after(show, still ? 100 : 1500);
+    function pick(b, size) {
+      if (busy || finished || !started) return; var r = rounds[n]; armIdle();
+      if (size !== r.ask) { pulse(b); play("nope"); heard.textContent = "Try again!"; say(["try_again"], "Try again!"); return; }
+      busy = true; play("ding"); b.classList.add("got"); opts.querySelectorAll(".opt").forEach(function (o) { if (o !== b) o.classList.add("dim"); }); who.classList.add("happy");
+      dots[n].className = "full"; n++; score.textContent = n + " of 6 done";
+      var l = (size === "big" ? "Big" : "Small") + "! Yes!"; heard.textContent = l; say([size, "yes"], l);
+      if (n === 6) { finished = true; clearTimeout(idleT); after(function () { play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); say(["bs_win"], "Well done! Everyone is happy."); }, still ? 200 : 1600); return; }
+      after(show, still ? 100 : 2200);
     }
-    bigBtn.addEventListener("click", function () { choose("big"); }); smallBtn.addEventListener("click", function () { choose("small"); });
     function newGame() {
       run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
-      rounds = plan(); n = 0; finished = false; busy = true; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 6 fed"; dots.forEach(function (d) { d.className = ""; }); frame.innerHTML = "";
-      if (started) { askNow(); show(); bigBtn.focus({ preventScroll: true }); }
+      rounds = plan(); n = 0; finished = false; busy = true; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 6 done"; dots.forEach(function (d) { d.className = ""; }); opts.innerHTML = "";
+      if (started) show(); else { opts.innerHTML = '<div class="opt" aria-hidden="true"><img class="big" src="ball.webp" alt="" width="200" height="200"></div><div class="opt" aria-hidden="true"><img class="small" src="ball.webp" alt="" width="200" height="200"></div>'; }
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
