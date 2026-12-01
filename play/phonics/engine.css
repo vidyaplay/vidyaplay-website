@@ -189,3 +189,6 @@ a.ph-tile { text-decoration: none; cursor: pointer; }
 
 .ph-capI { height: .7em; width: auto; vertical-align: baseline; margin: 0 .04em; overflow: visible; }
 .ph-big .ph-capI { filter: drop-shadow(.03em .04em 0 #F5C518); }
+/* 1 Dec: 4 letters (from lesson i): the 4th button gets its own colour, and 4 fit on one phone row */
+.ph-letter:nth-child(4) { background: #7B4CC9; box-shadow: 0 6px 0 #5B33A0; }
+@media (max-width: 420px) { .ph-letters:has(.ph-letter:nth-child(4)) { gap: 8px; } .ph-letters:has(.ph-letter:nth-child(4)) .ph-letter.two { width: 22.5%; font-size: 34px; } }
