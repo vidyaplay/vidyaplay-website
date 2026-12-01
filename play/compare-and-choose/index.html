@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compare and Choose: Big and Small Game for Kids | VidyaPlay</title>
-  <meta name="description" content="Free pre-maths game for ages 3 to 5: Papa Elephant wants the big one, Baby Mouse the small one. Compare two pictures and tap the right one. Works on phones.">
+  <title>Compare and Choose: Big, Small, Tall, Short Game | VidyaPlay</title>
+  <meta name="description" content="Free pre-maths game for ages 3 to 5: big and small, tall and short. Compare two pictures of the same thing and tap the right one. Works on phones.">
 
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
@@ -18,8 +18,8 @@
   <!-- Share preview (WhatsApp, Facebook and others) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VidyaPlay">
-  <meta property="og:title" content="Compare and Choose: Big and Small Game for Kids | VidyaPlay">
-  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: Papa Elephant wants the big one, Baby Mouse the small one. Compare two pictures and tap the right one. Works on phones.">
+  <meta property="og:title" content="Compare and Choose: Big, Small, Tall, Short Game | VidyaPlay">
+  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: big and small, tall and short. Compare two pictures of the same thing and tap the right one. Works on phones.">
   <meta property="og:url" content="https://vidyaplay.in/play/compare-and-choose/">
   <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
   <meta property="og:image:width" content="1200">
@@ -60,6 +60,10 @@
     .opt { position: relative; aspect-ratio: 1; border: 0; border-radius: 20px; background: #FFF8E6; box-shadow: inset 0 0 0 4px #F0D79A, 0 5px 0 #E2C98B; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
     .opt img { display: block; height: auto; pointer-events: none; }
     .opt img.big { width: 86%; } .opt img.small { width: 30%; }
+    .opt.ts { align-items: flex-end; padding-bottom: 8%; } .opt.ts img { height: auto; }
+    .pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+    .pick button { border: 0; border-radius: 999px; padding: 8px 14px; font: 800 16px "Baloo 2", sans-serif; background: #FFFFFF; color: var(--navy); box-shadow: inset 0 0 0 3px #F0D79A; cursor: pointer; }
+    .pick button[aria-pressed="true"] { background: #F39A1E; color: #FFFFFF; box-shadow: none; }
     .opt:focus-visible { outline: 4px solid #1E88E5; outline-offset: 3px; }
     .opt.got { background: #E4F8E6; box-shadow: inset 0 0 0 5px #2E9E4F; cursor: default; }
     .opt.got::after { content: "✓"; position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 22px; font-weight: 800; line-height: 34px; }
@@ -167,7 +171,7 @@
     <p class="back-link"><a class="button btn-download" href="../../nursery/pre-maths/">&larr; Back to Pre-maths worksheets</a></p>
 
     <h1 class="page-title">Compare and Choose</h1>
-    <p class="facts">Pre-maths · Big and small · Ages 3 to 5</p>
+    <p class="facts">Pre-maths · Big and small · Tall and short · Ages 3 to 5</p>
 
     <section class="game-card" id="card" aria-label="Compare and Choose game">
       <div class="game-top">
@@ -175,6 +179,7 @@
         <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
         <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
       </div>
+      <div class="pick" id="pick" role="group" aria-label="Choose a game"><button type="button" data-c="big-small" aria-pressed="false">🐘 Big and small</button><button type="button" data-c="tall-short" aria-pressed="false">🦒 Tall and short</button></div>
       <div class="stage" id="stage">
         <div class="who" id="who"><img id="whoImg" src="elephant.webp" alt="" width="150" height="130"><p class="bubble" id="bubble" aria-live="polite">Papa Elephant wants the big one. Tap it!</p></div>
         <div class="opts" id="opts"></div>
@@ -185,9 +190,9 @@
       <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
       <p class="score-text" id="score" aria-live="polite">0 of 6 done</p>
       <div class="win" id="win" hidden>
-        <div class="win-icons" aria-hidden="true">🐘🐭💛</div>
+        <div class="win-icons" aria-hidden="true" id="winIcons">🐘🐭💛</div>
         <p class="win-big">Well done! Everyone is happy.</p>
-        <p class="win-text">Big for Papa Elephant. Small for Baby Mouse.</p>
+        <p class="win-text" id="winText">Big for Papa Elephant. Small for Baby Mouse.</p>
         <button class="button btn-play" id="again" type="button">Play again</button>
       </div>
     </section>
@@ -196,12 +201,14 @@
       <div class="buttons">
         <a class="button btn-print" href="../../downloads/PM-01_Help_Papa_Elephant.pdf" download>Print: Help Papa Elephant (PDF)</a>
         <a class="button btn-print" href="../../downloads/PM-02_Help_Baby_Mouse.pdf" download>Print: Help Baby Mouse (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-03_Help_Tall_Giraffe.pdf" download>Print: Help Tall Giraffe (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-04_Help_Little_Rabbit.pdf" download>Print: Help Little Rabbit (PDF)</a>
         <a class="button btn-blue" href="../">More games</a>
       </div>
     </div>
 
     <p class="parent-note">
-      <strong>For parents:</strong> play together for about 3 minutes. Each time there are two pictures of the same thing, one big and one small. Ask: which one is big? Which one is small? Then find a big thing and a small thing at home. A new comparing idea is added to this game as each new pre-maths concept comes out.
+      <strong>For parents:</strong> play together for about 3 minutes. Pick a game at the top. Each time there are two pictures of the same thing: one big and one small, or one tall and one short. Ask: which one is big? Which one is tall? Then find big, small, tall and short things at home. A new comparing idea is added to this game as each new pre-maths concept comes out.
     </p>
 
   </main>
@@ -215,8 +222,18 @@
   (function () {
     // Compare and Choose. Each round: two pictures of the SAME thing, one big and one small. Papa Elephant wants the big one, Baby Mouse the small one.
     // CONCEPTS: one entry per comparing idea (more are added as the sheets come out).
-    var CONCEPTS = { "big-small": { kinds: ["big", "small"], items: ["ball", "apple", "cup", "fish"] } };
-    var NAMES = ['yes', 'try_again', 'want_big', 'want_small', 'big', 'small', 'bs_win'];
+    var CONCEPTS = {
+      "big-small": { kinds: ["big", "small"], items: ["ball", "apple", "cup", "fish"], who: { big: "elephant", small: "mouse" }, ts: false,
+        line: { big: "Papa Elephant wants the big one. Tap it!", small: "Baby Mouse wants the small one. Tap it!" }, clip: { big: "want_big", small: "want_small" },
+        word: { big: "Big", small: "Small" }, tip: "Look at both pictures. Which one is big? Which one is small?", win: ["🐘🐭💛", "Big for Papa Elephant. Small for Baby Mouse."] },
+      "tall-short": { kinds: ["tall", "short"], items: ["tree", "sunflower", "bottle", "candle", "lamp", "cactus", "glass", "ladder"], who: { tall: "giraffe", short: "rabbit" }, ts: true,
+        line: { tall: "Giraffe wants the tall one. Tap it!", short: "Little Rabbit wants the short one. Tap it!" }, clip: { tall: "want_tall", short: "want_short" },
+        word: { tall: "Tall", short: "Short" }, asp: {'tree': 1.7, 'sunflower': 2.15, 'bottle': 2.481, 'candle': 2.75, 'lamp': 3.531, 'cactus': 1.962, 'glass': 1.525, 'ladder': 2.3}, tip: "Look at both pictures. Which one is tall? Which one is short?", win: ["🦒🐰💛", "Tall for Giraffe. Short for Little Rabbit."] } };
+    var C = "big-small"; try { var q = new URLSearchParams(location.search).get("c"); if (CONCEPTS[q]) C = q; } catch (e) {}
+    function K() { return CONCEPTS[C]; }
+    function tsw(item) { return Math.min(40, 80 / (K().asp[item] || 2)).toFixed(1); }   // same width for tall and short; the tall one fits the card
+    function src(item, kind) { return K().ts ? "ts_" + item + "_" + kind + ".webp" : item + ".webp"; }
+    var NAMES = ['yes', 'try_again', 'want_big', 'want_small', 'big', 'small', 'bs_win', 'want_tall', 'want_short', 'tall', 'short'];
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
     function tone(freq, endFreq, start, length, volume) {
@@ -282,27 +299,27 @@
         score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go"), dots = document.querySelectorAll("#dots span");
     var rounds = [], n = 0, started = false, finished = false, busy = true, timers = [], idleT = null, run = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function line(r) { return r.ask === "big" ? "Papa Elephant wants the big one. Tap it!" : "Baby Mouse wants the small one. Tap it!"; }
-    function askNow() { if (rounds[n]) say([rounds[n].ask === "big" ? "want_big" : "want_small"], line(rounds[n])); }
+    function line(r) { return K().line[r.ask]; }
+    function askNow() { if (rounds[n]) say([K().clip[rounds[n].ask]], line(rounds[n])); }
     document.getElementById("hear").addEventListener("click", function () { if (started && !busy && !finished) askNow(); });
     function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
     function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
     function pulse(el) { el.classList.remove("wig"); void el.offsetWidth; el.classList.add("wig"); setTimeout(function () { el.classList.remove("wig"); }, 520); }
     function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return; if (!busy) { var g = opts.querySelector('[data-ok="1"]'); if (g) { g.classList.remove("hint"); void g.offsetWidth; g.classList.add("hint"); setTimeout(function () { g.classList.remove("hint"); }, 1700); } } armIdle(); }, 9000); }
     function plan() {   // 6 rounds from 3 pictures: each picture asked once for BIG and once for SMALL; same picture never twice in a row; max 2 of the same ask in a row; big on the left in 3 rounds, on the right in 3
-      var pics = shuffle(CONCEPTS["big-small"].items.slice()).slice(0, 3), list, ok, tries = 0;
+      var k = K(), pics = shuffle(k.items.slice()).slice(0, 3), list, ok, tries = 0;
       do {
-        list = []; pics.forEach(function (p) { list.push({ item: p, ask: "big" }); list.push({ item: p, ask: "small" }); }); list = shuffle(list); ok = true;
+        list = []; pics.forEach(function (p) { list.push({ item: p, ask: k.kinds[0] }); list.push({ item: p, ask: k.kinds[1] }); }); list = shuffle(list); ok = true;
         for (var j = 1; j < 6; j++) { if (list[j].item === list[j - 1].item) ok = false; if (j > 1 && list[j].ask === list[j - 1].ask && list[j].ask === list[j - 2].ask) ok = false; }
       } while (!ok && ++tries < 200);
       var sides = shuffle([true, true, true, false, false, false]); list.forEach(function (r, i) { r.bigLeft = sides[i]; });
       return list;
     }
     function show() {
-      var r = rounds[n]; whoImg.src = (r.ask === "big" ? "elephant" : "mouse") + ".webp"; bubble.textContent = line(r); opts.innerHTML = ""; who.classList.remove("happy");
-      (r.bigLeft ? ["big", "small"] : ["small", "big"]).forEach(function (size) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.dataset.ok = size === r.ask ? "1" : "0"; b.setAttribute("aria-label", size + " " + r.item);
-        b.innerHTML = '<img class="' + size + '" alt="" width="200" height="200">'; b.querySelector("img").src = r.item + ".webp"; b.addEventListener("click", function () { pick(b, size); }); opts.appendChild(b);
+      var r = rounds[n], k = K(); whoImg.src = k.who[r.ask] + ".webp"; bubble.textContent = line(r); opts.innerHTML = ""; who.classList.remove("happy");
+      (r.bigLeft ? k.kinds : [k.kinds[1], k.kinds[0]]).forEach(function (size) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt" + (k.ts ? " ts" : ""); b.dataset.ok = size === r.ask ? "1" : "0"; b.setAttribute("aria-label", size + " " + r.item);
+        b.innerHTML = '<img class="' + size + '" alt="">'; b.querySelector("img").src = src(r.item, size); if (k.ts) b.querySelector("img").style.width = tsw(r.item) + "%"; b.addEventListener("click", function () { pick(b, size); }); opts.appendChild(b);
       });
       heard.innerHTML = "&nbsp;"; askNow(); busy = false; armIdle(); opts.firstChild.focus({ preventScroll: true });
     }
@@ -311,7 +328,7 @@
       if (size !== r.ask) { pulse(b); play("nope"); heard.textContent = "Try again!"; say(["try_again"], "Try again!"); return; }
       busy = true; play("ding"); b.classList.add("got"); opts.querySelectorAll(".opt").forEach(function (o) { if (o !== b) o.classList.add("dim"); }); who.classList.add("happy");
       dots[n].className = "full"; n++; score.textContent = n + " of 6 done";
-      var l = (size === "big" ? "Big" : "Small") + "! Yes!"; heard.textContent = l;
+      var l = K().word[size] + "! Yes!"; heard.textContent = l;
       // go on only when BOTH the minimum pause is over AND her "Big! Yes!" has finished (review 30 Nov: yes was cut off)
       var last = n === 6, waitT = false, waitV = false, gone = false, myRun = run;
       function next() { if (gone || myRun !== run || !waitT || !waitV) return; gone = true;
@@ -323,11 +340,17 @@
     }
     function newGame() {
       run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
+      var k = K(); document.getElementById("tip").textContent = k.tip; document.getElementById("winIcons").textContent = k.win[0]; document.getElementById("winText").textContent = k.win[1];
+      document.querySelectorAll("#pick button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.c === C ? "true" : "false"); });
+      if (!started) { whoImg.src = k.who[k.kinds[0]] + ".webp"; bubble.textContent = k.line[k.kinds[0]]; }
       rounds = plan(); n = 0; finished = false; busy = true; win.hidden = true; heard.innerHTML = "&nbsp;"; score.textContent = "0 of 6 done"; dots.forEach(function (d) { d.className = ""; }); opts.innerHTML = "";
-      if (started) show(); else { opts.innerHTML = '<div class="opt" aria-hidden="true"><img class="big" src="ball.webp" alt="" width="200" height="200"></div><div class="opt" aria-hidden="true"><img class="small" src="ball.webp" alt="" width="200" height="200"></div>'; }
+      if (started) show(); else { var it = k.items[0];   // a still preview before Play (built with the DOM, not an HTML string)
+        k.kinds.forEach(function (kind) { var d = document.createElement("div"); d.className = k.ts ? "opt ts" : "opt"; d.setAttribute("aria-hidden", "true");
+          var im = document.createElement("img"); im.className = kind; im.alt = ""; im.src = src(it, kind); if (k.ts) im.style.width = tsw(it) + "%"; d.appendChild(im); opts.appendChild(d); }); }
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
+    document.querySelectorAll("#pick button").forEach(function (b) { b.addEventListener("click", function () { if (C === b.dataset.c && started) return; C = b.dataset.c; newGame(); }); });
     newGame();
   })();
   </script>
