@@ -252,7 +252,9 @@
     }
     cv.addEventListener("pointerdown", function (e) {
       var q = pos(e), st = pts[hit]; demo = -1;
-      if (Math.hypot(st[0] - q[0], st[1] - q[1]) < START) { drawing = true; if (FEAT.gentleTrace && !finished) { msg.className = "ph-msg"; msg.textContent = ""; } try { cv.setPointerCapture(e.pointerId); } catch (x) {} }
+      if (Math.hypot(st[0] - q[0], st[1] - q[1]) < START) { drawing = true; if (FEAT.gentleTrace && !finished) { msg.className = "ph-msg"; msg.textContent = ""; } try { cv.setPointerCapture(e.pointerId); } catch (x) {} 
+        var xs = pts.map(function (k) { return k[0]; }), ys = pts.map(function (k) { return k[1]; });   // 1 Dec: a tiny stroke (the dot on i) counts with a plain tap
+        if (Math.max.apply(null, xs) - Math.min.apply(null, xs) < 40 && Math.max.apply(null, ys) - Math.min.apply(null, ys) < 40) { hit = pts.length - 1; move(e); } }
       else if (FEAT.gentleTrace) { msg.className = "ph-msg tip"; msg.textContent = "Start from the green dot."; }
     });
     cv.addEventListener("pointermove", move);
