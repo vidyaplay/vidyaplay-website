@@ -23,7 +23,7 @@
   prog.v = 2;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
   function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function isOpen(i) { if (i === 0) return true; if (!FEAT.unlock) return false; var prev = order[i - 1]; return !!(prev && prog.done[prev.id] >= 1); }
+  function isOpen(i) { if (i === 0) return true; return !!FEAT.unlock; }   // 1 Dec (her call): no locks, any built lesson opens; a tick shows the ones done
 
   // ---------- small helpers ----------
   var card, L, base, timers = [];
