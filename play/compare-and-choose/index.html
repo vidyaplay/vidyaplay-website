@@ -226,7 +226,7 @@
       "big-small": { kinds: ["big", "small"], items: ["ball", "apple", "cup", "fish"], who: { big: "elephant", small: "mouse" }, ts: false,
         line: { big: "Papa Elephant wants the big one. Tap it!", small: "Baby Mouse wants the small one. Tap it!" }, clip: { big: "want_big", small: "want_small" },
         word: { big: "Big", small: "Small" }, tip: "Look at both pictures. Which one is big? Which one is small?", win: ["🐘🐭💛", "Big for Papa Elephant. Small for Baby Mouse."] },
-      "tall-short": { kinds: ["tall", "short"], items: ["tree", "sunflower", "bottle", "candle", "lamp", "cactus", "glass", "ladder"], who: { tall: "giraffe", short: "rabbit" }, ts: true,
+      "tall-short": { kinds: ["tall", "short"], items: ["tree", "sunflower", "bottle", "candle", "cactus", "ladder"], who: { tall: "giraffe", short: "rabbit" }, ts: true,
         line: { tall: "Giraffe wants the tall one. Tap it!", short: "Little Rabbit wants the short one. Tap it!" }, clip: { tall: "want_tall", short: "want_short" },
         word: { tall: "Tall", short: "Short" }, asp: {'tree': 1.7, 'sunflower': 2.15, 'bottle': 2.481, 'candle': 2.75, 'lamp': 3.531, 'cactus': 1.962, 'glass': 1.525, 'ladder': 2.3}, tip: "Look at both pictures. Which one is tall? Which one is short?", win: ["🦒🐰💛", "Tall for Giraffe. Short for Little Rabbit."] } };
     var C = "big-small"; try { var q = new URLSearchParams(location.search).get("c"); if (CONCEPTS[q]) C = q; } catch (e) {}
@@ -350,7 +350,7 @@
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
-    document.querySelectorAll("#pick button").forEach(function (b) { b.addEventListener("click", function () { if (C === b.dataset.c && started) return; C = b.dataset.c; newGame(); }); });
+    document.querySelectorAll("#pick button").forEach(function (b) { b.addEventListener("click", function () { if (C === b.dataset.c && started) return; C = b.dataset.c; try { history.replaceState(null, "", "?c=" + C); } catch (e) {} newGame(); }); });
     newGame();
   })();
   </script>
