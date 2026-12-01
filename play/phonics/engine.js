@@ -93,6 +93,9 @@
     firstScreen = false;
     [].forEach.call(document.querySelectorAll("#steps span"), function (s, i) { s.className = i < k ? "on" : ""; });
   }
+  // 1 Dec (her call): capital I drawn like her worksheets (standing line + bar on top + bar at the bottom), not the font's plain stick
+  var SERIF_I = '<svg class="ph-capI" viewBox="0 0 64 100" aria-hidden="true"><path d="M12 9 H52 M32 9 V91 M12 91 H52" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></svg>';
+  function glyph(t) { return String(t).replace(/I/g, SERIF_I); }
   function drawMap() {
     var m = document.getElementById("map"); m.innerHTML = "";
     order.forEach(function (o, i) {
@@ -147,7 +150,7 @@
   TYPES.intro = function (s) {
     card.innerHTML = '<h1>' + s.title + '</h1><img class="ph-sunny" src="' + base + (s.img || L.character.img) + '" alt="' + (s.alt || L.character.alt) + '">' +
       (s.anim ? '<div class="ph-anim" aria-hidden="true">' + (s.anim.indexOf("tap") >= 0 ? '<span class="ph-tapfinger">👇</span>' : '') + (s.anim.indexOf("puff") >= 0 ? '<span class="ph-puff">💨</span>' : '') + '</div>' : '') +
-      '<p>' + s.text + '</p><div class="ph-big">' + (L.bigLetter || L.letter) + '</div>';
+      '<p>' + s.text + '</p><div class="ph-big">' + glyph(L.bigLetter || L.letter) + '</div>';
     var hear = btn(s.hearLabel, function () { sound(); nextB.disabled = false; }, "alt");
     var nextB = btn("Next", next); nextB.disabled = true;
     var start = btn("▶ Start", function () {
@@ -175,7 +178,7 @@
     card.appendChild(btn(s.hearLabel || "🔊 Hear it", sound, "alt"));
     var row = el("div", "ph-letters"), msg = el("div", "ph-msg");
     shuffled(s.choices).forEach(function (ch) {
-      var b = el("button", "ph-letter" + (ch.length > 1 ? " two" : "")); b.type = "button"; b.textContent = ch; b.setAttribute("aria-label", "letter " + ch);
+      var b = el("button", "ph-letter" + (ch.length > 1 ? " two" : "")); b.type = "button"; b.innerHTML = glyph(ch); b.setAttribute("aria-label", "letter " + ch);
       b.onclick = function () {
         if (ch === s.answer) {
           b.className = "ph-letter right"; msg.className = "ph-msg good"; msg.textContent = s.yes.text;

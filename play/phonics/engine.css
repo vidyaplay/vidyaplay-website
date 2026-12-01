@@ -186,3 +186,6 @@ a.ph-tile { text-decoration: none; cursor: pointer; }
 @keyframes phTap { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(6px); } }
 @keyframes phPuff { 0% { opacity: 0; transform: translateX(-16px) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(28px) scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { .ph-tapfinger, .ph-puff { animation: none; } }
+
+.ph-capI { height: .7em; width: auto; vertical-align: baseline; margin: 0 .04em; overflow: visible; }
+.ph-big .ph-capI { filter: drop-shadow(.03em .04em 0 #F5C518); }
