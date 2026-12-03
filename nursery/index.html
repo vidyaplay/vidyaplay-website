@@ -83,15 +83,15 @@
     })();
   </script>
 <style data-hubs>
-.subject-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.subject-card { background: #FFFFFF; border: 1px solid #E6EAF2; border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
-.subject-card img { width: 96px; height: 136px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #E6EAF2; }
-.subject-card h2 { margin: 2px 0 4px; font-size: 22px; }
-.subject-card h2 a { color: var(--navy); text-decoration: none; }
-.subject-card p { margin: 0 0 10px; font-size: 15px; color: #5B6478; }
-.topic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.topic-chips a { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
-.topic-chips a:hover, .topic-chips a:focus-visible { background: var(--blue); color: #FFFFFF; }
+.jump-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.jump-row a { padding: 7px 12px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
+.subject-block { margin: 26px 0 0; padding: 0 0 6px; border-bottom: 1px solid #E6EAF2; scroll-margin-top: 80px; }
+.subject-block h2 { margin: 0 0 6px; font-size: 24px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 28px; }
+.topic-list li { padding: 9px 0; }
+.topic-list a { font-size: 18px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.topic-list a:hover, .topic-list a:focus-visible { text-decoration: underline; }
+.topic-list p { margin: 2px 0 0; font-size: 15px; color: #5B6478; }
 .season-banner { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: #FFF3D6; color: var(--navy); text-decoration: none; font-weight: 700; }
 .season-banner span { font-weight: 400; color: #5B6478; }
 </style>
@@ -119,7 +119,7 @@
           <li><a href="../lkg/english/">English</a></li>
           <li><a href="../play/phonics/">Phonics lessons</a></li>
           <li><a href="../lkg/maths/">Maths</a></li>
-          <li><a href="../lkg/evs/">World around us</a></li>
+          <li><a href="../lkg/evs/">World around us (EVS)</a></li>
           <li><a href="../lkg/brain-games/">Thinking</a></li>
           <li><a href="../lkg/colouring/">Art and craft</a></li>
           <li><a href="../festivals/christmas/">Christmas 🎄</a></li>
@@ -137,13 +137,47 @@
     <p class="facts">Free · A4 PDF · Most sheets print in black and white · Ages 2.5 to 4</p>
 
     <a class="season-banner" href="../festivals/christmas/">🎄 Christmas worksheets are here! <span>10 festive sheets for ages 3 and up.</span></a>
-    <ul class="subject-grid">
-      <li class="subject-card" id="writing"><a href="pre-writing/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-PW-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="pre-writing/">Writing readiness</a></h2><p>Six first lines before letters.</p><div class="topic-chips"><a href="pre-writing/">Pre-writing lines</a></div></div></li>
-      <li class="subject-card" id="maths"><a href="pre-maths/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/PM-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="pre-maths/">Maths</a></h2><p>Big and small, tall and short, long and short, heavy and light.</p><div class="topic-chips"><a href="pre-maths/">Pre-maths</a><a href="../play/#maths">Maths games</a></div></div></li>
-      <li class="subject-card" id="art"><a href="colours/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-CR-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="colours/">Art and craft</a></h2><p>Colours, colouring, dot painting and first cutting.</p><div class="topic-chips"><a href="colours/">Colours</a><a href="colouring/">Colouring</a><a href="dot-painting/">Dot painting</a><a href="cutting/">Cutting</a></div></div></li>
-      <li class="subject-card" id="thinking"><a href="looking/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-IS-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="looking/">Thinking</a></h2><p>Spot, compare and match: looking skills for reading and maths.</p><div class="topic-chips"><a href="looking/">Looking and thinking</a><a href="../play/#brain">Thinking games</a></div></div></li>
-    </ul>
-    <p class="page-intro" style="margin-top:18px">Looking for games? <a href="../play/">All games are on the Play page</a>. More festivals: <a href="diwali/">Diwali sheets</a>.</p>
+    <nav class="jump-row" aria-label="Subjects"><a href="#writing">Writing readiness</a><a href="#maths">Maths</a><a href="#art">Art and craft</a><a href="#thinking">Thinking</a><a href="#festivals">Festivals</a></nav>
+    <section class="subject-block" id="writing">
+      <h2>Writing readiness</h2>
+      <ul class="topic-list">
+        <li><a href="pre-writing/">Pre-writing lines</a><p>Standing, sleeping and slanting lines, curves, zig-zags and waves.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="maths">
+      <h2>Maths</h2>
+      <ul class="topic-list">
+        <li><a href="pre-maths/#big-small">Big and small</a><p>Find the big one and the small one.</p></li>
+        <li><a href="pre-maths/#tall-short">Tall and short</a><p>Compare heights: who is taller?</p></li>
+        <li><a href="pre-maths/#long-short">Long and short</a><p>Compare lengths: snakes, roads and patterns.</p></li>
+        <li><a href="pre-maths/#heavy-light">Heavy and light</a><p>Which one is heavier? Use a see-saw.</p></li>
+        <li><a href="../play/#maths">Maths games</a><p>Play the same ideas on the phone.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="art">
+      <h2>Art and craft</h2>
+      <ul class="topic-list">
+        <li><a href="colours/">Colours</a><p>Learn 8 colours, red to brown, one page each.</p></li>
+        <li><a href="colouring/">Colouring pages</a><p>Big, clear pictures to colour.</p></li>
+        <li><a href="dot-painting/">Dot painting</a><p>Dot with a finger or an ear bud.</p></li>
+        <li><a href="cutting/">Cutting</a><p>First scissor practice: straight, wavy, zig-zag.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="thinking">
+      <h2>Thinking</h2>
+      <ul class="topic-list">
+        <li><a href="looking/">Looking and thinking</a><p>I spy, which one is different, shadows, what comes next.</p></li>
+        <li><a href="../play/#brain">Thinking games</a><p>Match, spot and remember games.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="festivals">
+      <h2>Festivals</h2>
+      <ul class="topic-list">
+        <li><a href="../festivals/christmas/">Christmas</a><p>Stars, trees and counting for Christmas.</p></li>
+        <li><a href="diwali/">Diwali</a><p>Diyas, rangoli and lights.</p></li>
+      </ul>
+    </section>
+    <p class="page-intro" style="margin-top:18px">Looking for games? <a href="../play/">All games are on the Play page</a>.</p>
   </main>
 
   <footer class="footer">

@@ -83,15 +83,15 @@
     })();
   </script>
 <style data-hubs>
-.subject-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.subject-card { background: #FFFFFF; border: 1px solid #E6EAF2; border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
-.subject-card img { width: 96px; height: 136px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #E6EAF2; }
-.subject-card h2 { margin: 2px 0 4px; font-size: 22px; }
-.subject-card h2 a { color: var(--navy); text-decoration: none; }
-.subject-card p { margin: 0 0 10px; font-size: 15px; color: #5B6478; }
-.topic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.topic-chips a { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
-.topic-chips a:hover, .topic-chips a:focus-visible { background: var(--blue); color: #FFFFFF; }
+.jump-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.jump-row a { padding: 7px 12px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
+.subject-block { margin: 26px 0 0; padding: 0 0 6px; border-bottom: 1px solid #E6EAF2; scroll-margin-top: 80px; }
+.subject-block h2 { margin: 0 0 6px; font-size: 24px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 28px; }
+.topic-list li { padding: 9px 0; }
+.topic-list a { font-size: 18px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.topic-list a:hover, .topic-list a:focus-visible { text-decoration: underline; }
+.topic-list p { margin: 2px 0 0; font-size: 15px; color: #5B6478; }
 .season-banner { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: #FFF3D6; color: var(--navy); text-decoration: none; font-weight: 700; }
 .season-banner span { font-weight: 400; color: #5B6478; }
 </style>
@@ -119,7 +119,7 @@
           <li><a href="../lkg/english/">English</a></li>
           <li><a href="../play/phonics/">Phonics lessons</a></li>
           <li><a href="../lkg/maths/">Maths</a></li>
-          <li><a href="../lkg/evs/">World around us</a></li>
+          <li><a href="../lkg/evs/">World around us (EVS)</a></li>
           <li><a href="../lkg/brain-games/">Thinking</a></li>
           <li><a href="../lkg/colouring/">Art and craft</a></li>
           <li><a href="../festivals/christmas/">Christmas 🎄</a></li>
@@ -137,14 +137,62 @@
     <p class="facts">Free · A4 PDF · Prints in black and white · Ages 3.5 to 5</p>
 
     <a class="season-banner" href="../festivals/christmas/">🎄 Christmas worksheets are here! <span>10 festive sheets for ages 3 and up.</span></a>
-    <ul class="subject-grid">
-      <li class="subject-card" id="english"><a href="english/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/L-EN-AZ1.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="english/">English</a></h2><p>Letters A to Z, phonics, first words and revision.</p><div class="topic-chips"><a href="english/">Letters A to Z</a><a href="english/a-to-z/">A to Z activities</a><a href="english/#revision">Revision</a><a href="english/#words">Words</a><a href="../play/phonics/">Phonics lessons</a></div></div></li>
-      <li class="subject-card" id="maths"><a href="maths/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-MA-45.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="maths/">Maths</a></h2><p>Numbers 1 to 10, counting, pre-maths, shapes, before and after, patterns.</p><div class="topic-chips"><a href="maths/#numbers">Numbers 1 to 10</a><a href="maths/#counting">Counting</a><a href="../nursery/pre-maths/">Pre-maths</a><a href="maths/#shapes">Shapes</a><a href="maths/#number-order">Before and after</a><a href="maths/#patterns">Patterns</a></div></div></li>
-      <li class="subject-card" id="world"><a href="evs/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/E-MB-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="evs/">World around us</a></h2><p>My body, family, food, animals, seasons and more (EVS).</p><div class="topic-chips"><a href="evs/">EVS worksheets</a><a href="../play/#world">World games</a></div></div></li>
-      <li class="subject-card" id="thinking"><a href="brain-games/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/L-BG-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="brain-games/">Thinking</a></h2><p>Odd one out, shadows, same and different, what is missing.</p><div class="topic-chips"><a href="brain-games/">Brain games</a><a href="../play/#brain">Thinking games</a></div></div></li>
-      <li class="subject-card" id="art"><a href="colouring/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-CO-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="colouring/">Art and craft</a></h2><p>Colouring pages with big, clear lines.</p><div class="topic-chips"><a href="colouring/">Colouring pages</a></div></div></li>
-    </ul>
-    <p class="page-intro" style="margin-top:18px">Looking for games? <a href="../play/">All games are on the Play page</a>. More festivals: <a href="diwali/">Diwali sheets</a>.</p>
+    <nav class="jump-row" aria-label="Subjects"><a href="#english">English</a><a href="#maths">Maths</a><a href="#world">World around us (EVS)</a><a href="#thinking">Thinking</a><a href="#art">Art and craft</a><a href="#festivals">Festivals</a></nav>
+    <section class="subject-block" id="english">
+      <h2>English</h2>
+      <ul class="topic-list">
+        <li><a href="english/#letters">Letters A to Z</a><p>One set per letter: learn it, find it, write it.</p></li>
+        <li><a href="english/a-to-z/">A to Z activities</a><p>Practise all the letters together.</p></li>
+        <li><a href="english/#revision">Revision</a><p>Check letters A to E, F to J and more.</p></li>
+        <li><a href="english/#words">Words and vocabulary</a><p>First words and action words.</p></li>
+        <li><a href="../play/phonics/">Phonics lessons</a><p>Hear each letter sound, then play.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="maths">
+      <h2>Maths</h2>
+      <ul class="topic-list">
+        <li><a href="maths/#numbers">Numbers 1 to 10</a><p>One page for each number.</p></li>
+        <li><a href="maths/#counting">Counting</a><p>Count 1 to 5, 6 to 10 and 11 to 20.</p></li>
+        <li><a href="../nursery/pre-maths/">Pre-maths</a><p>Big and small, tall and short, long and short, heavy and light.</p></li>
+        <li><a href="maths/#shapes">Shapes</a><p>Circle, square, triangle and more.</p></li>
+        <li><a href="maths/#number-order">Before, after, between</a><p>Which number comes next?</p></li>
+        <li><a href="maths/#patterns">Patterns</a><p>What comes next in the row?</p></li>
+        <li><a href="../play/#maths">Maths games</a><p>Counting and comparing games.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="world">
+      <h2>World around us (EVS)</h2>
+      <ul class="topic-list">
+        <li><a href="evs/#me">Me, my family and home</a><p>My body, my senses, my family, my home.</p></li>
+        <li><a href="evs/#food">Food</a><p>Fruits, vegetables and food that is good for me.</p></li>
+        <li><a href="evs/#living">Living things and plants</a><p>What is alive? What does a plant need?</p></li>
+        <li><a href="evs/#animals">Animals</a><p>Farm, water, wild and pet animals.</p></li>
+        <li><a href="evs/#transport">Transport and road safety</a><p>Vehicles, wheels and traffic lights.</p></li>
+        <li><a href="evs/#habits">Good habits</a><p>Washing hands, tidying up, magic words.</p></li>
+        <li><a href="../play/#world">World games</a><p>Games about animals and the world.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="thinking">
+      <h2>Thinking</h2>
+      <ul class="topic-list">
+        <li><a href="brain-games/">Brain games</a><p>Odd one out, shadows, same pair, what is missing.</p></li>
+        <li><a href="../play/#brain">Thinking games</a><p>Match, spot and remember games.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="art">
+      <h2>Art and craft</h2>
+      <ul class="topic-list">
+        <li><a href="colouring/">Colouring pages</a><p>Big, clear pictures to colour.</p></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="festivals">
+      <h2>Festivals</h2>
+      <ul class="topic-list">
+        <li><a href="../festivals/christmas/">Christmas</a><p>Stars, trees and counting for Christmas.</p></li>
+        <li><a href="diwali/">Diwali</a><p>Diyas, rangoli and lights.</p></li>
+      </ul>
+    </section>
+    <p class="page-intro" style="margin-top:18px">Looking for games? <a href="../play/">All games are on the Play page</a>.</p>
   </main>
 
   <footer class="footer">
