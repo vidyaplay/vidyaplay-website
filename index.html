@@ -70,6 +70,22 @@
       }, true);
     })();
   </script>
+<style data-alltopics>
+.all-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 40px; margin-top: 10px; }
+.all-col h3 { margin: 6px 0 4px; font-size: 22px; } .all-col h3 a { color: var(--navy); text-decoration: none; }
+.all-col h4 { margin: 14px 0 2px; font-size: 16px; } .all-col h4 a { color: var(--navy); text-decoration: none; }
+.all-col p { margin: 0; line-height: 1.9; font-size: 16px; color: #8A93A6; } .all-col p a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.all-col p a:hover, .all-col a:focus-visible { text-decoration: underline; }
+/* phones: home cards as compact rows (picture left, words right), so the home page is not 8 screens long */
+@media (max-width: 600px) {
+  .home-grid .home-card { display: grid; grid-template-columns: 92px 1fr; column-gap: 12px; align-items: start; padding: 12px; }
+  .home-grid .home-card > a:first-child { grid-row: 1 / span 5; align-self: start !important; }
+  .home-grid .home-card > a:first-child img { width: 92px !important; height: auto; border-radius: 8px; }
+  .home-grid .home-card > *:not(:first-child) { grid-column: 2; }
+  .home-grid .home-card h3 { margin: 2px 0; font-size: 17px; } .home-grid .home-card p { margin: 0 0 8px; font-size: 14px; }
+  .home-grid .home-card .home-btn { justify-self: start; padding: 8px 14px; font-size: 14px; }
+}
+</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">[{"@context":"https://schema.org","@type":"WebSite","name":"VidyaPlay","url":"https://vidyaplay.in/"},{"@context":"https://schema.org","@type":"Organization","name":"VidyaPlay","url":"https://vidyaplay.in/","logo":"https://vidyaplay.in/vidyaplay-icon-512.png","email":"vidyaplay.contact@gmail.com"}]</script>
 </head>
@@ -214,22 +230,25 @@
     </section>
 
     <!-- Browse by topic -->
-    <section class="home-sec">
-      <h2>Browse by topic</h2>
-      <ul class="home-topics" style="margin-top:14px">
-        <li><a class="home-topic" style="background:#FDE7EF" href="lkg/english/"><i aria-hidden="true">Aa</i>Letters</a></li>
-        <li><a class="home-topic" style="background:#E3EEFB" href="lkg/maths/"><i aria-hidden="true">123</i>Numbers</a></li>
-        <li><a class="home-topic" style="background:#E5F5EA" href="lkg/evs/"><i aria-hidden="true">🌳</i>EVS</a></li>
-        <li><a class="home-topic" style="background:#FFF1D6" href="lkg/brain-games/"><i aria-hidden="true">🧩</i>Brain games</a></li>
-        <li><a class="home-topic" style="background:#F0E8FA" href="nursery/pre-writing/"><i aria-hidden="true">✏️</i>Pre-writing</a></li>
-        <li><a class="home-topic" style="background:#E5F5EA" href="nursery/colouring/"><i aria-hidden="true">🎨</i>Colouring</a></li>
-        <li><a class="home-topic" style="background:#E3EEFB" href="play/"><i aria-hidden="true">🎮</i>Play online</a></li>
-        <li><a class="home-topic" style="background:#FFF1D6" href="lkg/english/action-words/"><i aria-hidden="true">🏃</i>Action words</a></li>
-        <li><a class="home-topic" style="background:#FDE7EF" href="festivals/christmas/"><i aria-hidden="true">🎄</i>Christmas</a></li>
-        <li><a class="home-topic" style="background:#E5F5EA" href="lkg/evs/#habits"><i aria-hidden="true">🧼</i>Good habits</a></li>
-        <li><a class="home-topic" style="background:#F0E8FA" href="lkg/english/a-to-z/"><i aria-hidden="true">🔤</i>A to Z</a></li>
-        <li><a class="home-topic" style="background:#E3EEFB" href="nursery/cutting/"><i aria-hidden="true">✂️</i>Cutting</a></li>
-      </ul>
+    <section class="home-sec" id="all-topics">
+      <h2>All topics</h2>
+      <div class="all-topics">
+        <div class="all-col"><h3><a href="nursery/">Nursery · ages 2.5 to 4</a></h3>
+          <h4><a href="nursery/#writing">Writing readiness</a></h4><p><a href="nursery/pre-writing/">Pre-writing lines</a></p>
+          <h4><a href="nursery/#maths">Maths</a></h4><p><a href="nursery/pre-maths/#big-small">Big and small</a> · <a href="nursery/pre-maths/#tall-short">Tall and short</a> · <a href="nursery/pre-maths/#long-short">Long and short</a> · <a href="nursery/pre-maths/#heavy-light">Heavy and light</a> · <a href="play/#maths">Maths games</a></p>
+          <h4><a href="nursery/#art">Art and craft</a></h4><p><a href="nursery/colours/">Colours</a> · <a href="nursery/colouring/">Colouring pages</a> · <a href="nursery/dot-painting/">Dot painting</a> · <a href="nursery/cutting/">Cutting</a></p>
+          <h4><a href="nursery/#thinking">Thinking</a></h4><p><a href="nursery/looking/">Looking and thinking</a> · <a href="play/#brain">Thinking games</a></p>
+          <h4><a href="nursery/#festivals">Festivals</a></h4><p><a href="festivals/christmas/">Christmas</a> · <a href="nursery/diwali/">Diwali</a></p>
+        </div>
+        <div class="all-col"><h3><a href="lkg/">LKG · ages 3.5 to 5</a></h3>
+          <h4><a href="lkg/#english">English</a></h4><p><a href="lkg/english/#letters">Letters A to Z</a> · <a href="lkg/english/a-to-z/">A to Z activities</a> · <a href="lkg/english/#revision">Revision</a> · <a href="lkg/english/#words">Words and vocabulary</a> · <a href="play/phonics/">Phonics lessons</a></p>
+          <h4><a href="lkg/#maths">Maths</a></h4><p><a href="lkg/maths/#numbers">Numbers 1 to 10</a> · <a href="lkg/maths/#counting">Counting</a> · <a href="nursery/pre-maths/">Pre-maths</a> · <a href="lkg/maths/#shapes">Shapes</a> · <a href="lkg/maths/#number-order">Before, after, between</a> · <a href="lkg/maths/#patterns">Patterns</a> · <a href="play/#maths">Maths games</a></p>
+          <h4><a href="lkg/#world">World around us (EVS)</a></h4><p><a href="lkg/evs/#me">Me, my family and home</a> · <a href="lkg/evs/#food">Food</a> · <a href="lkg/evs/#living">Living things and plants</a> · <a href="lkg/evs/#animals">Animals</a> · <a href="lkg/evs/#transport">Transport and road safety</a> · <a href="lkg/evs/#habits">Good habits</a> · <a href="play/#world">World games</a></p>
+          <h4><a href="lkg/#thinking">Thinking</a></h4><p><a href="lkg/brain-games/">Brain games</a> · <a href="play/#brain">Thinking games</a></p>
+          <h4><a href="lkg/#art">Art and craft</a></h4><p><a href="lkg/colouring/">Colouring pages</a></p>
+          <h4><a href="lkg/#festivals">Festivals</a></h4><p><a href="festivals/christmas/">Christmas</a> · <a href="lkg/diwali/">Diwali</a></p>
+        </div>
+      </div>
     </section>
 
     <p class="home-sub" id="start" style="text-align:center;margin-top:30px">New here? <a href="parents/">Read the parent's guide</a>: which sheets first and how long.</p>
