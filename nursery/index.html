@@ -82,6 +82,19 @@
       }, true);
     })();
   </script>
+<style data-hubs>
+.subject-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.subject-card { background: #FFFFFF; border: 1px solid #E6EAF2; border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
+.subject-card img { width: 96px; height: 136px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #E6EAF2; }
+.subject-card h2 { margin: 2px 0 4px; font-size: 22px; }
+.subject-card h2 a { color: var(--navy); text-decoration: none; }
+.subject-card p { margin: 0 0 10px; font-size: 15px; color: #5B6478; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-chips a { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
+.topic-chips a:hover, .topic-chips a:focus-visible { background: var(--blue); color: #FFFFFF; }
+.season-banner { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: #FFF3D6; color: var(--navy); text-decoration: none; font-weight: 700; }
+.season-banner span { font-weight: 400; color: #5B6478; }
+</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Nursery Worksheets","item":"https://vidyaplay.in/nursery/"}]}</script>
 </head>
@@ -95,37 +108,21 @@
     <nav class="site-nav" aria-label="Main menu">
       <div class="nav-item"><a href="../nursery/" aria-current="page">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
         <ul class="nav-menu" id="menu-nursery">
-          <li><a href="../nursery/pre-writing/">Pre-writing</a></li>
-          <li><a href="../nursery/pre-maths/">Pre-maths</a></li>
-          <li><a href="../nursery/colours/">Colours</a></li>
-          <li><a href="../nursery/colouring/">Colouring</a></li>
-          <li><a href="../nursery/dot-painting/">Dot painting</a></li>
-          <li><a href="../nursery/cutting/">Cutting</a></li>
-          <li><a href="../nursery/looking/">Looking and thinking</a></li>
-          <li><a href="../nursery/diwali/">Festivals: Diwali</a></li>
-          <li><a href="../festivals/christmas/">Festivals: Christmas</a></li>
+          <li><a href="../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../nursery/#art">Art and craft</a></li>
+          <li><a href="../nursery/looking/">Thinking</a></li>
+          <li><a href="../festivals/christmas/">Christmas 🎄</a></li>
         </ul></div>
       <div class="nav-item"><a href="../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
         <ul class="nav-menu" id="menu-lkg">
-          <li class="nav-group">English</li>
-          <li><a class="sub" href="../lkg/english/">Letters A to Z</a></li>
-          <li><a class="sub" href="../play/phonics/">Phonics lessons (new)</a></li>
-          <li><a class="sub" href="../lkg/english/action-words/">Words and vocabulary</a></li>
-          <li><a class="sub" href="../lkg/english/a-to-z/">A to Z activities</a></li>
-          <li><a class="sub" href="../lkg/english/a-to-e-revision/">A to E Revision</a></li>
-          <li><a class="sub" href="../lkg/english/f-to-j-revision/">F to J Revision</a></li>
-          <li class="nav-group">Maths</li>
-          <li><a class="sub" href="../lkg/maths/">Numbers, shapes, patterns</a></li>
-          <li><a class="sub" href="../lkg/maths/#pre-maths">Pre-maths concepts</a></li>
-          <li class="nav-group">EVS</li>
-          <li><a class="sub" href="../lkg/evs/">EVS worksheets</a></li>
-          <li class="nav-group">Brain games</li>
-          <li><a class="sub" href="../lkg/brain-games/">Brain games</a></li>
-          <li class="nav-group">Colouring</li>
-          <li><a class="sub" href="../lkg/colouring/">Colouring pages</a></li>
-          <li class="nav-group">Festivals</li>
-          <li><a class="sub" href="../lkg/diwali/">Diwali</a></li>
-          <li><a class="sub" href="../festivals/christmas/">Christmas</a></li>
+          <li><a href="../lkg/english/">English</a></li>
+          <li><a href="../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../lkg/maths/">Maths</a></li>
+          <li><a href="../lkg/evs/">World around us</a></li>
+          <li><a href="../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../festivals/christmas/">Christmas 🎄</a></li>
         </ul></div>
       <a href="../play/phonics/">Phonics</a>
       <a href="../play/">Play</a>
@@ -136,534 +133,17 @@
   <main class="page page-wide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <span>Nursery</span></nav>
     <h1 class="page-title">Nursery Worksheets</h1>
-    <p class="page-intro">Gentle first activities for ages 2.5 to 4: lines, colours, dots, snips and little puzzles. Pick a tab below.</p>
+    <p class="page-intro">Gentle first activities for ages 2.5 to 4: lines, colours, dots, snips and little puzzles. Pick a subject.</p>
     <p class="facts">Free · A4 PDF · Most sheets print in black and white · Ages 2.5 to 4</p>
-    <nav class="tab-bar" role="tablist" aria-label="Nursery topics"><a href="#pre-writing" role="tab">Pre-writing</a><a href="#pre-maths" role="tab">Pre-maths</a><a href="#colours" role="tab">Colours</a><a href="#colouring" role="tab">Colouring</a><a href="#dot-painting" role="tab">Dot painting</a><a href="#cutting" role="tab">Cutting</a><a href="#looking" role="tab">Looking and thinking</a><a href="#festivals" role="tab">Festivals</a></nav>
 
-    <section class="tab-panel" id="pre-writing" role="tabpanel" aria-label="Pre-writing">
-      <h2 class="tab-title">Pre-writing</h2>
-      <p class="page-intro">Six basic lines before letters.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="pre-writing/">Open the pre-writing page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_PreWriting_Pack.pdf" download>Download all (PDF)</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PW-01.webp" width="480" height="679" loading="lazy" alt="Standing Lines pre-writing worksheet">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Standing Lines</h3>
-          <a class="button btn-download" href="../downloads/N-PW-01_Standing_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PW-02.webp" width="480" height="679" loading="lazy" alt="Sleeping Lines pre-writing worksheet">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Sleeping Lines</h3>
-          <a class="button btn-download" href="../downloads/N-PW-02_Sleeping_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PW-03.webp" width="480" height="679" loading="lazy" alt="Slanting Lines pre-writing worksheet">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Slanting Lines</h3>
-          <a class="button btn-download" href="../downloads/N-PW-03_Slanting_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PW-04.webp" width="480" height="679" loading="lazy" alt="Curves pre-writing worksheet">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">Curves</h3>
-          <a class="button btn-download" href="../downloads/N-PW-04_Curves.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PW-05.webp" width="480" height="679" loading="lazy" alt="Zig-Zag Lines pre-writing worksheet">
-          <span class="sheet-code">Worksheet 5</span>
-          <h3 class="sheet-title">Zig-Zag Lines</h3>
-          <a class="button btn-download" href="../downloads/N-PW-05_Zig_Zag_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PW-06.webp" width="480" height="679" loading="lazy" alt="Wavy Lines pre-writing worksheet">
-          <span class="sheet-code">Worksheet 6</span>
-          <h3 class="sheet-title">Wavy Lines</h3>
-          <a class="button btn-download" href="../downloads/N-PW-06_Wavy_Lines.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="tab-panel" id="pre-maths" role="tabpanel" aria-label="Pre-maths">
-      <h2 class="tab-title">Pre-maths</h2>
-      <p class="page-intro">Comparing before numbers: big and small, tall and short, long and short, heavy and light. A new idea every few days.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="pre-maths/">Open the pre-maths page</a><a class="button btn-download" href="../downloads/VidyaPlay_Pre-Maths_Pack.pdf" download>Download all (PDF)</a><a class="button play-btn" href="../play/compare-and-choose/">Play: Big or Small?</a><a class="button play-btn" href="../play/compare-and-choose/?c=tall-short">Play: Tall or Short?</a><a class="button play-btn" href="../play/compare-and-choose/?c=long-short">Play: Long or Short?</a><a class="button play-btn" href="../play/see-saw-guess/">Play: See-saw Guess</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-01.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, big and small: Help Papa Elephant">
-          <span class="sheet-code">Big and small</span>
-          <h3 class="sheet-title">Help Papa Elephant</h3>
-          <a class="button btn-download" href="../downloads/PM-01_Help_Papa_Elephant.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-02.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, big and small: Help Baby Mouse">
-          <span class="sheet-code">Big and small</span>
-          <h3 class="sheet-title">Help Baby Mouse</h3>
-          <a class="button btn-download" href="../downloads/PM-02_Help_Baby_Mouse.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-03.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, tall and short: Help Tall Giraffe">
-          <span class="sheet-code">Tall and short</span>
-          <h3 class="sheet-title">Help Tall Giraffe</h3>
-          <a class="button btn-download" href="../downloads/PM-03_Help_Tall_Giraffe.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-04.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, tall and short: Help Little Rabbit">
-          <span class="sheet-code">Tall and short</span>
-          <h3 class="sheet-title">Help Little Rabbit</h3>
-          <a class="button btn-download" href="../downloads/PM-04_Help_Little_Rabbit.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-05.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, tall and short: Tall and Short Patterns">
-          <span class="sheet-code">Tall and short</span>
-          <h3 class="sheet-title">Tall and Short Patterns</h3>
-          <a class="button btn-download" href="../downloads/PM-05_Tall_and_Short_Patterns.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-06.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, long and short: Help Long Snake">
-          <span class="sheet-code">Long and short</span>
-          <h3 class="sheet-title">Help Long Snake</h3>
-          <a class="button btn-download" href="../downloads/PM-06_Help_Long_Snake.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-07.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, long and short: Help Little Caterpillar">
-          <span class="sheet-code">Long and short</span>
-          <h3 class="sheet-title">Help Little Caterpillar</h3>
-          <a class="button btn-download" href="../downloads/PM-07_Help_Little_Caterpillar.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-08.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, long and short: Long and Short Patterns">
-          <span class="sheet-code">Long and short</span>
-          <h3 class="sheet-title">Long and Short Patterns</h3>
-          <a class="button btn-download" href="../downloads/PM-08_Long_and_Short_Patterns.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-09.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, heavy and light: Help Big Hippo">
-          <span class="sheet-code">Heavy and light</span>
-          <h3 class="sheet-title">Help Big Hippo</h3>
-          <a class="button btn-download" href="../downloads/PM-09_Help_Big_Hippo.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-10.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, heavy and light: Help Little Butterfly">
-          <span class="sheet-code">Heavy and light</span>
-          <h3 class="sheet-title">Help Little Butterfly</h3>
-          <a class="button btn-download" href="../downloads/PM-10_Help_Little_Butterfly.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/PM-11.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, heavy and light: Heavy or Light?">
-          <span class="sheet-code">Heavy and light</span>
-          <h3 class="sheet-title">Heavy or Light?</h3>
-          <a class="button btn-download" href="../downloads/PM-11_Heavy_or_Light.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="tab-panel" id="colours" role="tabpanel" aria-label="Colours"><h2 class="tab-title">Colours</h2><p class="page-intro">A new colour every week: circle, colour and play with each colour.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/">Open all colours</a></div><h3 class="tab-title">Red Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: red! Three happy pages to spot red things, colour a red tomato and a red apple, and find the picture that is not red.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/red/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Red_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CR-01.webp" width="480" height="679" loading="lazy" alt="Red colour worksheet: circle the red pictures">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Red Things</h3>
-          <p class="sheet-text">Circle the pictures that are red.</p>
-          <a class="button btn-download" href="../downloads/N-CR-01_Red_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CR-02.webp" width="480" height="679" loading="lazy" alt="Red colouring worksheet: a tomato and an apple to colour">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Tomato and the Apple</h3>
-          <p class="sheet-text">Colour both pictures red and green.</p>
-          <a class="button btn-download" href="../downloads/N-CR-02_Colour_the_Tomato_and_the_Apple.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CR-03.webp" width="480" height="679" loading="lazy" alt="Red colour worksheet: find the picture that is not red">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Which One Is Not Red?</h3>
-          <p class="sheet-text">Circle the one that is not red in every row.</p>
-          <a class="button btn-download" href="../downloads/N-CR-03_Which_One_Is_Not_Red.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Yellow Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: yellow! Three happy pages to spot yellow things, colour a yellow banana and a yellow duck, and cross the picture that is not yellow.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/yellow/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Yellow_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CY-01.webp" width="480" height="679" loading="lazy" alt="Yellow colour worksheet: circle the yellow pictures">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Yellow Things</h3>
-          <p class="sheet-text">Circle the pictures that are yellow.</p>
-          <a class="button btn-download" href="../downloads/N-CY-01_Yellow_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CY-02.webp" width="480" height="679" loading="lazy" alt="Yellow colouring worksheet: a banana and a duck to colour">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Banana and the Duck</h3>
-          <p class="sheet-text">Colour both pictures yellow.</p>
-          <a class="button btn-download" href="../downloads/N-CY-02_Colour_the_Banana_and_the_Duck.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CY-03.webp" width="480" height="679" loading="lazy" alt="Yellow colour worksheet: find the picture that is not yellow">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Which One Is Not Yellow?</h3>
-          <p class="sheet-text">Cross the one that is not yellow in every row.</p>
-          <a class="button btn-download" href="../downloads/N-CY-03_Which_One_Is_Not_Yellow.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Blue Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: blue! Spot the blue things, colour a big blue sea with a whale, and draw a blue line to help the whale swim home.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/blue/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Blue_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CB-01.webp" width="480" height="679" loading="lazy" alt="Blue colour worksheet: circle the blue pictures">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Blue Things</h3>
-          <p class="sheet-text">Circle the pictures that are blue.</p>
-          <a class="button btn-download" href="../downloads/N-CB-01_Blue_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CB-02.webp" width="480" height="679" loading="lazy" alt="Blue colouring worksheet: a sea with a whale to colour">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Sea</h3>
-          <p class="sheet-text">Colour the sea and the whale blue, the sun yellow.</p>
-          <a class="button btn-download" href="../downloads/N-CB-02_Colour_the_Sea.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CB-03.webp" width="480" height="679" loading="lazy" alt="Blue pencil control worksheet: draw along the road from the whale to the sea">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Help the Whale Reach the Sea</h3>
-          <p class="sheet-text">Draw a blue line along the road to the sea.</p>
-          <a class="button btn-download" href="../downloads/N-CB-03_Help_the_Whale_Reach_the_Sea.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Green Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: green! Spot the green things, colour a big tree with green leaves, and help the frog find the green leaf in an easy maze.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/green/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Green_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CG-01.webp" width="480" height="679" loading="lazy" alt="Green colour worksheet: circle the green pictures">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Green Things</h3>
-          <p class="sheet-text">Circle the pictures that are green.</p>
-          <a class="button btn-download" href="../downloads/N-CG-01_Green_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CG-02.webp" width="480" height="679" loading="lazy" alt="Green colouring worksheet: a big tree to colour">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Tree</h3>
-          <p class="sheet-text">Colour the leaves green and the trunk brown.</p>
-          <a class="button btn-download" href="../downloads/N-CG-02_Colour_the_Tree.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CG-03.webp" width="480" height="679" loading="lazy" alt="Green maze worksheet: help the frog find the green leaf">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Help the Frog Find Green</h3>
-          <p class="sheet-text">Draw a green line through the maze to the leaf.</p>
-          <a class="button btn-download" href="../downloads/N-CG-03_Help_the_Frog_Find_Green.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Orange Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: orange! Spot the orange things, colour only the pictures that are orange in real life, and find 4 differences at a fruit stall.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/orange/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Orange_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-OR-01.webp" width="480" height="679" loading="lazy" alt="Orange colour worksheet: circle the orange pictures">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Orange Things</h3>
-          <p class="sheet-text">Circle the pictures that are orange.</p>
-          <a class="button btn-download" href="../downloads/N-OR-01_Orange_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-OR-02.webp" width="480" height="679" loading="lazy" alt="Orange colouring worksheet: colour the tiger, carrot, fox and goldfish">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Orange Ones</h3>
-          <p class="sheet-text">Colour only the things that are orange in real life.</p>
-          <a class="button btn-download" href="../downloads/N-OR-02_Colour_the_Orange_Ones.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-OR-03.webp" width="480" height="679" loading="lazy" alt="Orange worksheet: spot 4 differences at a fruit stall">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Spot the Difference at the Fruit Stall</h3>
-          <p class="sheet-text">Find 4 differences and circle them.</p>
-          <a class="button btn-download" href="../downloads/N-OR-03_Spot_the_Difference_Fruit_Stall.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Pink Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: pink! Spot the pink things, colour all the icing in the cupcake shop, and count the pink things.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/pink/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Pink_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PK-01.webp" width="480" height="679" loading="lazy" alt="Pink colour worksheet: circle the pink pictures">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Pink Things</h3>
-          <p class="sheet-text">Circle the pictures that are pink.</p>
-          <a class="button btn-download" href="../downloads/N-PK-01_Pink_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PK-02.webp" width="480" height="679" loading="lazy" alt="Pink colouring worksheet: colour the icing on 8 cupcakes">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Pink Cupcake Shop</h3>
-          <p class="sheet-text">Colour all the icing pink.</p>
-          <a class="button btn-download" href="../downloads/N-PK-02_Pink_Cupcake_Shop.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PK-03.webp" width="480" height="679" loading="lazy" alt="Pink counting worksheet: count the pink things">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Count the Pink</h3>
-          <p class="sheet-text">Count the pink things, then circle the number.</p>
-          <a class="button btn-download" href="../downloads/N-PK-03_Count_the_Pink.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Purple Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: purple! Join all the purple things with one line, then colour a big purple butterfly.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/purple/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Purple_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PU-01.webp" width="480" height="679" loading="lazy" alt="Purple colour worksheet: join the purple pictures with a line">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Join the Purple Things</h3>
-          <p class="sheet-text">Draw one line joining all the purple things.</p>
-          <a class="button btn-download" href="../downloads/N-PU-01_Join_the_Purple_Things.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-PU-02.webp" width="480" height="679" loading="lazy" alt="Purple colouring worksheet: a big butterfly to colour">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Butterfly</h3>
-          <p class="sheet-text">Colour the big butterfly purple.</p>
-          <a class="button btn-download" href="../downloads/N-PU-02_Colour_the_Butterfly.pdf" download>Download PDF</a>
-        </li>
-      </ul><h3 class="tab-title">Brown Colour Worksheets for Nursery</h3><p class="page-intro">Colour of the week: brown! Draw a line from each brown thing to the basket, then colour a big teddy bear brown.</p><div class="buttons tab-buttons"><a class="button btn-blue" href="colours/brown/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Brown_Pack.pdf" download>Download all (PDF)</a></div><ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-BR-01.webp" width="480" height="679" loading="lazy" alt="Brown colour worksheet: put the brown things in the basket">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Brown Basket</h3>
-          <p class="sheet-text">Draw a line from each brown picture to the basket.</p>
-          <a class="button btn-download" href="../downloads/N-BR-01_Brown_Basket.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-BR-02.webp" width="480" height="679" loading="lazy" alt="Brown colouring worksheet: a big teddy bear to colour">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Bear</h3>
-          <p class="sheet-text">Colour the big bear brown.</p>
-          <a class="button btn-download" href="../downloads/N-BR-02_Colour_the_Bear.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-    <section class="tab-panel" id="colouring" role="tabpanel" aria-label="Colouring Pages for Nursery">
-      <h2 class="tab-title">Colouring Pages for Nursery</h2>
-      <p class="page-intro">Big pictures with thick lines, perfect for scribbling. A small colour picture in the corner shows which colours to use.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="colouring/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Colouring_Pack.pdf" download>Download all (PDF)</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-01.webp" width="480" height="679" loading="lazy" alt="Apple colouring page">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Colour the Apple</h3>
-          <p class="sheet-text">Colour me red!</p>
-          <a class="button btn-download" href="../downloads/N-CO-01_Colour_the_Apple.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-02.webp" width="480" height="679" loading="lazy" alt="Duck colouring page">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Colour the Duck</h3>
-          <p class="sheet-text">Colour me yellow!</p>
-          <a class="button btn-download" href="../downloads/N-CO-02_Colour_the_Duck.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-03.webp" width="480" height="679" loading="lazy" alt="Fish colouring page">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Colour the Fish</h3>
-          <p class="sheet-text">Colour me orange and white!</p>
-          <a class="button btn-download" href="../downloads/N-CO-03_Colour_the_Fish.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-04.webp" width="480" height="679" loading="lazy" alt="Ball colouring page">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">Colour the Ball</h3>
-          <p class="sheet-text">Colour me red, yellow and blue!</p>
-          <a class="button btn-download" href="../downloads/N-CO-04_Colour_the_Ball.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-05.webp" width="480" height="679" loading="lazy" alt="Bear colouring page">
-          <span class="sheet-code">Worksheet 5</span>
-          <h3 class="sheet-title">Colour the Bear</h3>
-          <p class="sheet-text">Colour me brown and red!</p>
-          <a class="button btn-download" href="../downloads/N-CO-05_Colour_the_Bear.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-06.webp" width="480" height="679" loading="lazy" alt="Pig colouring page">
-          <span class="sheet-code">Worksheet 6</span>
-          <h3 class="sheet-title">Colour the Pig</h3>
-          <p class="sheet-text">Colour me pink!</p>
-          <a class="button btn-download" href="../downloads/N-CO-06_Colour_the_Pig.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-07.webp" width="480" height="679" loading="lazy" alt="Flamingo colouring page">
-          <span class="sheet-code">Worksheet 7</span>
-          <h3 class="sheet-title">Colour the Flamingo</h3>
-          <p class="sheet-text">Colour me pink!</p>
-          <a class="button btn-download" href="../downloads/N-CO-07_Colour_the_Flamingo.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-08.webp" width="480" height="679" loading="lazy" alt="Butterfly colouring page">
-          <span class="sheet-code">Worksheet 8</span>
-          <h3 class="sheet-title">Colour the Butterfly</h3>
-          <p class="sheet-text">Colour me purple and yellow!</p>
-          <a class="button btn-download" href="../downloads/N-CO-08_Colour_the_Butterfly.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-09.webp" width="480" height="679" loading="lazy" alt="Fox colouring page">
-          <span class="sheet-code">Worksheet 9</span>
-          <h3 class="sheet-title">Colour the Fox</h3>
-          <p class="sheet-text">Colour me orange and white!</p>
-          <a class="button btn-download" href="../downloads/N-CO-09_Colour_the_Fox.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-10.webp" width="480" height="679" loading="lazy" alt="Goldfish colouring page">
-          <span class="sheet-code">Worksheet 10</span>
-          <h3 class="sheet-title">Colour the Goldfish</h3>
-          <p class="sheet-text">Colour me orange!</p>
-          <a class="button btn-download" href="../downloads/N-CO-10_Colour_the_Goldfish.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-11.webp" width="480" height="679" loading="lazy" alt="Carrot colouring page">
-          <span class="sheet-code">Worksheet 11</span>
-          <h3 class="sheet-title">Colour the Carrot</h3>
-          <p class="sheet-text">Colour me orange and green!</p>
-          <a class="button btn-download" href="../downloads/N-CO-11_Colour_the_Carrot.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CO-12.webp" width="480" height="679" loading="lazy" alt="Pear colouring page">
-          <span class="sheet-code">Worksheet 12</span>
-          <h3 class="sheet-title">Colour the Pear</h3>
-          <p class="sheet-text">Colour me green and brown!</p>
-          <a class="button btn-download" href="../downloads/N-CO-12_Colour_the_Pear.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-    <section class="tab-panel" id="dot-painting" role="tabpanel" aria-label="Dot Painting Worksheets">
-      <h2 class="tab-title">Dot Painting Worksheets</h2>
-      <p class="page-intro">Big circles to dot with a dot marker, a cotton bud dipped in paint, or a fingertip. Great for little hands and counting.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="dot-painting/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Dot_Painting_Pack.pdf" download>Download all (PDF)</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-DP-01.webp" width="480" height="679" loading="lazy" alt="Dot painting worksheet: caterpillar and balloons">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Dot the Caterpillar</h3>
-          <p class="sheet-text">6 big dots, then 5 balloons.</p>
-          <a class="button btn-download" href="../downloads/N-DP-01_Dot_the_Caterpillar.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-DP-02.webp" width="480" height="679" loading="lazy" alt="Dot painting worksheet: ladybird with 6 spots">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Dot the Ladybird</h3>
-          <p class="sheet-text">Give the ladybird 6 spots.</p>
-          <a class="button btn-download" href="../downloads/N-DP-02_Dot_the_Ladybird.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-DP-03.webp" width="480" height="679" loading="lazy" alt="Dot painting worksheet: bunch of grapes and oranges">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Dot the Grapes</h3>
-          <p class="sheet-text">10 grapes and 4 oranges to dot.</p>
-          <a class="button btn-download" href="../downloads/N-DP-03_Dot_the_Grapes.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-DP-04.webp" width="480" height="679" loading="lazy" alt="Dot painting worksheet: two rangoli flowers">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">Rangoli Dots</h3>
-          <p class="sheet-text">Finish two rangolis with dots.</p>
-          <a class="button btn-download" href="../downloads/N-DP-04_Rangoli_Dots.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-    <section class="tab-panel" id="cutting" role="tabpanel" aria-label="Cutting Practice Worksheets">
-      <h2 class="tab-title">Cutting Practice Worksheets</h2>
-      <p class="page-intro">Thick lines that start at the edge of the paper, so little ones can begin cutting right away. Straight first, then wavy, zig-zag and curves.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="cutting/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Cutting_Pack.pdf" download>Download all (PDF)</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CP-01.webp" width="480" height="679" loading="lazy" alt="Cutting worksheet: straight lines">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Cut Straight Lines</h3>
-          <p class="sheet-text">5 straight lines to the pictures.</p>
-          <a class="button btn-download" href="../downloads/N-CP-01_Cut_Straight_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CP-02.webp" width="480" height="679" loading="lazy" alt="Cutting worksheet: wavy lines">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Cut Wavy Lines</h3>
-          <p class="sheet-text">Gentle waves to the pictures.</p>
-          <a class="button btn-download" href="../downloads/N-CP-02_Cut_Wavy_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CP-03.webp" width="480" height="679" loading="lazy" alt="Cutting worksheet: zig-zag lines">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Cut Zig-Zag Lines</h3>
-          <p class="sheet-text">Up and down, turn the paper.</p>
-          <a class="button btn-download" href="../downloads/N-CP-03_Cut_ZigZag_Lines.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-CP-04.webp" width="480" height="679" loading="lazy" alt="Cutting worksheet: bumpy curves">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">Cut Bumpy Curves</h3>
-          <p class="sheet-text">Round bumps to the pictures.</p>
-          <a class="button btn-download" href="../downloads/N-CP-04_Cut_Bumpy_Curves.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-    <section class="tab-panel" id="looking" role="tabpanel" aria-label="Looking and Thinking Worksheets">
-      <h2 class="tab-title">Looking and Thinking Worksheets</h2>
-      <p class="page-intro">Bright pictures to spot, compare and match. These build the looking skills children need before reading and maths.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="looking/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Looking_Pack.pdf" download>Download all (PDF)</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-IS-01.webp" width="480" height="679" loading="lazy" alt="I Spy worksheet: find 3 balls">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">I Spy 3 Balls</h3>
-          <p class="sheet-text">Find and circle 3 balls.</p>
-          <a class="button btn-download" href="../downloads/N-IS-01_I_Spy_3_Balls.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-IS-02.webp" width="480" height="679" loading="lazy" alt="Odd one out worksheet">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Which One Is Different?</h3>
-          <p class="sheet-text">Circle the odd one in each row.</p>
-          <a class="button btn-download" href="../downloads/N-IS-02_Which_One_Is_Different.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-IS-03.webp" width="480" height="679" loading="lazy" alt="Shadow matching worksheet">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Match the Shadow</h3>
-          <p class="sheet-text">Draw a line to the right shadow.</p>
-          <a class="button btn-download" href="../downloads/N-IS-03_Match_the_Shadow.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-IS-04.webp" width="480" height="679" loading="lazy" alt="Pattern worksheet: what comes next">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">What Comes Next?</h3>
-          <p class="sheet-text">Easy AB patterns to finish.</p>
-          <a class="button btn-download" href="../downloads/N-IS-04_What_Comes_Next.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-    <section class="tab-panel" id="festivals" role="tabpanel" aria-label="Festival Worksheets for Nursery">
-<!-- christmas-tab -->
-      <h2 class="tab-title">Christmas Worksheets 🎄</h2>
-      <p class="page-intro">New: 10 festive sheets. Five easy ones for age 3 and up, and five a bit harder for age 4 and up.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="../festivals/christmas/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Christmas_Pack.pdf" download>Download all (PDF)</a></div>
-<!-- /christmas-tab -->
-      <h2 class="tab-title">Diwali Worksheets for Nursery</h2>
-      <p class="page-intro">Celebrate Diwali with four happy diya pages: dot and colour a big diya, count diyas from 1 to 5, trace lines to the diyas, and find the big diya.</p>
-      <div class="buttons tab-buttons"><a class="button btn-blue" href="diwali/">Open this page</a><a class="button btn-download" href="../downloads/VidyaPlay_Nursery_Diwali_Pack.pdf" download>Download all (PDF)</a></div>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-FS-01.webp" width="480" height="679" loading="lazy" alt="Diwali worksheet: a big diya with circles to dot and a flame to colour">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Decorate the Diya</h3>
-          <p class="sheet-text">Dot the circles, then colour the flame yellow and orange.</p>
-          <a class="button btn-download" href="../downloads/N-FS-01_Decorate_the_Diya.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-FS-02.webp" width="480" height="679" loading="lazy" alt="Diwali counting worksheet: rows of 1 to 5 diyas with numbers">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Count the Diyas</h3>
-          <p class="sheet-text">Count 1 to 5 diyas and colour the flames.</p>
-          <a class="button btn-download" href="../downloads/N-FS-02_Count_the_Diyas.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-FS-03.webp" width="480" height="679" loading="lazy" alt="Diwali pre-writing worksheet: trace lines from stars to diyas">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Help the Sparkle Reach the Diya</h3>
-          <p class="sheet-text">Trace straight, wavy, zig-zag and bumpy lines.</p>
-          <a class="button btn-download" href="../downloads/N-FS-03_Help_the_Sparkle_Reach_the_Diya.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../images/worksheets/N-FS-04.webp" width="480" height="679" loading="lazy" alt="Diwali worksheet: circle the big diya in each row">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">Big and Small Diyas</h3>
-          <p class="sheet-text">Circle the big diya, colour the small flames.</p>
-          <a class="button btn-download" href="../downloads/N-FS-04_Big_and_Small_Diyas.pdf" download>Download PDF</a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Share on WhatsApp -->
-    <div class="buttons">
-      <a class="button whatsapp" href="https://wa.me/?text=Free%20Nursery%20worksheets%20from%20VidyaPlay%3A%20https%3A%2F%2Fvidyaplay.in%2Fnursery%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
-    </div>
-
+    <a class="season-banner" href="../festivals/christmas/">🎄 Christmas worksheets are here! <span>10 festive sheets for ages 3 and up.</span></a>
+    <ul class="subject-grid">
+      <li class="subject-card" id="writing"><a href="pre-writing/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-PW-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="pre-writing/">Writing readiness</a></h2><p>Six first lines before letters.</p><div class="topic-chips"><a href="pre-writing/">Pre-writing lines</a></div></div></li>
+      <li class="subject-card" id="maths"><a href="pre-maths/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/PM-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="pre-maths/">Maths</a></h2><p>Big and small, tall and short, long and short, heavy and light.</p><div class="topic-chips"><a href="pre-maths/">Pre-maths</a><a href="../play/#maths">Maths games</a></div></div></li>
+      <li class="subject-card" id="art"><a href="colours/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-CR-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="colours/">Art and craft</a></h2><p>Colours, colouring, dot painting and first cutting.</p><div class="topic-chips"><a href="colours/">Colours</a><a href="colouring/">Colouring</a><a href="dot-painting/">Dot painting</a><a href="cutting/">Cutting</a></div></div></li>
+      <li class="subject-card" id="thinking"><a href="looking/" tabindex="-1" aria-hidden="true"><img src="../images/worksheets/N-IS-01.webp" width="96" height="136" loading="lazy" alt=""></a><div><h2><a href="looking/">Thinking</a></h2><p>Spot, compare and match: looking skills for reading and maths.</p><div class="topic-chips"><a href="looking/">Looking and thinking</a><a href="../play/#brain">Thinking games</a></div></div></li>
+    </ul>
+    <p class="page-intro" style="margin-top:18px">Looking for games? <a href="../play/">All games are on the Play page</a>. More festivals: <a href="diwali/">Diwali sheets</a>.</p>
   </main>
 
   <footer class="footer">
@@ -672,21 +152,6 @@
   </footer>
 
 
-  <script>
-    // Tabs: show one panel at a time (all panels stay readable without JavaScript)
-    (function () {
-      var tabs = document.querySelectorAll('.tab-bar a'), panels = document.querySelectorAll('.tab-panel');
-      function show(id) {
-        var found = false;
-        panels.forEach(function (p) { var on = p.id === id; p.hidden = !on; found = found || on; });
-        if (!found) { panels.forEach(function (p, i) { p.hidden = i !== 0; }); id = panels[0].id; }
-        tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('href') === '#' + id ? 'true' : 'false'); });
-      }
-      tabs.forEach(function (t) { t.addEventListener('click', function (e) {
-        e.preventDefault(); var id = t.getAttribute('href').slice(1); history.replaceState(null, '', '#' + id); show(id); }); });
-      show(location.hash.slice(1));
-    })();
-  </script>
 <!-- nav-menu -->
   <script>
     // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
