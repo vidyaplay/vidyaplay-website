@@ -63,8 +63,10 @@
     .opt.ts { align-items: flex-end; padding-bottom: 8%; } .opt.ts img { height: auto; }
     .opts.ls { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-left: auto; margin-right: auto; }
     .opt.ls { aspect-ratio: 3; justify-content: flex-start; padding-left: 5%; }
+    .game-card.ls .who img { width: 148px; }
+    .game-card.ls .who { gap: 12px; }
     @media (max-width: 480px), (max-height: 720px) { .pick { gap: 6px; } .pick button { padding: 6px 9px !important; font-size: 13px !important; }
-      .game-card.ls .who, .game-card.ls .bubble { min-height: 66px; } .game-card.ls .bubble { font-size: 17px; padding: 6px 12px; } .game-card.ls .who img { height: 60px; }
+      .game-card.ls .who, .game-card.ls .bubble { min-height: 66px; } .game-card.ls .bubble { font-size: 17px; padding: 6px 12px; } .game-card.ls .who img { height: 60px; width: 104px; }
       .game-card.ls .opts { gap: 8px; margin-top: 6px; } .game-card.ls .opt.ls { aspect-ratio: 4; } .game-card.ls .game-ask { font-size: 15px; } .game-card.ls .pick { margin-bottom: 6px; } }
     @media (min-width: 481px) and (max-height: 720px) { .game-card.ls .opts.ls { max-width: 340px; } }
     .pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
