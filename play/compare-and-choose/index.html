@@ -187,7 +187,6 @@
         <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
         <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
       </div>
-      <div class="pick" id="pick" role="group" aria-label="Choose a game"><button type="button" data-c="big-small" aria-pressed="false">🐘 Big and small</button><button type="button" data-c="tall-short" aria-pressed="false">🦒 Tall and short</button><button type="button" data-c="long-short" aria-pressed="false">🐍 Long and short</button></div>
       <div class="stage" id="stage">
         <div class="who" id="who"><img id="whoImg" src="elephant.webp" alt="" width="150" height="130"><p class="bubble" id="bubble" aria-live="polite">Papa Elephant wants the big one. Tap it!</p></div>
         <div class="opts" id="opts"></div>
@@ -213,6 +212,9 @@
         <a class="button btn-print" href="../../downloads/PM-04_Help_Little_Rabbit.pdf" download>Print: Help Little Rabbit (PDF)</a>
         <a class="button btn-print" href="../../downloads/PM-06_Help_Long_Snake.pdf" download>Print: Help Long Snake (PDF)</a>
         <a class="button btn-print" href="../../downloads/PM-07_Help_Little_Caterpillar.pdf" download>Print: Help Little Caterpillar (PDF)</a>
+        <a class="button btn-blue cmp-link" data-c="big-small" href="./?c=big-small">🐘 Big or Small?</a>
+        <a class="button btn-blue cmp-link" data-c="tall-short" href="./?c=tall-short">🦒 Tall or Short?</a>
+        <a class="button btn-blue cmp-link" data-c="long-short" href="./?c=long-short">🐍 Long or Short?</a>
         <a class="button btn-blue" href="../">More games</a>
       </div>
     </div>
@@ -243,6 +245,11 @@
         line: { long: "Long Snake wants the long one. Tap it!", short: "Little Caterpillar wants the short one. Tap it!" }, clip: { long: "want_long", short: "want_short_cat" },
         word: { long: "Long", short: "Short" }, w: {'pencil': 42.1, 'scarf': 42.5, 'ribbon': 50.7, 'brush': 53.0, 'sock': 45.9, 'train': 41.4}, tip: "Look at both pictures. Which one is long? Which one is short?", win: ["🐍🐛💛", "Long for Long Snake. Short for Little Caterpillar."] } };
     var C = "big-small"; try { var q = new URLSearchParams(location.search).get("c"); if (CONCEPTS[q]) C = q; } catch (e) {}
+    var GAME = { "big-small": "Big or Small?", "tall-short": "Tall or Short?", "long-short": "Long or Short?" };
+    document.querySelector(".page-title").textContent = GAME[C]; var cr = document.querySelector(".crumbs span"); if (cr) cr.textContent = GAME[C];
+    document.title = GAME[C] + " Comparing Game for Kids | VidyaPlay";
+    document.querySelectorAll(".cmp-link").forEach(function (a) { if (a.dataset.c === C) a.style.display = "none"; });
+    var fx = document.querySelector(".facts"); if (fx) fx.textContent = "Pre-maths · " + { "big-small": "Big and small", "tall-short": "Tall and short", "long-short": "Long and short" }[C] + " · Ages 3 to 5";
     function K() { return CONCEPTS[C]; }
     function tsw(item) { return Math.min(40, 80 / (K().asp[item] || 2)).toFixed(1); }   // same width for tall and short; the tall one fits the card
     function lsw(item, kind) { return kind === "long" ? 86 : K().w[item]; }   // same thickness; both start on one left line
@@ -365,7 +372,7 @@
     }
     document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
     document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
-    document.querySelectorAll("#pick button").forEach(function (b) { b.addEventListener("click", function () { if (C === b.dataset.c && started) return; C = b.dataset.c; try { history.replaceState(null, "", "?c=" + C); } catch (e) {} newGame(); }); });
+    if (false) document.querySelectorAll("#pick button").forEach(function (b) { b.addEventListener("click", function () { if (C === b.dataset.c && started) return; C = b.dataset.c; try { history.replaceState(null, "", "?c=" + C); } catch (e) {} newGame(); }); });
     newGame();
   })();
   </script>
@@ -392,7 +399,7 @@
   <script>
     // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
     (function () {
-      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var slug = location.pathname.split("/").filter(Boolean).pop(); try { var cq = new URLSearchParams(location.search).get("c"); if (cq === "tall-short" || cq === "long-short") slug = "compare-" + cq; } catch (e) {}
       var box = document.getElementById("win") || document.getElementById("end");
       if (!box || !slug) return;
       function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
