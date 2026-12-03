@@ -206,12 +206,14 @@
 
     <div class="game-help">
       <div class="buttons">
-        <a class="button btn-print" href="../../downloads/PM-01_Help_Papa_Elephant.pdf" download>Print: Help Papa Elephant (PDF)</a>
-        <a class="button btn-print" href="../../downloads/PM-02_Help_Baby_Mouse.pdf" download>Print: Help Baby Mouse (PDF)</a>
-        <a class="button btn-print" href="../../downloads/PM-03_Help_Tall_Giraffe.pdf" download>Print: Help Tall Giraffe (PDF)</a>
-        <a class="button btn-print" href="../../downloads/PM-04_Help_Little_Rabbit.pdf" download>Print: Help Little Rabbit (PDF)</a>
-        <a class="button btn-print" href="../../downloads/PM-06_Help_Long_Snake.pdf" download>Print: Help Long Snake (PDF)</a>
-        <a class="button btn-print" href="../../downloads/PM-07_Help_Little_Caterpillar.pdf" download>Print: Help Little Caterpillar (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="big-small" href="../../downloads/PM-01_Help_Papa_Elephant.pdf" download>Print: Help Papa Elephant (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="big-small" href="../../downloads/PM-02_Help_Baby_Mouse.pdf" download>Print: Help Baby Mouse (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="tall-short" href="../../downloads/PM-03_Help_Tall_Giraffe.pdf" download>Print: Help Tall Giraffe (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="tall-short" href="../../downloads/PM-04_Help_Little_Rabbit.pdf" download>Print: Help Little Rabbit (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="tall-short" href="../../downloads/PM-05_Tall_and_Short_Patterns.pdf" download>Print: Tall and Short Patterns (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="long-short" href="../../downloads/PM-06_Help_Long_Snake.pdf" download>Print: Help Long Snake (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="long-short" href="../../downloads/PM-07_Help_Little_Caterpillar.pdf" download>Print: Help Little Caterpillar (PDF)</a>
+        <a class="button btn-print cmp-print" data-c="long-short" href="../../downloads/PM-08_Long_and_Short_Patterns.pdf" download>Print: Long and Short Patterns (PDF)</a>
         <a class="button btn-blue cmp-link" data-c="big-small" href="./?c=big-small">🐘 Big or Small?</a>
         <a class="button btn-blue cmp-link" data-c="tall-short" href="./?c=tall-short">🦒 Tall or Short?</a>
         <a class="button btn-blue cmp-link" data-c="long-short" href="./?c=long-short">🐍 Long or Short?</a>
@@ -249,6 +251,7 @@
     document.querySelector(".page-title").textContent = GAME[C]; var cr = document.querySelector(".crumbs span"); if (cr) cr.textContent = GAME[C];
     document.title = GAME[C] + " Comparing Game for Kids | VidyaPlay";
     document.querySelectorAll(".cmp-link").forEach(function (a) { if (a.dataset.c === C) a.style.display = "none"; });
+    document.querySelectorAll(".cmp-print").forEach(function (a) { if (a.dataset.c !== C) a.style.display = "none"; });   // only this game's worksheets
     var fx = document.querySelector(".facts"); if (fx) fx.textContent = "Pre-maths · " + { "big-small": "Big and small", "tall-short": "Tall and short", "long-short": "Long and short" }[C] + " · Ages 3 to 5";
     function K() { return CONCEPTS[C]; }
     function tsw(item) { return Math.min(40, 80 / (K().asp[item] || 2)).toFixed(1); }   // same width for tall and short; the tall one fits the card
