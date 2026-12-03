@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>See-saw Guess: Heavy or Light Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free pre-maths game for ages 3 to 5: which side of the see-saw goes down? Tap the heavy one and watch it tip. Heavy and light. Works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/see-saw-guess/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="See-saw Guess: Heavy or Light Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: which side of the see-saw goes down? Tap the heavy one and watch it tip. Heavy and light. Works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/see-saw-guess/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .game-card { position: relative; max-width: 480px; margin: 0 auto 20px; padding: 12px 10px 14px; border-radius: 24px; background: var(--bg, #FDEFF4); text-align: center; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .go { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: rgba(255, 255, 255, .55); }
+    .go[hidden] { display: none; }
+    .tip { margin: 8px 0 0; font-size: 15px; color: #5A6377; }
+    .heard { margin: 4px 0 0; min-height: 30px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .win { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px 14px;
+      border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44, 53, 80, 0.18); }
+    .win[hidden] { display: none; }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win-big { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+    .win-text { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .btn-print { background: var(--green); }
+    .game-help { max-width: 480px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
+    .game-card { --bg: #F1E9FB; }
+    .stage { position: relative; width: 100%; border-radius: 18px; background: #FFFFFF; padding: 10px 8px 0; overflow: hidden; }
+    .who { display: flex; align-items: center; gap: 10px; min-height: 84px; }
+    .who img { width: 84px; height: 78px; object-fit: contain; flex: none; }
+    .bubble { position: relative; flex: 1; min-height: 78px; display: flex; align-items: center; padding: 8px 14px; border-radius: 18px; background: #F1E9FB; font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
+    .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #F1E9FB; border-left: 0; }
+    .board { position: relative; height: 250px; }
+    .pivot { position: absolute; left: 50%; bottom: 14px; width: 0; height: 0; margin-left: -34px; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 58px solid #7B4CC9; }
+    .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #BFE6A8; }
+    .plank { position: absolute; left: 4%; right: 4%; bottom: 72px; height: 16px; border-radius: 8px; background: #C98B4E; box-shadow: inset 0 -4px 0 #8A5A2B;
+      transform-origin: 50% 50%; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+    .seat { position: absolute; bottom: 14px; width: 40%; aspect-ratio: 1; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+    .seat.l { left: 0; } .seat.r { right: 0; }
+    .seat img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+    .seat:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }
+    .seat.wig img { animation: shake .5s ease-in-out; }
+    .seat.hint { animation: glow .8s ease-in-out 2; }
+    .seat.got::after { content: "✓"; position: absolute; right: 2px; top: 2px; width: 32px; height: 32px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 20px; font-weight: 800; line-height: 32px; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .dots span { width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 3px solid #B99BE3; }
+    .dots span.full { background: #7B4CC9; border-color: #5A2FA3; }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+    @keyframes glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 6px #FFD23F; } }
+    @media (max-width: 380px), (max-height: 700px) { .board { height: 210px; } .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img { width: 64px; height: 60px; } .plank { bottom: 64px; } .pivot { border-bottom-width: 50px; } }
+    @media (prefers-reduced-motion: reduce) { .plank, .seat img, .seat { transition: none !important; animation: none !important; } }
+
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"See-saw Guess: Heavy or Light?","item":"https://vidyaplay.in/play/see-saw-guess/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Pre-writing</a></li>
+          <li><a href="../../nursery/pre-maths/">Pre-maths</a></li>
+          <li><a href="../../nursery/colours/">Colours</a></li>
+          <li><a href="../../nursery/colouring/">Colouring</a></li>
+          <li><a href="../../nursery/dot-painting/">Dot painting</a></li>
+          <li><a href="../../nursery/cutting/">Cutting</a></li>
+          <li><a href="../../nursery/looking/">Looking and thinking</a></li>
+          <li><a href="../../nursery/diwali/">Festivals: Diwali</a></li>
+          <li><a href="../../festivals/christmas/">Festivals: Christmas</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li class="nav-group">English</li>
+          <li><a class="sub" href="../../lkg/english/">Letters A to Z</a></li>
+          <li><a class="sub" href="../../play/phonics/">Phonics lessons (new)</a></li>
+          <li><a class="sub" href="../../lkg/english/action-words/">Words and vocabulary</a></li>
+          <li><a class="sub" href="../../lkg/english/a-to-z/">A to Z activities</a></li>
+          <li><a class="sub" href="../../lkg/english/a-to-e-revision/">A to E Revision</a></li>
+          <li><a class="sub" href="../../lkg/english/f-to-j-revision/">F to J Revision</a></li>
+          <li class="nav-group">Maths</li>
+          <li><a class="sub" href="../../lkg/maths/">Numbers, shapes, patterns</a></li>
+          <li><a class="sub" href="../../lkg/maths/#pre-maths">Pre-maths concepts</a></li>
+          <li class="nav-group">EVS</li>
+          <li><a class="sub" href="../../lkg/evs/">EVS worksheets</a></li>
+          <li class="nav-group">Brain games</li>
+          <li><a class="sub" href="../../lkg/brain-games/">Brain games</a></li>
+          <li class="nav-group">Colouring</li>
+          <li><a class="sub" href="../../lkg/colouring/">Colouring pages</a></li>
+          <li class="nav-group">Festivals</li>
+          <li><a class="sub" href="../../lkg/diwali/">Diwali</a></li>
+          <li><a class="sub" href="../../festivals/christmas/">Christmas</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>See-saw Guess</span>
+    </nav>
+    <p class="back-link"><a class="button btn-download" href="../../nursery/pre-maths/#heavy-light">&larr; Back to Pre-maths worksheets</a></p>
+
+    <h1 class="page-title">See-saw Guess: Heavy or Light?</h1>
+    <p class="facts">Pre-maths · Heavy and light · Ages 3 to 5</p>
+
+    <section class="game-card" id="card" aria-label="See-saw Guess game">
+      <div class="game-top">
+        <p class="game-ask">Which side will go <span class="orange">down</span>?</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="who"><img src="hippo.webp" alt="" width="120" height="110"><p class="bubble" id="bubble" aria-live="polite">Which side will go down? Tap the heavy one!</p></div>
+        <div class="board">
+          <div class="pivot" aria-hidden="true"></div>
+          <div class="plank" id="plank"><button class="seat l" id="seatL" type="button"><img alt=""></button><button class="seat r" id="seatR" type="button"><img alt=""></button></div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
+        <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="tip">Heavy things push the see-saw down. Light things go up.</p>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <p class="score-text" id="score" aria-live="polite">0 of 6 done</p>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">🦛⬇️🦋⬆️</div>
+        <p class="win-big">Well done! Heavy goes down.</p>
+        <p class="win-text">Light things go up. Try it at home with a ruler and a pencil.</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-print" href="../../downloads/PM-09_Help_Big_Hippo.pdf" download>Print: Help Big Hippo (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-10_Help_Little_Butterfly.pdf" download>Print: Help Little Butterfly (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-11_Heavy_or_Light.pdf" download>Print: Heavy or Light? (PDF)</a>
+        <a class="button btn-blue" href="../compare-and-choose/">🐘 Big or Small?</a>
+        <a class="button btn-blue" href="../compare-and-choose/?c=tall-short">🦒 Tall or Short?</a>
+        <a class="button btn-blue" href="../compare-and-choose/?c=long-short">🐍 Long or Short?</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 3 minutes. Before your child taps, ask: which one is heavy? Which side will go down? After the game, make a see-saw with a ruler on a pencil and try a coin and a paper clip.
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // See-saw Guess: two things on a level see-saw; tap the heavy one and the see-saw tips to its side.
+    var PAIRS = [["brick", "feather"], ["watermelon", "balloon"], ["bucket", "cup"], ["stone", "leaf"], ["bag", "pencil"], ["brick", "pillow"], ["watermelon", "grapes"]];
+    var NAMES = ["ask_seesaw", "yes_down", "heavy", "light", "try_again"];
+
+    var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        if (kind === "click") { tone(900, 1300, 0, 0.08, 0.25); tone(1300, 1600, 0.06, 0.06, 0.18); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+        if (kind === "ding") { tone(880, 1760, 0, 0.25, 0.22); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) { /* no sound: the game still works */ }
+    }
+    var clips = {};
+    NAMES.forEach(function (k) {
+      var a = new Audio(); a.preload = "auto";
+      a.addEventListener("canplaythrough", function () { a._ok = true; }); a.addEventListener("error", function () { a._ok = false; });
+      a.src = "audio/" + k + ".mp3"; clips[k] = a;
+    });
+    function stopClips() { NAMES.forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); }
+    var voice = null;
+    function pickVoice() {
+      if (!window.speechSynthesis) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return v.localService && /^en/i.test(v.lang); })[0] || null;
+    }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var pendingT = [];
+    function later(fn, ms) { pendingT.push(setTimeout(fn, ms)); }
+    function cancelLater() { pendingT.forEach(clearTimeout); pendingT = []; }
+    function speak(text, then) {
+      var done = false; function once() { if (done) return; done = true; if (then) then(); }
+      if (!window.speechSynthesis) { if (then) later(once, 900); return; }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85;
+        if (then) { u.onend = once; later(once, 4200); } window.speechSynthesis.speak(u); } catch (e) { if (then) later(once, 900); }
+    }
+    function say(names, text, then) {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (!soundOn) { if (then) later(then, 900); return; }
+      var list = names.map(function (n) { return clips[n]; });
+      if (list.some(function (c) { return !c || c._ok === false; })) { speak(text, then); return; }
+      var i = 0;
+      (function next() {
+        if (i >= list.length) { if (then) then(); return; }
+        var c = list[i++]; c.currentTime = 0; c.onended = function () { c.onended = null; next(); };
+        var pr = c.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (err && (err.name === "NotAllowedError" || err.name === "NotSupportedError")) { c.onended = null; speak(text, then); } });
+      })();
+    }
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+      if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    });
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+
+    var plank = document.getElementById("plank"), seats = [document.getElementById("seatL"), document.getElementById("seatR")], bubble = document.getElementById("bubble"),
+        heard = document.getElementById("heard"), score = document.getElementById("score"), win = document.getElementById("win"), go = document.getElementById("go"), dots = document.querySelectorAll("#dots span");
+    var rounds = [], n = 0, started = false, finished = false, busy = true, run = 0, timers = [], idleT = null;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches, TILT = 13;
+    function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
+    function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function tilt(deg) { plank.style.transform = "rotate(" + deg + "deg)"; seats.forEach(function (s) { s.querySelector("img").style.transform = "rotate(" + (-deg) + "deg)"; }); }
+    function thud() { if (!soundOn) return; try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); tone(140, 60, 0, 0.25, 0.4); } catch (e) {} }
+    function askNow() { say(["ask_seesaw"], "Which side will go down? Tap the heavy one!"); }
+    document.getElementById("hear").addEventListener("click", function () { if (started && !busy && !finished) askNow(); });
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return; if (!busy) { var g = seats[rounds[n].heavyLeft ? 0 : 1]; g.classList.remove("hint"); void g.offsetWidth; g.classList.add("hint"); setTimeout(function () { g.classList.remove("hint"); }, 1700); } armIdle(); }, 9000); }
+    function plan() {   // 6 different pairs; the heavy one on the left 3 times and on the right 3 times
+      var ps = shuffle(PAIRS.slice()).slice(0, 6), sides = shuffle([true, true, true, false, false, false]);
+      return ps.map(function (p, i) { return { heavy: p[0], light: p[1], heavyLeft: sides[i] }; });
+    }
+    function show(first) {
+      var r = rounds[n]; tilt(0); heard.innerHTML = "&nbsp;";
+      [[seats[0], r.heavyLeft ? r.heavy : r.light], [seats[1], r.heavyLeft ? r.light : r.heavy]].forEach(function (x) {
+        var s = x[0], name = x[1]; s.className = s.className.replace(/ (got|wig|hint)/g, ""); s.dataset.heavy = name === r.heavy ? "1" : "0";
+        s.querySelector("img").src = name + ".webp"; s.setAttribute("aria-label", name); });
+      busy = false; armIdle(); if (first !== false) askNow(); seats[0].focus({ preventScroll: true });
+    }
+    function pick(s) {
+      if (busy || finished || !started) return; var r = rounds[n]; armIdle();
+      if (s.dataset.heavy !== "1") { s.classList.remove("wig"); void s.offsetWidth; s.classList.add("wig"); play("nope"); heard.textContent = "Light. Try again!"; say(["light", "try_again"], "Light. Try again!"); return; }
+      busy = true; play("ding"); s.classList.add("got"); tilt(r.heavyLeft ? -TILT : TILT); after(thud, still ? 0 : 380);
+      dots[n].className = "full"; n++; score.textContent = n + " of 6 done"; heard.textContent = "Heavy! It goes down.";
+      var last = n === 6, waitT = false, waitV = false, gone = false, myRun = run;
+      function next() { if (gone || myRun !== run || !waitT || !waitV) return; gone = true;
+        if (last) { finished = true; clearTimeout(idleT); play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); } else show(); }
+      after(function () { waitT = true; next(); }, still ? 300 : 2200);
+      say(["heavy", "yes_down"], "Heavy. Yes! The heavy one goes down.", function () { later(function () { waitV = true; next(); }, 500); });
+      after(function () { waitV = true; next(); }, 7000);
+      if (last) finished = true;
+    }
+    seats.forEach(function (s) { s.addEventListener("click", function () { pick(s); }); });
+    function newGame() {
+      run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
+      rounds = plan(); n = 0; finished = false; busy = true; win.hidden = true; score.textContent = "0 of 6 done"; dots.forEach(function (d) { d.className = ""; });
+      if (started) show(); else { show(false); busy = true; clearTimeout(idleT); }
+    }
+    document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
+    document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
+    newGame();
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>

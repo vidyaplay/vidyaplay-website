@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vidyaplay.in/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/about/</loc>
@@ -458,6 +458,10 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/play/compare-and-choose/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/see-saw-guess/</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>
