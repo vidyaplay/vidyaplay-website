@@ -56,12 +56,12 @@
     .who img { width: 84px; height: 78px; object-fit: contain; flex: none; }
     .bubble { position: relative; flex: 1; min-height: 78px; display: flex; align-items: center; padding: 8px 14px; border-radius: 18px; background: #F1E9FB; font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
     .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #F1E9FB; border-left: 0; }
-    .board { position: relative; height: 250px; }
+    .board { position: relative; height: 270px; }
     .pivot { position: absolute; left: 50%; bottom: 14px; width: 0; height: 0; margin-left: -34px; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 58px solid #7B4CC9; }
     .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #BFE6A8; }
     .plank { position: absolute; left: 4%; right: 4%; bottom: 72px; height: 16px; border-radius: 8px; background: #C98B4E; box-shadow: inset 0 -4px 0 #8A5A2B;
       transform-origin: 50% 50%; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
-    .seat { position: absolute; bottom: 14px; width: 40%; aspect-ratio: 1; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+    .seat { position: absolute; bottom: 14px; width: min(40%, 130px); aspect-ratio: 1; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
     .seat.l { left: 0; } .seat.r { right: 0; }
     .seat img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
     .seat:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }
@@ -72,8 +72,8 @@
     .dots span.full { background: #7B4CC9; border-color: #5A2FA3; }
     @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
     @keyframes glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 6px #FFD23F; } }
-    @media (max-width: 380px), (max-height: 700px) { .board { height: 210px; } .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img { width: 64px; height: 60px; } .plank { bottom: 64px; } .pivot { border-bottom-width: 50px; } }
-    @media (prefers-reduced-motion: reduce) { .plank, .seat img, .seat { transition: none !important; animation: none !important; } }
+    @media (max-width: 380px), (max-height: 700px) { .board { height: 220px; } .seat { width: min(36%, 104px); } .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img { width: 64px; height: 60px; } .plank { bottom: 64px; } .pivot { border-bottom-width: 50px; } }
+    @media (prefers-reduced-motion: reduce) { .plank, .seat img { transition: none !important; } .seat img { animation: none !important; } }
 
   </style>
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
@@ -192,7 +192,7 @@
       <div class="win" id="win" hidden>
         <div class="win-icons" aria-hidden="true">🦛⬇️🦋⬆️</div>
         <p class="win-big">Well done! Heavy goes down.</p>
-        <p class="win-text">Light things go up. Try it at home with a ruler and a pencil.</p>
+        <p class="win-text">Light things go up. Find something heavy at home!</p>
         <button class="button btn-play" id="again" type="button">Play again</button>
       </div>
     </section>
@@ -210,7 +210,7 @@
     </div>
 
     <p class="parent-note">
-      <strong>For parents:</strong> play together for about 3 minutes. Before your child taps, ask: which one is heavy? Which side will go down? After the game, make a see-saw with a ruler on a pencil and try a coin and a paper clip.
+      <strong>For parents:</strong> play together for about 3 minutes. Before your child taps, ask: which one is heavy? Which side will go down? After the game, hold a spoon and a book, one in each hand: which one is heavy?
     </p>
 
   </main>
@@ -312,7 +312,7 @@
       if (busy || finished || !started) return; var r = rounds[n]; armIdle();
       if (s.dataset.heavy !== "1") { s.classList.remove("wig"); void s.offsetWidth; s.classList.add("wig"); play("nope"); heard.textContent = "Light. Try again!"; say(["light", "try_again"], "Light. Try again!"); return; }
       busy = true; play("ding"); s.classList.add("got"); tilt(r.heavyLeft ? -TILT : TILT); after(thud, still ? 0 : 380);
-      dots[n].className = "full"; n++; score.textContent = n + " of 6 done"; heard.textContent = "Heavy! It goes down.";
+      dots[n].className = "full"; n++; score.textContent = n + " of 6 done"; heard.textContent = "Heavy! Yes! The heavy one goes down.";
       var last = n === 6, waitT = false, waitV = false, gone = false, myRun = run;
       function next() { if (gone || myRun !== run || !waitT || !waitV) return; gone = true;
         if (last) { finished = true; clearTimeout(idleT); play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); } else show(); }
