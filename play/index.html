@@ -83,6 +83,23 @@
     .lg.soon { background: #E3E8F0; color: #9AA3B2; }
     .lg .gr-done { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; line-height: 22px; font-size: 13px; border: 2px solid #fff; }
   </style>
+<style data-play>
+.age-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 6px; }
+.age-pick > span { font-weight: 700; color: var(--navy); margin-right: 4px; }
+.age-pick button { font: inherit; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px; border: 2px solid #CFDDF2; background: #fff; color: var(--navy); cursor: pointer; min-height: 44px; }
+.age-pick button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.topic-jump a.tinted { background: var(--tint); color: var(--accent); border-color: transparent; }
+.topic-jump a.tinted:hover, .topic-jump a.tinted:focus-visible { border-color: var(--accent); background: var(--tint); color: var(--accent); }
+.game-group.tinted { margin-top: 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); border: 0; }
+.game-group.tinted .section-label { display: flex; align-items: center; gap: 10px; font-size: 22px; }
+.gg-icon { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: inline-grid; place-items: center; font-size: 21px; box-shadow: 0 2px 6px rgba(20,40,80,.08); }
+.game-group.tinted .game-row { background: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(20,40,80,.06); }
+.game-group.tinted .game-row:hover, .game-group.tinted .game-row:focus-visible { border-color: var(--accent); }
+.game-group.tinted .gr-text b { color: var(--accent); }
+.gr-text .age-tag, .age-tag { display: inline-block; width: fit-content; align-self: flex-start; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: var(--tint, #EEF4FF); color: var(--accent, var(--navy)); font-size: 12px; font-weight: 700; }
+.game-list li[hidden], .game-group[hidden], .letter-wrap[hidden] { display: none !important; }
+@media (max-width: 600px) { .game-group.tinted { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } }
+</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Play and Learn","item":"https://vidyaplay.in/play/"}]}</script>
 </head>
@@ -127,17 +144,18 @@
     <h1 class="page-title">Play and Learn</h1>
     <p class="page-intro">Short games for every child. Tap and play on a phone or tablet. No sign-up, no ads.</p>
     <p class="facts">Play for about 5 minutes. A ✓ shows the games you finished (saved on this device only).</p>
-    <ul class="topic-jump" aria-label="Jump to a group of games"><li><a href="#english">English</a></li><li><a href="#maths">Maths</a></li><li><a href="#world">World Around Us</a></li><li><a href="#brain">Brain Games</a></li></ul>
+    <div class="age-pick" role="group" aria-label="Show games for"><span>Show games for:</span><button type="button" data-age="all" aria-pressed="true">All ages</button><button type="button" data-age="nursery" aria-pressed="false">Nursery</button><button type="button" data-age="lkg" aria-pressed="false">LKG</button></div>
+    <ul class="topic-jump" aria-label="Jump to a group of games"><li><a class="tinted" style="--tint:#FDEBF1;--accent:#C8336A" href="#english">English</a></li><li><a class="tinted" style="--tint:#E8F1FD;--accent:#2A62C9" href="#maths">Maths</a></li><li><a class="tinted" style="--tint:#E7F6EC;--accent:#23874A" href="#world">World Around Us</a></li><li><a class="tinted" style="--tint:#FFF4DC;--accent:#B57A00" href="#brain">Brain Games</a></li></ul>
 
-    <section class="game-group" id="english" aria-labelledby="english-t">
-      <div class="gg-head"><h2 class="section-label" id="english-t">English</h2><span class="gg-count" data-group="english" data-total="28"></span></div>
+    <section class="game-group tinted" id="english" style="--tint:#FDEBF1;--accent:#C8336A" aria-labelledby="english-t">
+      <div class="gg-head"><h2 class="section-label" id="english-t"><span class="gg-icon" aria-hidden="true">🔤</span>English</h2><span class="gg-count" data-group="english" data-total="28"></span></div>
       <p class="group-line">Letter sounds and one game for each letter.</p>
       <ul class="game-list">
-        <li><a class="game-row" href="sound-match/" data-game="sound-match"><img src="../images/games/sound-match.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Sound Match</b><span>Hear a letter sound, tap the picture</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="abc-train/" data-game="abc-train"><img src="../images/games/abc-train.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>ABC Train</b><span>Which letter comes next? A to Z</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="sound-match/" data-game="sound-match"><img src="../images/games/sound-match.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Sound Match</b><span>Hear a letter sound, tap the picture</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="abc-train/" data-game="abc-train"><img src="../images/games/abc-train.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>ABC Train</b><span>Which letter comes next? A to Z</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
       </ul>
-      <p class="group-sub">Letter games: tap a letter</p>
-      <ul class="letter-games">
+      <p class="group-sub" data-age="lkg">Letter games: tap a letter</p>
+      <ul class="letter-games" data-age="lkg">
         <li><a class="lg" href="apple-tree-hunt/" data-game="apple-tree-hunt" aria-label="Letter A game">A<span class="gr-done" aria-hidden="true">✓</span></a></li>
         <li><a class="lg" href="busy-bee-garden/" data-game="busy-bee-garden" aria-label="Letter B game">B<span class="gr-done" aria-hidden="true">✓</span></a></li>
         <li><a class="lg" href="colour-the-caterpillar/" data-game="colour-the-caterpillar" aria-label="Letter C game">C<span class="gr-done" aria-hidden="true">✓</span></a></li>
@@ -167,36 +185,36 @@
       </ul>
     </section>
 
-    <section class="game-group" id="maths" aria-labelledby="maths-t">
-      <div class="gg-head"><h2 class="section-label" id="maths-t">Maths</h2><span class="gg-count" data-group="maths" data-total="5"></span></div>
+    <section class="game-group tinted" id="maths" style="--tint:#E8F1FD;--accent:#2A62C9" aria-labelledby="maths-t">
+      <div class="gg-head"><h2 class="section-label" id="maths-t"><span class="gg-icon" aria-hidden="true">🔢</span>Maths</h2><span class="gg-count" data-group="maths" data-total="5"></span></div>
       <p class="group-line">Counting, numbers and comparing.</p>
       <ul class="game-list">
-        <li><a class="game-row" href="count-and-tap/" data-game="count-and-tap"><img src="../images/games/count-and-tap.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Count and Tap</b><span>Count the pictures, tap the number</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="compare-and-choose/" data-game="compare-and-choose"><img src="../images/games/compare-and-choose.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Big or Small?</b><span>Papa Elephant and Baby Mouse</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="compare-and-choose/?c=tall-short" data-game="compare-tall-short"><img src="../images/games/compare-tall-short.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Tall or Short?</b><span>Giraffe and Little Rabbit</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="compare-and-choose/?c=long-short" data-game="compare-long-short"><img src="../images/games/compare-long-short.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Long or Short?</b><span>Long Snake and Little Caterpillar</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="see-saw-guess/" data-game="see-saw-guess"><img src="../images/games/see-saw-guess.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>See-saw Guess</b><span>Heavy or light? Big Hippo and the see-saw</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="count-and-tap/" data-game="count-and-tap"><img src="../images/games/count-and-tap.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Count and Tap</b><span>Count the pictures, tap the number</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="both"><a class="game-row" href="compare-and-choose/" data-game="compare-and-choose"><img src="../images/games/compare-and-choose.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Big or Small?</b><span>Papa Elephant and Baby Mouse</span><span class="age-tag">Nursery + LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="both"><a class="game-row" href="compare-and-choose/?c=tall-short" data-game="compare-tall-short"><img src="../images/games/compare-tall-short.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Tall or Short?</b><span>Giraffe and Little Rabbit</span><span class="age-tag">Nursery + LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="both"><a class="game-row" href="compare-and-choose/?c=long-short" data-game="compare-long-short"><img src="../images/games/compare-long-short.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Long or Short?</b><span>Long Snake and Little Caterpillar</span><span class="age-tag">Nursery + LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="both"><a class="game-row" href="see-saw-guess/" data-game="see-saw-guess"><img src="../images/games/see-saw-guess.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>See-saw Guess</b><span>Heavy or light? Big Hippo and the see-saw</span><span class="age-tag">Nursery + LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
       </ul>
     </section>
 
-    <section class="game-group" id="world" aria-labelledby="world-t">
-      <div class="gg-head"><h2 class="section-label" id="world-t">World Around Us</h2><span class="gg-count" data-group="world" data-total="6"></span></div>
+    <section class="game-group tinted" id="world" style="--tint:#E7F6EC;--accent:#23874A" aria-labelledby="world-t">
+      <div class="gg-head"><h2 class="section-label" id="world-t"><span class="gg-icon" aria-hidden="true">🌳</span>World Around Us</h2><span class="gg-count" data-group="world" data-total="6"></span></div>
       <p class="group-line">Transport, road safety, living things, plants and good habits.</p>
       <ul class="game-list">
-        <li><a class="game-row" href="rescue-mission/" data-game="rescue-mission"><img src="../images/games/rescue-mission.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Rescue Mission</b><span>Who comes to help?</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="traffic-detective/" data-game="traffic-detective"><img src="../images/games/traffic-detective.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Traffic Detective</b><span>Find who is not safe on the road</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="alive-or-not/" data-game="alive-or-not"><img src="../images/games/alive-or-not.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Alive or Not?</b><span>Sort living and non-living things</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="impossible-garden/" data-game="impossible-garden"><img src="../images/games/impossible-garden.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>The Impossible Garden</b><span>Tap what cannot be true</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="wash-hands/" data-game="wash-hands"><img src="../images/games/wash-hands.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Wash Hands: When?</b><span>Do we wash our hands now?</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
-        <li><a class="game-row" href="pack-the-lunch-box/" data-game="pack-the-lunch-box"><img src="../images/games/pack-the-lunch-box.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Pack the Lunch Box</b><span>Every day food or only sometimes?</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="rescue-mission/" data-game="rescue-mission"><img src="../images/games/rescue-mission.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Rescue Mission</b><span>Who comes to help?</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="traffic-detective/" data-game="traffic-detective"><img src="../images/games/traffic-detective.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Traffic Detective</b><span>Find who is not safe on the road</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="alive-or-not/" data-game="alive-or-not"><img src="../images/games/alive-or-not.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Alive or Not?</b><span>Sort living and non-living things</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="impossible-garden/" data-game="impossible-garden"><img src="../images/games/impossible-garden.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>The Impossible Garden</b><span>Tap what cannot be true</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="both"><a class="game-row" href="wash-hands/" data-game="wash-hands"><img src="../images/games/wash-hands.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Wash Hands: When?</b><span>Do we wash our hands now?</span><span class="age-tag">Nursery + LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="lkg"><a class="game-row" href="pack-the-lunch-box/" data-game="pack-the-lunch-box"><img src="../images/games/pack-the-lunch-box.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Pack the Lunch Box</b><span>Every day food or only sometimes?</span><span class="age-tag">LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
       </ul>
     </section>
 
-    <section class="game-group" id="brain" aria-labelledby="brain-t">
-      <div class="gg-head"><h2 class="section-label" id="brain-t">Brain Games</h2><span class="gg-count" data-group="brain" data-total="1"></span></div>
+    <section class="game-group tinted" id="brain" style="--tint:#FFF4DC;--accent:#B57A00" aria-labelledby="brain-t">
+      <div class="gg-head"><h2 class="section-label" id="brain-t"><span class="gg-icon" aria-hidden="true">🧩</span>Brain Games</h2><span class="gg-count" data-group="brain" data-total="1"></span></div>
       <p class="group-line">Sort, match and think.</p>
       <ul class="game-list">
-        <li><a class="game-row" href="colour-sort/" data-game="colour-sort"><img src="../images/games/colour-sort.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Colour Sort</b><span>Red or yellow? Sort the pictures</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
+        <li data-age="both"><a class="game-row" href="colour-sort/" data-game="colour-sort"><img src="../images/games/colour-sort.webp" width="64" height="64" alt="" loading="lazy"><span class="gr-text"><b>Colour Sort</b><span>Red or yellow? Sort the pictures</span><span class="age-tag">Nursery + LKG</span></span><span class="gr-done" aria-label="played">✓</span></a></li>
       </ul>
     </section>
 
@@ -238,5 +256,28 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
     })();
   </script>
+<script data-play>
+  // Age chips: All / Nursery / LKG. Hides games for the other age, and a group with nothing left.
+  (function () {
+    var btns = document.querySelectorAll('.age-pick button');
+    function show(age) {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.age === age ? 'true' : 'false'); });
+      document.querySelectorAll('.game-group').forEach(function (g) {
+        var any = false;
+        g.querySelectorAll('[data-age]').forEach(function (el) {
+          var ok = age === 'all' || el.dataset.age === 'both' || el.dataset.age === age;
+          el.hidden = !ok; if (ok) any = true;
+        });
+        g.hidden = !any;
+        var j = document.querySelector('.topic-jump a[href="#' + g.id + '"]'); if (j) j.parentNode.hidden = !any;
+      });
+      try { localStorage.setItem('vp_age', age); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.age); }); });
+    var saved = 'all'; try { saved = localStorage.getItem('vp_age') || 'all'; } catch (e) {}
+    if (location.hash === '#nursery' || location.hash === '#lkg') saved = location.hash.slice(1);
+    show(saved);
+  })();
+</script>
 </body>
 </html>
