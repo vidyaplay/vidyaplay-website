@@ -82,6 +82,24 @@
       }, true);
     })();
   </script>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"LKG","item":"https://vidyaplay.in/lkg/"},{"@type":"ListItem","position":3,"name":"LKG Maths Worksheets","item":"https://vidyaplay.in/lkg/maths/"}]}</script>
 </head>
@@ -125,189 +143,52 @@
 
     <h1 class="page-title">LKG Maths Worksheets</h1>
     <p class="page-intro">
-      Free maths worksheets for LKG, sorted by topic. Pick a topic below. Looking for letters?
+      Free maths worksheets for LKG, sorted by topic. Pick a topic. Looking for letters?
       <a href="../english/">See the LKG English worksheets</a>.
     </p>
     <p class="facts">Free · A4 PDF · Prints in black and white · Ages 3.5 to 5</p>
 
-    <ul class="topic-jump" aria-label="Jump to a topic"><li><a href="#numbers">Learning numbers 1 to 10</a></li><li><a href="#counting">Counting</a></li><li><a href="#pre-maths">Pre-maths concepts</a></li><li><a href="#shapes">Shapes</a></li><li><a href="#number-order">Number sequence: before, after, between</a></li><li><a href="#patterns">Patterns</a></li></ul>
-
-    <section class="topic-section" id="numbers">
-      <h2>Learning numbers 1 to 10</h2>
-      <p>Four worksheets for every number: write it with school-book strokes, count and match, find it in a picture, and colour just that many.</p>
-      <ul class="mini-grid">
-        <li class="mini-card">
-          <a href="number-1/"><img src="../../images/worksheets/N-MA-01.webp" width="480" height="679" loading="lazy" alt="Number 1 worksheets preview"></a>
-          <h3><a href="number-1/">Number 1</a></h3>
-          <div class="mini-links"><a href="number-1/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_1_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-2/"><img src="../../images/worksheets/N-MA-05.webp" width="480" height="679" loading="lazy" alt="Number 2 worksheets preview"></a>
-          <h3><a href="number-2/">Number 2</a></h3>
-          <div class="mini-links"><a href="number-2/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_2_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-3/"><img src="../../images/worksheets/N-MA-09.webp" width="480" height="679" loading="lazy" alt="Number 3 worksheets preview"></a>
-          <h3><a href="number-3/">Number 3</a></h3>
-          <div class="mini-links"><a href="number-3/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_3_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-4/"><img src="../../images/worksheets/N-MA-13.webp" width="480" height="679" loading="lazy" alt="Number 4 worksheets preview"></a>
-          <h3><a href="number-4/">Number 4</a></h3>
-          <div class="mini-links"><a href="number-4/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_4_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-5/"><img src="../../images/worksheets/N-MA-17.webp" width="480" height="679" loading="lazy" alt="Number 5 worksheets preview"></a>
-          <h3><a href="number-5/">Number 5</a></h3>
-          <div class="mini-links"><a href="number-5/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_5_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-6/"><img src="../../images/worksheets/N-MA-25.webp" width="480" height="679" loading="lazy" alt="Number 6 worksheets preview"></a>
-          <h3><a href="number-6/">Number 6</a></h3>
-          <div class="mini-links"><a href="number-6/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_6_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-7/"><img src="../../images/worksheets/N-MA-29.webp" width="480" height="679" loading="lazy" alt="Number 7 worksheets preview"></a>
-          <h3><a href="number-7/">Number 7</a></h3>
-          <div class="mini-links"><a href="number-7/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_7_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-8/"><img src="../../images/worksheets/N-MA-33.webp" width="480" height="679" loading="lazy" alt="Number 8 worksheets preview"></a>
-          <h3><a href="number-8/">Number 8</a></h3>
-          <div class="mini-links"><a href="number-8/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_8_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-9/"><img src="../../images/worksheets/N-MA-37.webp" width="480" height="679" loading="lazy" alt="Number 9 worksheets preview"></a>
-          <h3><a href="number-9/">Number 9</a></h3>
-          <div class="mini-links"><a href="number-9/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_9_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="number-10/"><img src="../../images/worksheets/N-MA-41.webp" width="480" height="679" loading="lazy" alt="Number 10 worksheets preview"></a>
-          <h3><a href="number-10/">Number 10</a></h3>
-          <div class="mini-links"><a href="number-10/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Number_10_Pack.pdf" download>Download all 4</a></div>
-        </li>
+    <div class="topic-groups" style="--tint:#E8F1FD;--accent:#2A62C9">
+      <ul class="topic-list">
+          <li id="numbers" class="topic-anchor"><a href="numbers-1-to-10/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Learning numbers 1 to 10</b><small>Four worksheets for every number: write it with school-book strokes, count and match, find it in a picture, and colour just that many.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
-    </section>
-
-    <section class="topic-section" id="counting">
-      <h2>Counting</h2>
-      <p>Extra counting practice once your child knows the numbers. Each sheet mixes the numbers.</p>
-      <ul class="sheet-grid">
-      <li class="sheet-card">
-        <a class="card-link" href="counting-1-to-5/"><img src="../../images/worksheets/N-MA-45.webp" width="480" height="679" loading="lazy" alt="Counting 1 to 5 worksheets preview"></a>
-        <span class="sheet-code">4 worksheets</span>
-        <h3 class="sheet-title">Counting 1 to 5</h3>
-        <p class="sheet-text">Count and circle, colour, match and write.</p>
-        <a class="button btn-blue" href="counting-1-to-5/">See the worksheets</a>
-        <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Counting_1_to_5_Pack.pdf" download>Download all 4 (PDF)</a>
-      </li>
-      <li class="sheet-card">
-        <a class="card-link" href="counting-6-to-10/"><img src="../../images/worksheets/N-MA-60.webp" width="480" height="679" loading="lazy" alt="Counting 6 to 10 worksheets preview"></a>
-        <span class="sheet-code">4 worksheets</span>
-        <h3 class="sheet-title">Counting 6 to 10</h3>
-        <p class="sheet-text">Count in rows of 5: circle, colour, match and write.</p>
-        <a class="button btn-blue" href="counting-6-to-10/">See the worksheets</a>
-        <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Counting_6_to_10_Pack.pdf" download>Download all 4 (PDF)</a>
-      </li>
-      <li class="sheet-card">
-        <a class="card-link" href="numbers-11-to-20/"><img src="../../images/worksheets/N-MA-66.webp" width="480" height="679" loading="lazy" alt="Numbers 11 to 20 worksheets preview"></a>
-        <span class="sheet-code">6 worksheets</span>
-        <h3 class="sheet-title">Numbers 11 to 20</h3>
-        <p class="sheet-text">Find, count, ten and more, write, and put in order.</p>
-        <a class="button btn-blue" href="numbers-11-to-20/">See the worksheets</a>
-        <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Numbers_11_to_20_Pack.pdf" download>Download all 6 (PDF)</a>
-      </li>
-      </ul>
-    </section>
-
-<!-- lkg-premaths -->
-    <section class="topic-section" id="pre-maths">
-      <h2>Pre-maths concepts</h2>
-      <p>Comparing before numbers: big and small, tall and short, long and short, heavy and light. More concepts are added soon. <a href="../../nursery/pre-maths/">See all Pre-maths worksheets</a> · <a href="../../play/compare-and-choose/">Play: Compare and Choose</a> · <a href="../../downloads/VidyaPlay_Pre-Maths_Pack.pdf" download>Download all (PDF)</a></p>
-      <ul class="sheet-grid">
-      <li class="sheet-card">
-        <a class="card-link" href="../../nursery/pre-maths/#big-small"><img src="../../images/worksheets/PM-01.webp" width="480" height="679" loading="lazy" alt="Big and small worksheets preview"></a>
-        <span class="sheet-code">2 worksheets</span>
-        <h3 class="sheet-title">Big and small</h3>
-        <p class="sheet-text">Find the big ones for Papa Elephant and the small ones for Baby Mouse.</p>
-        <a class="button btn-blue" href="../../nursery/pre-maths/#big-small">See the worksheets</a>
-      </li>
-      <li class="sheet-card">
-        <a class="card-link" href="../../nursery/pre-maths/#tall-short"><img src="../../images/worksheets/PM-03.webp" width="480" height="679" loading="lazy" alt="Tall and short worksheets preview"></a>
-        <span class="sheet-code">3 worksheets</span>
-        <h3 class="sheet-title">Tall and short</h3>
-        <p class="sheet-text">Find the tall ones for Giraffe and the short ones for Little Rabbit, then spot the tall and short patterns.</p>
-        <a class="button btn-blue" href="../../nursery/pre-maths/#tall-short">See the worksheets</a>
-      </li>
-      <li class="sheet-card">
-        <a class="card-link" href="../../nursery/pre-maths/#long-short"><img src="../../images/worksheets/PM-06.webp" width="480" height="679" loading="lazy" alt="Long and short worksheets preview"></a>
-        <span class="sheet-code">3 worksheets</span>
-        <h3 class="sheet-title">Long and short</h3>
-        <p class="sheet-text">Find the long ones for Long Snake and the short ones for Little Caterpillar, then spot the long and short patterns.</p>
-        <a class="button btn-blue" href="../../nursery/pre-maths/#long-short">See the worksheets</a>
-      </li>
-      <li class="sheet-card">
-        <a class="card-link" href="../../nursery/pre-maths/#heavy-light"><img src="../../images/worksheets/PM-09.webp" width="480" height="679" loading="lazy" alt="Heavy and light worksheets preview"></a>
-        <span class="sheet-code">3 worksheets</span>
-        <h3 class="sheet-title">Heavy and light</h3>
-        <p class="sheet-text">Find the heavy things for Big Hippo and the light things for Little Butterfly. Big is not always heavy!</p>
-        <a class="button btn-blue" href="../../nursery/pre-maths/#heavy-light">See the worksheets</a>
-      </li>
-      </ul>
-    </section>
-
-<!-- /lkg-premaths -->
-    <section class="topic-section" id="shapes">
-      <h2>Shapes</h2>
-      <p>Circle, square, triangle and rectangle: two worksheets for each shape.</p>
-      <ul class="sheet-grid">
-      <li class="sheet-card">
-        <a class="card-link" href="shapes/"><img src="../../images/worksheets/N-MA-52.webp" width="480" height="679" loading="lazy" alt="Shapes worksheets preview"></a>
-        <span class="sheet-code">8 worksheets</span>
-        <h3 class="sheet-title">Shapes: circle, square, triangle, rectangle</h3>
-        <p class="sheet-text">Know each shape, then find it in everyday things.</p>
-        <a class="button btn-blue" href="shapes/">See the worksheets</a>
-        <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Shapes_Pack.pdf" download>Download all 8 (PDF)</a>
-      </li>
-      </ul>
-    </section>
-
-    <section class="topic-section" id="number-order">
-      <h2>Number sequence: before, after, between</h2>
-      <p>Which number comes after, which comes before, which comes between, and which one is missing.</p>
-      <ul class="sheet-grid">
-      <li class="sheet-card">
-        <a class="card-link" href="number-order-1-to-5/"><img src="../../images/worksheets/N-MA-49.webp" width="480" height="679" loading="lazy" alt="Number sequence 1 to 5 worksheets preview"></a>
-        <span class="sheet-code">4 worksheets</span>
-        <h3 class="sheet-title">Number sequence 1 to 5</h3>
-        <p class="sheet-text">After, before, between and missing numbers.</p>
-        <a class="button btn-blue" href="number-order-1-to-5/">See the worksheets</a>
-        <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Number_Order_1_to_5_Pack.pdf" download>Download all 4 (PDF)</a>
-      </li>
-      <li class="sheet-card">
-        <a class="card-link" href="number-order-6-to-10/"><img src="../../images/worksheets/N-MA-72.webp" width="480" height="679" loading="lazy" alt="Number sequence 6 to 10 worksheets preview"></a>
-        <span class="sheet-code">4 worksheets</span>
-        <h3 class="sheet-title">Number sequence 6 to 10</h3>
-        <p class="sheet-text">Bunny, frog, number sandwich and hopscotch.</p>
-        <a class="button btn-blue" href="number-order-6-to-10/">See the worksheets</a>
-        <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Number_Order_6_to_10_Pack.pdf" download>Download all 4 (PDF)</a>
-      </li>
-      </ul>
-    </section>
-
-    <section class="topic-section" id="patterns">
-      <h2>Patterns</h2>
-      <p>Simple AB patterns: say it, find what comes next, and finish it.</p>
-      <ul class="sheet-grid">
-      <li class="sheet-card">
-        <a class="card-link" href="patterns/"><img src="../../images/worksheets/N-MA-65.webp" width="480" height="679" loading="lazy" alt="Patterns worksheet preview"></a>
-        <span class="sheet-code">1 worksheet</span>
-        <h3 class="sheet-title">Patterns: what comes next?</h3>
-        <p class="sheet-text">Say the pattern, circle what comes next, trace to finish.</p>
-        <a class="button btn-blue" href="patterns/">See the worksheets</a>
-      </li>
-      </ul>
-    </section>
+      <section class="topic-group" id="counting">
+        <h2>Counting</h2>
+        <ul class="topic-list">
+          <li><a href="counting-1-to-5/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-45.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Counting 1 to 5</b><small>Count and circle, colour, match and write.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="counting-6-to-10/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-60.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Counting 6 to 10</b><small>Count in rows of 5: circle, colour, match and write.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="numbers-11-to-20/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-66.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Numbers 11 to 20</b><small>Find, count, ten and more, write, and put in order.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+      <section class="topic-group" id="pre-maths">
+        <h2>Pre-maths concepts</h2>
+        <ul class="topic-list">
+          <li><a href="../../nursery/pre-maths/#big-small"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Big and small</b><small>Find the big ones for Papa Elephant and the small ones for Baby Mouse.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="../../nursery/pre-maths/#tall-short"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-03.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Tall and short</b><small>Find the tall ones for Giraffe and the short ones for Little Rabbit, then spot the tall and short patterns.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="../../nursery/pre-maths/#long-short"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-06.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Long and short</b><small>Find the long ones for Long Snake and the short ones for Little Caterpillar, then spot the long and short patterns.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="../../nursery/pre-maths/#heavy-light"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-09.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Heavy and light</b><small>Find the heavy things for Big Hippo and the light things for Little Butterfly. Big is not always heavy!</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+      <section class="topic-group" id="shapes">
+        <h2>Shapes</h2>
+        <ul class="topic-list">
+          <li><a href="shapes/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-52.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Shapes: circle, square, triangle, rectangle</b><small>Know each shape, then find it in everyday things.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+      <section class="topic-group" id="number-order">
+        <h2>Number sequence: before, after, between</h2>
+        <ul class="topic-list">
+          <li><a href="number-order-1-to-5/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-49.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Number sequence 1 to 5</b><small>After, before, between and missing numbers.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="number-order-6-to-10/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-72.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Number sequence 6 to 10</b><small>Bunny, frog, number sandwich and hopscotch.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+      <section class="topic-group" id="patterns">
+        <h2>Patterns</h2>
+        <ul class="topic-list">
+          <li><a href="patterns/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/N-MA-65.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Patterns: what comes next?</b><small>Say the pattern, circle what comes next, trace to finish.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+    </div>
 
     <!-- Share on WhatsApp -->
     <div class="buttons">

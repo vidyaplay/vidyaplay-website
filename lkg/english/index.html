@@ -82,6 +82,24 @@
       }, true);
     })();
   </script>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"LKG","item":"https://vidyaplay.in/lkg/"},{"@type":"ListItem","position":3,"name":"LKG English Worksheets","item":"https://vidyaplay.in/lkg/english/"}]}</script>
 </head>
@@ -125,209 +143,36 @@
 
     <h1 class="page-title">LKG English Worksheets</h1>
     <p class="page-intro">
-      Free English worksheets for LKG, sorted by topic. Pick a topic below. Looking for numbers?
+      Free English worksheets for LKG, sorted by topic. Pick a topic. Looking for numbers?
       <a href="../maths/">See the LKG Maths worksheets</a>.
       New to our sheets? <a href="../../parents/">Read the parent's guide</a>.
     </p>
     <p class="facts">Free · A4 PDF · Four-line tracing · Ages 3.5 to 5</p>
-    <ul class="topic-jump" aria-label="Jump to a topic"><li><a href="#letters">Letters A to Z</a></li><li><a href="#a-to-z">A to Z activities</a></li><li><a href="#revision">Revision</a></li><li><a href="#words">Words and vocabulary</a></li></ul>
 
-    <section class="topic-section" id="letters">
-      <h2>Letters A to Z</h2>
-      <p>Four worksheets for every letter: the capital letter, the small letter, then two fun pages to find it. A new letter every week.</p>
-    <nav class="alpha-strip" aria-label="Choose a letter">
-      <a class="alpha-letter" href="letter-a/">A</a> <a class="alpha-letter" href="letter-b/">B</a> <a class="alpha-letter" href="letter-c/">C</a> <a class="alpha-letter" href="letter-d/">D</a> <a class="alpha-letter" href="letter-e/">E</a> <a class="alpha-letter" href="letter-f/">F</a> <a class="alpha-letter" href="letter-g/">G</a> <a class="alpha-letter" href="letter-h/">H</a> <a class="alpha-letter" href="letter-i/">I</a> <a class="alpha-letter" href="letter-j/">J</a> <a class="alpha-letter" href="letter-k/">K</a> <a class="alpha-letter" href="letter-l/">L</a> <a class="alpha-letter" href="letter-m/">M</a> <a class="alpha-letter" href="letter-n/">N</a> <a class="alpha-letter" href="letter-o/">O</a> <a class="alpha-letter" href="letter-p/">P</a> <a class="alpha-letter" href="letter-q/">Q</a> <a class="alpha-letter" href="letter-r/">R</a> <a class="alpha-letter" href="letter-s/">S</a> <a class="alpha-letter" href="letter-t/">T</a> <a class="alpha-letter" href="letter-u/">U</a> <a class="alpha-letter" href="letter-v/">V</a> <a class="alpha-letter" href="letter-w/">W</a> <a class="alpha-letter" href="letter-x/">X</a> <a class="alpha-letter" href="letter-y/">Y</a> <a class="alpha-letter" href="letter-z/">Z</a>
-    </nav>
-
-      <p class="soon-note">Pale letters are coming soon: a new letter every week.</p>
-      <ul class="mini-grid">
-        <li class="mini-card">
-          <a href="letter-a/"><img src="../../images/worksheets/L-EN-A1.webp" width="480" height="679" loading="lazy" alt="Letter A worksheets preview"></a>
-          <h3><a href="letter-a/">Letter A a</a></h3>
-          <div class="mini-links"><a href="letter-a/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_A_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-b/"><img src="../../images/worksheets/L-EN-B1.webp" width="480" height="679" loading="lazy" alt="Letter B worksheets preview"></a>
-          <h3><a href="letter-b/">Letter B b</a></h3>
-          <div class="mini-links"><a href="letter-b/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_B_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-c/"><img src="../../images/worksheets/L-EN-C1.webp" width="480" height="679" loading="lazy" alt="Letter C worksheets preview"></a>
-          <h3><a href="letter-c/">Letter C c</a></h3>
-          <div class="mini-links"><a href="letter-c/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_C_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-d/"><img src="../../images/worksheets/L-EN-D1.webp" width="480" height="679" loading="lazy" alt="Letter D worksheets preview"></a>
-          <h3><a href="letter-d/">Letter D d</a></h3>
-          <div class="mini-links"><a href="letter-d/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_D_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-e/"><img src="../../images/worksheets/L-EN-E1.webp" width="480" height="679" loading="lazy" alt="Letter E worksheets preview"></a>
-          <h3><a href="letter-e/">Letter E e</a></h3>
-          <div class="mini-links"><a href="letter-e/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_E_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-f/"><img src="../../images/worksheets/L-EN-F1.webp" width="480" height="679" loading="lazy" alt="Letter F worksheets preview"></a>
-          <h3><a href="letter-f/">Letter F f</a></h3>
-          <div class="mini-links"><a href="letter-f/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_F_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-g/"><img src="../../images/worksheets/L-EN-G1.webp" width="480" height="679" loading="lazy" alt="Letter G worksheets preview"></a>
-          <h3><a href="letter-g/">Letter G g</a></h3>
-          <div class="mini-links"><a href="letter-g/">See 4 worksheets + game</a><a href="../../downloads/VidyaPlay_LKG_Letter_G_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-h/"><img src="../../images/worksheets/L-EN-H1.webp" width="480" height="679" loading="lazy" alt="Letter H worksheets preview"></a>
-          <h3><a href="letter-h/">Letter H h</a></h3>
-          <div class="mini-links"><a href="letter-h/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_H_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-i/"><img src="../../images/worksheets/L-EN-I1.webp" width="480" height="679" loading="lazy" alt="Letter I worksheets preview"></a>
-          <h3><a href="letter-i/">Letter I i</a></h3>
-          <div class="mini-links"><a href="letter-i/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_I_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-j/"><img src="../../images/worksheets/L-EN-J1.webp" width="480" height="679" loading="lazy" alt="Letter J worksheets preview"></a>
-          <h3><a href="letter-j/">Letter J j</a></h3>
-          <div class="mini-links"><a href="letter-j/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_J_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-k/"><img src="../../images/worksheets/L-EN-K1.webp" width="480" height="679" loading="lazy" alt="Letter K worksheets preview"></a>
-          <h3><a href="letter-k/">Letter K k</a></h3>
-          <div class="mini-links"><a href="letter-k/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_K_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-l/"><img src="../../images/worksheets/L-EN-L1.webp" width="480" height="679" loading="lazy" alt="Letter L worksheets preview"></a>
-          <h3><a href="letter-l/">Letter L l</a></h3>
-          <div class="mini-links"><a href="letter-l/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_L_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-m/"><img src="../../images/worksheets/L-EN-M1.webp" width="480" height="679" loading="lazy" alt="Letter M worksheets preview"></a>
-          <h3><a href="letter-m/">Letter M m</a></h3>
-          <div class="mini-links"><a href="letter-m/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_M_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-n/"><img src="../../images/worksheets/L-EN-N1.webp" width="480" height="679" loading="lazy" alt="Letter N worksheets preview"></a>
-          <h3><a href="letter-n/">Letter N n</a></h3>
-          <div class="mini-links"><a href="letter-n/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_N_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-o/"><img src="../../images/worksheets/L-EN-O1.webp" width="480" height="679" loading="lazy" alt="Letter O worksheets preview"></a>
-          <h3><a href="letter-o/">Letter O o</a></h3>
-          <div class="mini-links"><a href="letter-o/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_O_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-p/"><img src="../../images/worksheets/L-EN-P1.webp" width="480" height="679" loading="lazy" alt="Letter P worksheets preview"></a>
-          <h3><a href="letter-p/">Letter P p</a></h3>
-          <div class="mini-links"><a href="letter-p/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_P_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-q/"><img src="../../images/worksheets/L-EN-Q1.webp" width="480" height="679" loading="lazy" alt="Letter Q worksheets preview"></a>
-          <h3><a href="letter-q/">Letter Q q</a></h3>
-          <div class="mini-links"><a href="letter-q/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_Q_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-r/"><img src="../../images/worksheets/L-EN-LR1.webp" width="480" height="679" loading="lazy" alt="Letter R worksheets preview"></a>
-          <h3><a href="letter-r/">Letter R r</a></h3>
-          <div class="mini-links"><a href="letter-r/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_R_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-s/"><img src="../../images/worksheets/L-EN-S1.webp" width="480" height="679" loading="lazy" alt="Letter S worksheets preview"></a>
-          <h3><a href="letter-s/">Letter S s</a></h3>
-          <div class="mini-links"><a href="letter-s/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_S_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-t/"><img src="../../images/worksheets/L-EN-T1.webp" width="480" height="679" loading="lazy" alt="Letter T worksheets preview"></a>
-          <h3><a href="letter-t/">Letter T t</a></h3>
-          <div class="mini-links"><a href="letter-t/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_T_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-u/"><img src="../../images/worksheets/L-EN-U1.webp" width="480" height="679" loading="lazy" alt="Letter U worksheets preview"></a>
-          <h3><a href="letter-u/">Letter U u</a></h3>
-          <div class="mini-links"><a href="letter-u/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_U_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-v/"><img src="../../images/worksheets/L-EN-V1.webp" width="480" height="679" loading="lazy" alt="Letter V worksheets preview"></a>
-          <h3><a href="letter-v/">Letter V v</a></h3>
-          <div class="mini-links"><a href="letter-v/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_V_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-w/"><img src="../../images/worksheets/L-EN-W1.webp" width="480" height="679" loading="lazy" alt="Letter W worksheets preview"></a>
-          <h3><a href="letter-w/">Letter W w</a></h3>
-          <div class="mini-links"><a href="letter-w/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_W_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-x/"><img src="../../images/worksheets/L-EN-X1.webp" width="480" height="679" loading="lazy" alt="Letter X worksheets preview"></a>
-          <h3><a href="letter-x/">Letter X x</a></h3>
-          <div class="mini-links"><a href="letter-x/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_X_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-y/"><img src="../../images/worksheets/L-EN-Y1.webp" width="480" height="679" loading="lazy" alt="Letter Y worksheets preview"></a>
-          <h3><a href="letter-y/">Letter Y y</a></h3>
-          <div class="mini-links"><a href="letter-y/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_Y_Pack.pdf" download>Download all 4</a></div>
-        </li>
-        <li class="mini-card">
-          <a href="letter-z/"><img src="../../images/worksheets/L-EN-Z1.webp" width="480" height="679" loading="lazy" alt="Letter Z worksheets preview"></a>
-          <h3><a href="letter-z/">Letter Z z</a></h3>
-          <div class="mini-links"><a href="letter-z/">See 4 worksheets</a><a href="../../downloads/VidyaPlay_LKG_Letter_Z_Pack.pdf" download>Download all 4</a></div>
-        </li>
+    <div class="topic-groups" style="--tint:#FDEBF1;--accent:#C8336A">
+      <ul class="topic-list">
+          <li id="letters" class="topic-anchor"><a href="letters/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/L-EN-A1.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Letters A to Z</b><small>Four worksheets for every letter: the capital letter, the small letter, then two fun pages to find it. A new letter every week.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
-    </section>
-
-<!-- a-to-z -->
-    <section class="topic-section" id="a-to-z">
-      <h2>A to Z activities</h2>
-      <p>Practise the whole alphabet: order, big and small letters, first sounds and tracing.</p>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <a class="card-link" href="a-to-z/"><img src="../../images/worksheets/L-EN-AZ1.webp" width="480" height="679" loading="lazy" alt="A to Z activity worksheets preview"></a>
-          <span class="sheet-code">11 worksheets + game</span>
-          <h3 class="sheet-title">A to Z Activities</h3>
-          <p class="sheet-text">Dot-to-dot, letter path, letter trains, first sounds and shadows.</p>
-          <a class="button btn-blue" href="a-to-z/">See the worksheets</a>
-          <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_A_to_Z_Pack.pdf" download>Download all 11 (PDF)</a>
-        </li>
-      </ul>
-    </section>
-
-<!-- /a-to-z -->
-    <section class="topic-section" id="revision">
-      <h2>Revision</h2>
-      <p>One week to revise the letters you have learned.</p>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <a class="card-link" href="a-to-e-revision/"><img src="../../images/worksheets/L-EN-R2.webp" width="480" height="679" loading="lazy" alt="A to E revision worksheets preview"></a>
-          <span class="sheet-code">6 worksheets + guide + tracker</span>
-          <h3 class="sheet-title">A to E Revision</h3>
-          <p class="sheet-text">Missing letters, first sounds, writing and detective games for A to E.</p>
-          <a class="button btn-blue" href="a-to-e-revision/">See the worksheets</a>
-          <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_A_to_E_Revision_Pack.pdf" download>Download the pack (PDF)</a>
-        </li>
-        <li class="sheet-card">
-          <a class="card-link" href="f-to-j-revision/"><img src="../../images/worksheets/L-EN-R11.webp" width="480" height="679" loading="lazy" alt="F to J revision worksheets preview"></a>
-          <span class="sheet-code">6 worksheets + guide + tracker</span>
-          <h3 class="sheet-title">F to J Revision</h3>
-          <p class="sheet-text">Missing letters, first sounds, writing and detective games for F to J.</p>
-          <a class="button btn-blue" href="f-to-j-revision/">See the worksheets</a>
-          <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_F_to_J_Revision_Pack.pdf" download>Download the pack (PDF)</a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="topic-section" id="words">
-      <h2>Words and vocabulary</h2>
-      <p>First words to say, act out and trace. More word sets are coming.</p>
-      <ul class="sheet-grid">
-        <li class="sheet-card">
-          <a class="card-link" href="action-words/"><img src="../../images/worksheets/L-EN-AW-02.webp" width="480" height="679" loading="lazy" alt="Action words worksheets preview"></a>
-          <span class="sheet-code">5 worksheets</span>
-          <h3 class="sheet-title">Action Words</h3>
-          <p class="sheet-text">Run, jump, clap, sing: do it, say it, trace it, match it.</p>
-          <a class="button btn-blue" href="action-words/">See the worksheets</a>
-          <a class="button btn-download letter-pack" href="../../downloads/VidyaPlay_LKG_Action_Words_Pack.pdf" download>Download all 5 (PDF)</a>
-        </li>
-      </ul>
-    </section>
+      <section class="topic-group" id="a-to-z">
+        <h2>A to Z activities</h2>
+        <ul class="topic-list">
+          <li><a href="a-to-z/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/L-EN-AZ1.webp" alt="" loading="lazy"></span><span class="topic-words"><b>A to Z Activities</b><small>Dot-to-dot, letter path, letter trains, first sounds and shadows.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+      <section class="topic-group" id="revision">
+        <h2>Revision</h2>
+        <ul class="topic-list">
+          <li><a href="a-to-e-revision/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/L-EN-R2.webp" alt="" loading="lazy"></span><span class="topic-words"><b>A to E Revision</b><small>Missing letters, first sounds, writing and detective games for A to E.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li><a href="f-to-j-revision/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/L-EN-R11.webp" alt="" loading="lazy"></span><span class="topic-words"><b>F to J Revision</b><small>Missing letters, first sounds, writing and detective games for F to J.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+      <section class="topic-group" id="words">
+        <h2>Words and vocabulary</h2>
+        <ul class="topic-list">
+          <li><a href="action-words/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/L-EN-AW-02.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Action Words</b><small>Run, jump, clap, sing: do it, say it, trace it, match it.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+    </div>
 
     <section class="tips">
       <h2 class="tips-title">Tips for parents</h2>

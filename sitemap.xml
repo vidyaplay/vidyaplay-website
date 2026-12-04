@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vidyaplay.in/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/about/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/brain-games/</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/english/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/english/a-to-e-revision/</loc>
@@ -154,11 +154,11 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/evs/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/maths/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/maths/counting-1-to-5/</loc>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/nursery/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/nursery/colouring/</loc>
@@ -463,5 +463,57 @@
   <url>
     <loc>https://vidyaplay.in/play/see-saw-guess/</loc>
     <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/english/letters/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/family-and-home/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/farm-animals/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/food/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/good-habits/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/living-and-non-living/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/my-body/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/pet-animals/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/plants/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/transport/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/water-animals/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/evs/wild-animals/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/maths/numbers-1-to-10/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
