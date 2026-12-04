@@ -83,17 +83,26 @@
     })();
   </script>
 <style data-hubs>
-.jump-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
-.jump-row a { padding: 7px 12px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
-.subject-block { margin: 26px 0 0; padding: 0 0 6px; border-bottom: 1px solid #E6EAF2; scroll-margin-top: 80px; }
-.subject-block h2 { margin: 0 0 6px; font-size: 24px; color: var(--navy); }
-.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 28px; }
-.topic-list li { padding: 9px 0; }
-.topic-list a { font-size: 18px; font-weight: 700; color: var(--blue); text-decoration: none; }
-.topic-list a:hover, .topic-list a:focus-visible { text-decoration: underline; }
-.topic-list p { margin: 2px 0 0; font-size: 15px; color: #5B6478; }
-.season-banner { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: #FFF3D6; color: var(--navy); text-decoration: none; font-weight: 700; }
+.jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.jump-row a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--tint); color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid transparent; }
+.jump-row a:hover, .jump-row a:focus-visible { border-color: var(--accent); }
+.subject-block { margin: 22px 0 0; padding: 20px 20px 22px; border-radius: 22px; background: var(--tint); scroll-margin-top: 80px; }
+.subject-head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.subject-icon { width: 46px; height: 46px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 24px; box-shadow: 0 2px 6px rgba(20,40,80,.08); }
+.subject-head h2 { margin: 0; font-size: 24px; color: var(--navy); }
+.subject-head h2 span { display: block; font-size: 14px; color: #5B6478; font-weight: 400; }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.season-banner { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; padding: 12px 16px; border-radius: 16px; background: #FFF3D6; color: var(--navy); text-decoration: none; font-weight: 700; }
 .season-banner span { font-weight: 400; color: #5B6478; }
+@media (max-width: 600px) { .subject-block { padding: 16px 12px 16px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
 </style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Nursery Worksheets","item":"https://vidyaplay.in/nursery/"}]}</script>
@@ -137,44 +146,44 @@
     <p class="facts">Free · A4 PDF · Most sheets print in black and white · Ages 2.5 to 4</p>
 
     <a class="season-banner" href="../festivals/christmas/">🎄 Christmas worksheets are here! <span>10 festive sheets for ages 3 and up.</span></a>
-    <nav class="jump-row" aria-label="Subjects"><a href="#writing">Writing readiness</a><a href="#maths">Maths</a><a href="#art">Art and craft</a><a href="#thinking">Thinking</a><a href="#festivals">Festivals</a></nav>
-    <section class="subject-block" id="writing">
-      <h2>Writing readiness</h2>
+    <nav class="jump-row" aria-label="Subjects"><a href="#writing" style="--tint:#E4F5F6;--accent:#0E7C86"><span aria-hidden="true">✏️</span>Writing readiness</a><a href="#maths" style="--tint:#E8F1FD;--accent:#2A62C9"><span aria-hidden="true">🔢</span>Maths</a><a href="#art" style="--tint:#F3ECFC;--accent:#7B4FC9"><span aria-hidden="true">🎨</span>Art and craft</a><a href="#thinking" style="--tint:#FFF4DC;--accent:#B57A00"><span aria-hidden="true">🧩</span>Thinking</a><a href="#festivals" style="--tint:#FFEDE5;--accent:#C9531F"><span aria-hidden="true">🎉</span>Festivals</a></nav>
+    <section class="subject-block" id="writing" style="--tint:#E4F5F6;--accent:#0E7C86">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">✏️</span><h2>Writing readiness<span>1 topic</span></h2></div>
       <ul class="topic-list">
-        <li><a href="pre-writing/">Pre-writing lines</a><p>Standing, sleeping and slanting lines, curves, zig-zags and waves.</p></li>
+        <li><a href="pre-writing/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-PW-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Pre-writing lines</b><small>Standing, sleeping and slanting lines, curves, zig-zags and waves.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
     </section>
-    <section class="subject-block" id="maths">
-      <h2>Maths</h2>
+    <section class="subject-block" id="maths" style="--tint:#E8F1FD;--accent:#2A62C9">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">🔢</span><h2>Maths<span>5 topics</span></h2></div>
       <ul class="topic-list">
-        <li><a href="pre-maths/#big-small">Big and small</a><p>Find the big one and the small one.</p></li>
-        <li><a href="pre-maths/#tall-short">Tall and short</a><p>Compare heights: who is taller?</p></li>
-        <li><a href="pre-maths/#long-short">Long and short</a><p>Compare lengths: snakes, roads and patterns.</p></li>
-        <li><a href="pre-maths/#heavy-light">Heavy and light</a><p>Which one is heavier? Use a see-saw.</p></li>
-        <li><a href="../play/#maths">Maths games</a><p>Play the same ideas on the phone.</p></li>
+        <li><a href="pre-maths/#big-small"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/PM-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Big and small</b><small>Find the big one and the small one.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="pre-maths/#tall-short"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/PM-03.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Tall and short</b><small>Compare heights: who is taller?</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="pre-maths/#long-short"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/PM-06.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Long and short</b><small>Compare lengths: snakes, roads and patterns.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="pre-maths/#heavy-light"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/PM-09.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Heavy and light</b><small>Which one is heavier? Use a see-saw.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="../play/#maths"><span class="topic-thumb" aria-hidden="true"><img src="../images/games/count-and-tap.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Maths games</b><small>Play the same ideas on the phone.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
     </section>
-    <section class="subject-block" id="art">
-      <h2>Art and craft</h2>
+    <section class="subject-block" id="art" style="--tint:#F3ECFC;--accent:#7B4FC9">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">🎨</span><h2>Art and craft<span>4 topics</span></h2></div>
       <ul class="topic-list">
-        <li><a href="colours/">Colours</a><p>Learn 8 colours, red to brown, one page each.</p></li>
-        <li><a href="colouring/">Colouring pages</a><p>Big, clear pictures to colour.</p></li>
-        <li><a href="dot-painting/">Dot painting</a><p>Dot with a finger or an ear bud.</p></li>
-        <li><a href="cutting/">Cutting</a><p>First scissor practice: straight, wavy, zig-zag.</p></li>
+        <li><a href="colours/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-CR-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Colours</b><small>Learn 8 colours, red to brown, one page each.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="colouring/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-CO-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Colouring pages</b><small>Big, clear pictures to colour.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="dot-painting/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-DP-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Dot painting</b><small>Dot with a finger or an ear bud.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="cutting/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-CP-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Cutting</b><small>First scissor practice: straight, wavy, zig-zag.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
     </section>
-    <section class="subject-block" id="thinking">
-      <h2>Thinking</h2>
+    <section class="subject-block" id="thinking" style="--tint:#FFF4DC;--accent:#B57A00">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">🧩</span><h2>Thinking<span>2 topics</span></h2></div>
       <ul class="topic-list">
-        <li><a href="looking/">Looking and thinking</a><p>I spy, which one is different, shadows, what comes next.</p></li>
-        <li><a href="../play/#brain">Thinking games</a><p>Match, spot and remember games.</p></li>
+        <li><a href="looking/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-IS-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Looking and thinking</b><small>I spy, which one is different, shadows, what comes next.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="../play/#brain"><span class="topic-thumb" aria-hidden="true"><img src="../images/games/colour-sort.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Thinking games</b><small>Match, spot and remember games.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
     </section>
-    <section class="subject-block" id="festivals">
-      <h2>Festivals</h2>
+    <section class="subject-block" id="festivals" style="--tint:#FFEDE5;--accent:#C9531F">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">🎉</span><h2>Festivals<span>2 topics</span></h2></div>
       <ul class="topic-list">
-        <li><a href="../festivals/christmas/">Christmas</a><p>Stars, trees and counting for Christmas.</p></li>
-        <li><a href="diwali/">Diwali</a><p>Diyas, rangoli and lights.</p></li>
+        <li><a href="../festivals/christmas/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/FE-XM-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Christmas</b><small>Stars, trees and counting for Christmas.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="diwali/"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/N-FS-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Diwali</b><small>Diyas, rangoli and lights.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
       </ul>
     </section>
     <p class="page-intro" style="margin-top:18px">Looking for games? <a href="../play/">All games are on the Play page</a>.</p>
