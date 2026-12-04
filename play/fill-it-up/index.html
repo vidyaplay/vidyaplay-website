@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fill It Up! Full or Empty Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free pre-maths game for ages 3 to 5: hold the tap to fill the glass, tip the bucket to make it empty, then find the full one. Works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/fill-it-up/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Fill It Up! Full or Empty Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: hold the tap to fill the glass, tip the bucket to make it empty, then find the full one. Works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/fill-it-up/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .game-card { position: relative; max-width: 480px; margin: 0 auto 20px; padding: 12px 10px 14px; border-radius: 24px; background: var(--bg, #FDEFF4); text-align: center; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .go { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: rgba(255, 255, 255, .55); }
+    .go[hidden] { display: none; }
+    .tip { margin: 8px 0 0; font-size: 15px; color: #5A6377; }
+    .heard { margin: 4px 0 0; min-height: 30px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .win { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px 14px;
+      border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44, 53, 80, 0.18); }
+    .win[hidden] { display: none; }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win-big { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+    .win-text { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .btn-print { background: var(--green); }
+    .game-help { max-width: 480px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
+    .game-card { --bg: #E3F2FD; }
+    .stage { position: relative; width: 100%; border-radius: 18px; background: #FFFFFF; padding: 10px 8px 12px; overflow: hidden; }
+    .who { display: flex; align-items: center; gap: 10px; min-height: 84px; }
+    .who img, .who .emo { width: 84px; height: 78px; object-fit: contain; flex: none; font-size: 60px; line-height: 78px; text-align: center; }
+    .bubble { position: relative; flex: 1; min-height: 78px; display: flex; align-items: center; padding: 8px 14px; border-radius: 18px; background: #E3F2FD; font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
+    .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #E3F2FD; border-left: 0; }
+    .board { position: relative; height: 280px; display: flex; align-items: flex-end; justify-content: center; gap: 6%; }
+    .pot { position: relative; width: min(46%, 190px); height: 230px; border: 0; padding: 0; background: transparent; border-radius: 18px; -webkit-tap-highlight-color: transparent; transform-origin: 70% 92%; transition: transform .45s ease; }
+    .pot svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .pot.pickable { cursor: pointer; }
+    .pot:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }
+    .pot.tipped { transform: rotate(-58deg); }
+    .pot.wig { animation: shake .5s ease-in-out; }
+    .pot.hint { animation: glow .8s ease-in-out 2; }
+    .pot.got::after { content: "✓"; position: absolute; right: 2px; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 21px; font-weight: 800; line-height: 34px; }
+    .tap { position: absolute; left: 50%; top: 0; width: 120px; margin-left: -60px; height: 70px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 3; }
+    .tap svg { width: 100%; height: 100%; pointer-events: none; }
+    .stream { position: absolute; left: 50%; top: 58px; width: 14px; margin-left: -7px; border-radius: 7px; background: #4FA8F0; height: 0; z-index: 2; }
+    .pour { position: absolute; width: 14px; border-radius: 7px; background: #4FA8F0; height: 0; z-index: 2; }
+    .hold { display: block; width: 100%; min-height: 60px; margin-top: 10px; border: 0; border-radius: 18px; background: #1E5BB8; color: #FFFFFF; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .hold.on { background: #0F3F8A; transform: scale(.98); }
+    .hold[hidden] { display: none; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .dots span { width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 3px solid #90C4F2; }
+    .dots span.full { background: #1E88E5; border-color: #1257A0; }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+    @keyframes glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 6px #FFD23F; } }
+    @media (max-width: 380px), (max-height: 700px) { .board { height: 236px; } .pot { height: 190px; } .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img, .who .emo { width: 64px; height: 60px; font-size: 46px; line-height: 60px; } }
+    @media (prefers-reduced-motion: reduce) { .pot { transition: none !important; animation: none !important; } }
+
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Fill It Up! Full or Empty?","item":"https://vidyaplay.in/play/fill-it-up/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Fill It Up!</span>
+    </nav>
+    <p class="back-link"><a class="button btn-download" href="../../nursery/pre-maths/#full-empty">&larr; Back to Pre-maths worksheets</a></p>
+
+    <h1 class="page-title">Fill It Up! Full or Empty?</h1>
+    <p class="facts">Pre-maths · Full and empty · Ages 3 to 5</p>
+
+    <section class="game-card" id="card" aria-label="Fill It Up! game">
+      <div class="game-top">
+        <p class="game-ask">Full or <span class="orange">empty</span>?</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="who"><span id="who" aria-hidden="true"><img src="bear.webp" alt=""></span><p class="bubble" id="bubble" aria-live="polite">Hold the tap. Fill it up!</p></div>
+        <div class="board" id="board">
+          <button class="tap" id="tap" type="button" aria-label="Water tap: hold to fill" hidden><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="6" width="74" height="20" rx="8" fill="#9AA5B8"/><rect x="66" y="0" width="22" height="12" rx="4" fill="#E8453C"/><rect x="50" y="22" width="20" height="30" rx="6" fill="#9AA5B8"/></svg></button>
+          <div class="stream" id="stream" aria-hidden="true"></div><div class="pour" id="pour" aria-hidden="true"></div>
+          <button class="pot" id="potA" type="button"></button><button class="pot" id="potB" type="button"></button>
+        </div>
+        <button class="hold" id="hold" type="button">💧 Hold to fill</button>
+        <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="tip">Full means it holds as much as it can. Empty means nothing is inside.</p>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <p class="score-text" id="score" aria-live="polite">0 of 6 done</p>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">🥛🐻🫙🐿️</div>
+        <p class="win-big">Well done! Full and empty!</p>
+        <p class="win-text">At bath time, fill a cup full, then make it empty.</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-print" href="../../downloads/PM-12_Help_Hungry_Bear.pdf" download>Print: Help Hungry Bear (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-13_Help_Little_Squirrel.pdf" download>Print: Help Little Squirrel (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-14_Full_or_Empty.pdf" download>Print: Full or Empty? (PDF)</a>
+        <a class="button btn-blue" href="../see-saw-guess/">🦛 See-saw Guess</a>
+        <a class="button btn-blue" href="../compare-and-choose/">🐘 Big or Small?</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 3 minutes. Say the words "full" and "empty" with your child. After the game, at bath time or in the kitchen, fill a cup to the top (full) and pour it out (empty).
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // Fill It Up!: fill (hold the tap), pick the full / empty one, tip it out (hold). 6 rounds in a fixed order of kinds.
+    var NAMES = ["ask_fill", "not_full", "yes_full", "ask_empty", "not_empty", "yes_empty", "tap_full", "tap_empty", "is_empty", "is_full", "yes_this_full", "yes_this_empty"];
+    var LINES = {"ask_fill": "Hold the tap. Fill it up!", "not_full": "Not full yet. Keep going!", "yes_full": "Full! Well done!", "ask_empty": "Tip it out. Make it empty!", "not_empty": "Not empty yet. Keep going!", "yes_empty": "Empty! Well done!", "tap_full": "Tap the full one!", "tap_empty": "Tap the empty one!", "is_empty": "That one is empty. Try again!", "is_full": "That one is full. Try again!", "yes_this_full": "Yes! This one is full!", "yes_this_empty": "Yes! This one is empty!"};
+
+    var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        if (kind === "click") { tone(900, 1300, 0, 0.08, 0.25); tone(1300, 1600, 0.06, 0.06, 0.18); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+        if (kind === "ding") { tone(880, 1760, 0, 0.25, 0.22); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) { /* no sound: the game still works */ }
+    }
+    var clips = {};
+    NAMES.forEach(function (k) {
+      var a = new Audio(); a.preload = "auto";
+      a.addEventListener("canplaythrough", function () { a._ok = true; }); a.addEventListener("error", function () { a._ok = false; });
+      a.src = "audio/" + k + ".mp3"; clips[k] = a;
+    });
+    function stopClips() { NAMES.forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); }
+    var voice = null;
+    function pickVoice() {
+      if (!window.speechSynthesis) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return v.localService && /^en/i.test(v.lang); })[0] || null;
+    }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var pendingT = [];
+    function later(fn, ms) { pendingT.push(setTimeout(fn, ms)); }
+    function cancelLater() { pendingT.forEach(clearTimeout); pendingT = []; }
+    function speak(text, then) {
+      var done = false; function once() { if (done) return; done = true; if (then) then(); }
+      if (!window.speechSynthesis) { if (then) later(once, 900); return; }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85;
+        if (then) { u.onend = once; later(once, 4200); } window.speechSynthesis.speak(u); } catch (e) { if (then) later(once, 900); }
+    }
+    function say(names, text, then) {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (!soundOn) { if (then) later(then, 900); return; }
+      var list = names.map(function (n) { return clips[n]; });
+      if (list.some(function (c) { return !c || c._ok === false; })) { speak(text, then); return; }
+      var i = 0;
+      (function next() {
+        if (i >= list.length) { if (then) then(); return; }
+        var c = list[i++]; c.currentTime = 0; c.onended = function () { c.onended = null; next(); };
+        var pr = c.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (err && (err.name === "NotAllowedError" || err.name === "NotSupportedError")) { c.onended = null; speak(text, then); } });
+      })();
+    }
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+      if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    });
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+
+    function sayK(keys, then) { say(keys, keys.map(function (k) { return LINES[k]; }).join(" "), then); }
+    // container shapes in a 200 x 230 box: inner outline (water is clipped to it), top y, bottom y, extra outline
+    var SHAPES = {
+      glass:  { d: "M38 30 L162 30 L148 214 L52 214 Z", top: 34, bot: 214, extra: "" },
+      bucket: { d: "M26 70 L174 70 L152 214 L48 214 Z", top: 74, bot: 214, extra: '<path d="M30 74 Q100 -10 170 74" fill="none" stroke="#13234A" stroke-width="7"/>' },
+      jar:    { d: "M66 26 H134 V46 Q174 58 174 96 V198 Q174 214 158 214 H42 Q26 214 26 198 V96 Q26 58 66 46 Z", top: 50, bot: 214, extra: '<rect x="58" y="12" width="84" height="18" rx="6" fill="#E8A33D" stroke="#13234A" stroke-width="5"/>' },
+      bowl:   { d: "M14 110 H186 Q182 206 100 212 Q18 206 14 110 Z", top: 112, bot: 212, extra: "" }
+    };
+    var COLOURS = { glass: "#FFFFFF", bucket: "#E8453C", jar: "#FFFFFF", bowl: "#FFD23F" };
+    var uid = 0;
+    function potSVG(kind, level) {
+      var s = SHAPES[kind], id = "c" + (uid++), y = s.bot - (s.bot - s.top) * level;
+      var glassy = kind === "glass" || kind === "jar";
+      return '<svg viewBox="0 0 200 230" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="' + s.d + '"/></clipPath></defs>' +
+        '<path d="' + s.d + '" fill="' + (glassy ? "#F4FAFF" : COLOURS[kind]) + '"/>' +
+        '<g clip-path="url(#' + id + ')"><rect class="water" x="0" y="' + y + '" width="200" height="240" fill="#4FA8F0"/>' +
+        '<path class="wave" d="M0 ' + y + ' Q25 ' + (y - 6) + ' 50 ' + y + ' T100 ' + y + ' T150 ' + y + ' T200 ' + y + ' V' + (y + 8) + ' H0 Z" fill="#7CC0F5"/></g>' +
+        (glassy ? "" : '<g clip-path="url(#' + id + ')"><rect x="0" y="0" width="200" height="' + y + '" fill="' + COLOURS[kind] + '" opacity="0"/></g>') +
+        '<path d="' + s.d + '" fill="none" stroke="#13234A" stroke-width="7" stroke-linejoin="round"/>' + s.extra + '</svg>';
+    }
+    function setLevel(pot, kind, level) {
+      var s = SHAPES[kind], y = s.bot - (s.bot - s.top) * level, w = pot.querySelector(".water"), v = pot.querySelector(".wave");
+      w.setAttribute("y", y); v.setAttribute("d", "M0 " + y + " Q25 " + (y - 6) + " 50 " + y + " T100 " + y + " T150 " + y + " T200 " + y + " V" + (y + 8) + " H0 Z");
+      v.style.display = level <= 0.005 ? "none" : "";
+    }
+    var A = document.getElementById("potA"), B = document.getElementById("potB"), tapB = document.getElementById("tap"), hold = document.getElementById("hold"),
+        stream = document.getElementById("stream"), pour = document.getElementById("pour"), board = document.getElementById("board"),
+        bubble = document.getElementById("bubble"), who = document.getElementById("who"), heard = document.getElementById("heard"), score = document.getElementById("score"),
+        win = document.getElementById("win"), go = document.getElementById("go"), dots = document.querySelectorAll("#dots span");
+    var WHO = { bear: who.innerHTML, squirrel: "<img src=\"squirrel.webp\" alt=\"\">" };
+    var ORDER = ["fill", "pickFull", "tip", "fill", "pickEmpty", "tip"], rounds = [], n = 0, started = false, finished = false, busy = true, run = 0, timers = [], idleT = null;
+    var level = 0, kind = "glass", holding = false, loopT = null, lastTalk = 0;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
+    function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function plan() {  // a different container for each hold round; pick rounds use the other two kinds
+      var k = shuffle(["glass", "bucket", "jar", "bowl"]), fills = [k[0], k[1]], tips = [k[2], k[3]], picks = shuffle(["glass", "bucket", "jar", "bowl"]);
+      return [{ t: "fill", k: fills[0] }, { t: "pickFull", k: picks[0], fullLeft: Math.random() < .5 }, { t: "tip", k: tips[0] },
+              { t: "fill", k: fills[1] }, { t: "pickEmpty", k: picks[1], fullLeft: Math.random() < .5 }, { t: "tip", k: tips[1] }];
+    }
+    function ask() { var r = rounds[n]; sayK([{ fill: "ask_fill", tip: "ask_empty", pickFull: "tap_full", pickEmpty: "tap_empty" }[r.t]]); }
+    function bubbleFor(r) { return { fill: "Hold the tap. Fill it up!", tip: "Tip it out. Make it empty!", pickFull: "Tap the FULL one!", pickEmpty: "Tap the EMPTY one!" }[r.t]; }
+    document.getElementById("hear").addEventListener("click", function () { if (started && !busy && !finished) ask(); });
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return;
+      if (!busy) { var r = rounds[n], g = r.t === "fill" || r.t === "tip" ? hold : ((r.t === "pickFull") === r.fullLeft ? A : B);
+        g.classList.remove("hint"); void g.offsetWidth; g.classList.add("hint"); setTimeout(function () { g.classList.remove("hint"); }, 1700); } armIdle(); }, 9000); }
+    function show(first) {
+      var r = rounds[n]; kind = r.k; heard.innerHTML = "&nbsp;"; stopFlow();
+      who.innerHTML = r.t === "fill" || r.t === "pickFull" ? WHO.bear : WHO.squirrel; bubble.textContent = bubbleFor(r);
+      [A, B].forEach(function (p) { p.className = "pot"; p.style.transform = ""; });
+      if (r.t === "fill" || r.t === "tip") {
+        level = r.t === "fill" ? 0 : 1; A.innerHTML = potSVG(kind, level); A.setAttribute("aria-label", kind); B.hidden = true; A.hidden = false;
+        tapB.hidden = r.t !== "fill"; hold.hidden = false; hold.textContent = r.t === "fill" ? "💧 Hold to fill" : "👐 Hold to tip it out";
+        A.tabIndex = -1;
+      } else {
+        tapB.hidden = true; hold.hidden = true; B.hidden = false;
+        var full = r.fullLeft ? A : B, empty = r.fullLeft ? B : A;
+        full.innerHTML = potSVG(kind, 0.9); empty.innerHTML = potSVG(kind, 0); full.dataset.full = "1"; empty.dataset.full = "0";
+        full.setAttribute("aria-label", "full " + kind); empty.setAttribute("aria-label", "empty " + kind);
+        [A, B].forEach(function (p) { p.classList.add("pickable"); p.tabIndex = 0; });
+      }
+      busy = false; armIdle(); if (first !== false) ask();
+    }
+    // ---- hold to fill / tip ----
+    function stopFlow() { clearInterval(loopT); loopT = null; stream.style.height = "0"; pour.style.height = "0"; hold.classList.remove("on"); holding = false; }
+    function startHold(e) {
+      if (e) e.preventDefault(); if (busy || finished || !started || holding) return; var r = rounds[n]; if (r.t !== "fill" && r.t !== "tip") return;
+      holding = true; hold.classList.add("on"); armIdle(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (r.t === "tip") { A.classList.add("tipped"); }
+      var br = board.getBoundingClientRect(), pr = A.getBoundingClientRect();
+      loopT = setInterval(function () {
+        var s = SHAPES[kind], ph = pr.height, topPx = (pr.top - br.top) + ph * (s.bot - (s.bot - s.top) * level) / 230;
+        if (r.t === "fill") {
+          level = Math.min(1, level + 0.011); stream.style.height = Math.max(0, topPx - 58) + "px"; setLevel(A, kind, level);
+          if (level >= 1) done(true);
+        } else {
+          level = Math.max(0, level - 0.012); setLevel(A, kind, level);
+          pour.style.left = (pr.left - br.left + 6) + "px"; pour.style.top = (pr.top - br.top + ph * 0.55) + "px"; pour.style.height = (level > 0 ? Math.min(140, br.bottom - pr.top - ph * 0.55) : 0) + "px";
+          if (level <= 0) done(false);
+        }
+      }, 30);
+    }
+    function endHold() {
+      if (!holding) return; var r = rounds[n]; stopFlow();
+      if (r.t === "tip") A.classList.remove("tipped");
+      if (busy || finished) return;
+      if (Date.now() - lastTalk > 1500) { lastTalk = Date.now();
+        if (r.t === "fill" && level < 1) { heard.textContent = "Not full yet. Keep going!"; sayK(["not_full"]); }
+        if (r.t === "tip" && level > 0) { heard.textContent = "Not empty yet. Keep going!"; sayK(["not_empty"]); } }
+    }
+    function done(isFill) {
+      stopFlow(); busy = true; A.classList.remove("tipped"); play("ding");
+      heard.textContent = isFill ? "Full! Well done!" : "Empty! Well done!"; bubble.textContent = isFill ? "It is full!" : "It is empty!";
+      step(isFill ? ["yes_full"] : ["yes_empty"]);
+    }
+    hold.addEventListener("pointerdown", startHold); tapB.addEventListener("pointerdown", startHold); A.addEventListener("pointerdown", function (e) { var r = rounds[n]; if (r && r.t === "tip") startHold(e); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { hold.addEventListener(ev, endHold); tapB.addEventListener(ev, endHold); A.addEventListener(ev, endHold); });
+    document.addEventListener("pointerup", endHold);
+    [hold, tapB].forEach(function (b) {
+      b.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); startHold(); } });
+      b.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") endHold(); });
+      b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    });
+    // ---- pick the full / empty one ----
+    function pick(p) {
+      var r = rounds[n]; if (busy || finished || !started || (r.t !== "pickFull" && r.t !== "pickEmpty")) return; armIdle();
+      var wantFull = r.t === "pickFull";
+      if ((p.dataset.full === "1") !== wantFull) { p.classList.remove("wig"); void p.offsetWidth; p.classList.add("wig"); play("nope");
+        heard.textContent = wantFull ? "That one is empty. Try again!" : "That one is full. Try again!"; sayK([wantFull ? "is_empty" : "is_full"]); return; }
+      busy = true; play("ding"); p.classList.add("got"); heard.textContent = wantFull ? "Yes! This one is full!" : "Yes! This one is empty!";
+      step([wantFull ? "yes_this_full" : "yes_this_empty"]);
+    }
+    [A, B].forEach(function (p) { p.addEventListener("click", function () { pick(p); }); });
+    function step(clip) {
+      dots[n].className = "full"; n++; score.textContent = n + " of 6 done";
+      var last = n === 6, waitT = false, waitV = false, gone = false, myRun = run;
+      function next() { if (gone || myRun !== run || !waitT || !waitV) return; gone = true;
+        if (last) { finished = true; clearTimeout(idleT); play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); } else show(); }
+      after(function () { waitT = true; next(); }, still ? 300 : 1800);
+      sayK(clip, function () { later(function () { waitV = true; next(); }, 400); });
+      after(function () { waitV = true; next(); }, 6000);
+      if (last) finished = true;
+    }
+    function newGame() {
+      run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT); stopFlow();
+      rounds = plan(); n = 0; finished = false; busy = true; win.hidden = true; score.textContent = "0 of 6 done"; dots.forEach(function (d) { d.className = ""; });
+      if (started) show(); else { show(false); busy = true; clearTimeout(idleT); }
+    }
+    document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
+    document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
+    newGame();
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>

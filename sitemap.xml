@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vidyaplay.in/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/about/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/brain-games/</loc>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/maths/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/maths/counting-1-to-5/</loc>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/nursery/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/nursery/colouring/</loc>
@@ -298,7 +298,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/play/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/play/abc-train/</loc>
@@ -454,7 +454,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/nursery/pre-maths/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/play/compare-and-choose/</loc>
@@ -515,5 +515,9 @@
   <url>
     <loc>https://vidyaplay.in/lkg/maths/numbers-1-to-10/</loc>
     <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/fill-it-up/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
