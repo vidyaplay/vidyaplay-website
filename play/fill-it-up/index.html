@@ -280,7 +280,7 @@
     var SHAPES = {
       glass:  { d: "M38 30 L162 30 L148 214 L52 214 Z", top: 34, bot: 214, extra: "" },
       bucket: { d: "M26 70 L174 70 L152 214 L48 214 Z", top: 74, bot: 214, extra: '<path d="M30 74 Q100 -10 170 74" fill="none" stroke="#13234A" stroke-width="7"/>' },
-      jar:    { d: "M66 26 H134 V46 Q174 58 174 96 V198 Q174 214 158 214 H42 Q26 214 26 198 V96 Q26 58 66 46 Z", top: 50, bot: 214, extra: '<rect x="58" y="12" width="84" height="18" rx="6" fill="#E8A33D" stroke="#13234A" stroke-width="5"/>' },
+      jar:    { d: "M66 26 H134 V46 Q174 58 174 96 V198 Q174 214 158 214 H42 Q26 214 26 198 V96 Q26 58 66 46 Z", top: 30, bot: 214, extra: '<rect x="58" y="12" width="84" height="18" rx="6" fill="#E8A33D" stroke="#13234A" stroke-width="5"/>' },
       bowl:   { d: "M14 110 H186 Q182 206 100 212 Q18 206 14 110 Z", top: 112, bot: 212, extra: "" }
     };
     var COLOURS = { glass: "#F4FAFF", bucket: "#FDEDEC", jar: "#F4FAFF", bowl: "#FFF9E3" }, RIMS = { bucket: "#E8453C", bowl: "#FFC21F" };
@@ -339,7 +339,7 @@
       } else {
         tapB.hidden = true; hold.hidden = true; B.hidden = false;
         var full = r.fullLeft ? A : B, empty = r.fullLeft ? B : A;
-        full.innerHTML = potSVG(kind, 0.9); empty.innerHTML = potSVG(kind, 0); full.dataset.full = "1"; empty.dataset.full = "0";
+        full.innerHTML = potSVG(kind, 1); empty.innerHTML = potSVG(kind, 0); full.dataset.full = "1"; empty.dataset.full = "0";
         full.setAttribute("aria-label", "full " + kind); empty.setAttribute("aria-label", "empty " + kind);
         [A, B].forEach(function (p) { p.classList.add("pickable"); p.tabIndex = 0; });
       }
