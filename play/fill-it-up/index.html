@@ -56,19 +56,20 @@
     .who img, .who .emo { width: 84px; height: 78px; object-fit: contain; flex: none; font-size: 60px; line-height: 78px; text-align: center; }
     .bubble { position: relative; flex: 1; min-height: 78px; display: flex; align-items: center; padding: 8px 14px; border-radius: 18px; background: #E3F2FD; font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
     .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #E3F2FD; border-left: 0; }
-    .board { position: relative; height: 280px; display: flex; align-items: flex-end; justify-content: center; gap: 6%; }
+    .board { position: relative; height: 316px; display: flex; align-items: flex-end; justify-content: center; gap: 6%; }
     .pot { position: relative; width: min(46%, 190px); height: 230px; border: 0; padding: 0; background: transparent; border-radius: 18px; -webkit-tap-highlight-color: transparent; transform-origin: 70% 92%; transition: transform .45s ease; }
     .pot svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .pot.pickable { cursor: pointer; }
     .pot:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }
-    .pot.tipped { transform: rotate(-58deg); }
+    .pot.tipped { transform: translate(34px, -100px) rotate(-58deg); }
+    .arc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
     .pot.wig { animation: shake .5s ease-in-out; }
     .pot.hint { animation: glow .8s ease-in-out 2; }
     .pot.got::after { content: "✓"; position: absolute; right: 2px; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 21px; font-weight: 800; line-height: 34px; }
-    .tap { position: absolute; left: 50%; top: 0; width: 120px; margin-left: -60px; height: 70px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 3; }
-    .tap svg { width: 100%; height: 100%; pointer-events: none; }
-    .stream { position: absolute; left: 50%; top: 58px; width: 14px; margin-left: -7px; border-radius: 7px; background: #4FA8F0; height: 0; z-index: 2; }
-    .pour { position: absolute; width: 14px; border-radius: 7px; background: #4FA8F0; height: 0; z-index: 2; }
+    .tap { position: absolute; left: 50%; top: 0; width: 100px; margin-left: -87px; height: 80px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 3; }
+    .tap[hidden] { display: none; }
+    .tap img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .stream { position: absolute; left: 50%; top: 77px; width: 12px; margin-left: -6px; border-radius: 7px; background: #4FA8F0; height: 0; z-index: 2; }
     .hold { display: block; width: 100%; min-height: 60px; margin-top: 10px; border: 0; border-radius: 18px; background: #1E5BB8; color: #FFFFFF; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .hold.on { background: #0F3F8A; transform: scale(.98); }
     .hold[hidden] { display: none; }
@@ -76,7 +77,7 @@
     .dots span.full { background: #1E88E5; border-color: #1257A0; }
     @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
     @keyframes glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 6px #FFD23F; } }
-    @media (max-width: 380px), (max-height: 700px) { .board { height: 236px; } .pot { height: 190px; } .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img, .who .emo { width: 64px; height: 60px; font-size: 46px; line-height: 60px; } }
+    @media (max-width: 380px), (max-height: 700px) { .board { height: 272px; } .pot { height: 190px; } .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img, .who .emo { width: 64px; height: 60px; font-size: 46px; line-height: 60px; } }
     @media (prefers-reduced-motion: reduce) { .pot { transition: none !important; animation: none !important; } }
 
   </style>
@@ -167,8 +168,8 @@
       <div class="stage" id="stage">
         <div class="who"><span id="who" aria-hidden="true"><img src="bear.webp" alt=""></span><p class="bubble" id="bubble" aria-live="polite">Hold the tap. Fill it up!</p></div>
         <div class="board" id="board">
-          <button class="tap" id="tap" type="button" aria-label="Water tap: hold to fill" hidden><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="6" width="74" height="20" rx="8" fill="#9AA5B8"/><rect x="66" y="0" width="22" height="12" rx="4" fill="#E8453C"/><rect x="50" y="22" width="20" height="30" rx="6" fill="#9AA5B8"/></svg></button>
-          <div class="stream" id="stream" aria-hidden="true"></div><div class="pour" id="pour" aria-hidden="true"></div>
+          <button class="tap" id="tap" type="button" aria-label="Water tap: hold to fill" hidden><img src="tap.webp" alt=""></button>
+          <div class="stream" id="stream" aria-hidden="true"></div><svg class="arc" aria-hidden="true"><path id="pour" fill="none" stroke="#4FA8F0" stroke-linecap="round" d=""/></svg>
           <button class="pot" id="potA" type="button"></button><button class="pot" id="potB" type="button"></button>
         </div>
         <button class="hold" id="hold" type="button">💧 Hold to fill</button>
@@ -282,22 +283,29 @@
       jar:    { d: "M66 26 H134 V46 Q174 58 174 96 V198 Q174 214 158 214 H42 Q26 214 26 198 V96 Q26 58 66 46 Z", top: 50, bot: 214, extra: '<rect x="58" y="12" width="84" height="18" rx="6" fill="#E8A33D" stroke="#13234A" stroke-width="5"/>' },
       bowl:   { d: "M14 110 H186 Q182 206 100 212 Q18 206 14 110 Z", top: 112, bot: 212, extra: "" }
     };
-    var COLOURS = { glass: "#FFFFFF", bucket: "#E8453C", jar: "#FFFFFF", bowl: "#FFD23F" };
+    var COLOURS = { glass: "#F4FAFF", bucket: "#FDEDEC", jar: "#F4FAFF", bowl: "#FFF9E3" }, RIMS = { bucket: "#E8453C", bowl: "#FFC21F" };
+    var LIPS = { glass: [38, 30], bucket: [26, 70], jar: [66, 26], bowl: [14, 110] };
+    var LOW = { glass: [52, 214], bucket: [48, 214], jar: [26, 198], bowl: [22, 170] };
+    function waveD(y) { var d = "M-200 " + y + " Q-175 " + (y - 6) + " -150 " + y; for (var x = -100; x <= 400; x += 50) d += " T" + x + " " + y; return d + " V" + (y + 8) + " H-200 Z"; }
     var uid = 0;
-    function potSVG(kind, level) {
-      var s = SHAPES[kind], id = "c" + (uid++), y = s.bot - (s.bot - s.top) * level;
-      var glassy = kind === "glass" || kind === "jar";
+    function potSVG(kind, level, open) {
+      var s = SHAPES[kind], id = "c" + (uid++), y = s.bot - (s.bot - s.top) * level, lip = LIPS[kind];
+      var rim = RIMS[kind] ? '<path d="M' + lip[0] + ' ' + (lip[1] + 9) + ' H' + (200 - lip[0]) + '" fill="none" stroke="' + RIMS[kind] + '" stroke-width="12"/>' : "";
+      var extra = kind === "jar" && open ? "" : s.extra;
       return '<svg viewBox="0 0 200 230" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="' + s.d + '"/></clipPath></defs>' +
-        '<path d="' + s.d + '" fill="' + (glassy ? "#F4FAFF" : COLOURS[kind]) + '"/>' +
-        '<g clip-path="url(#' + id + ')"><rect class="water" x="0" y="' + y + '" width="200" height="240" fill="#4FA8F0"/>' +
-        '<path class="wave" d="M0 ' + y + ' Q25 ' + (y - 6) + ' 50 ' + y + ' T100 ' + y + ' T150 ' + y + ' T200 ' + y + ' V' + (y + 8) + ' H0 Z" fill="#7CC0F5"/></g>' +
-        (glassy ? "" : '<g clip-path="url(#' + id + ')"><rect x="0" y="0" width="200" height="' + y + '" fill="' + COLOURS[kind] + '" opacity="0"/></g>') +
-        '<path d="' + s.d + '" fill="none" stroke="#13234A" stroke-width="7" stroke-linejoin="round"/>' + s.extra + '</svg>';
+        '<path d="' + s.d + '" fill="' + COLOURS[kind] + '"/>' +
+        '<g clip-path="url(#' + id + ')"><rect class="water" x="-200" y="' + y + '" width="600" height="600" fill="#4FA8F0"/>' +
+        '<path class="wave" d="' + waveD(y) + '" fill="#7CC0F5"' + (level <= 0.005 ? ' style="display:none"' : '') + '/>' + rim + '</g>' +
+        '<path d="' + s.d + '" fill="none" stroke="#13234A" stroke-width="7" stroke-linejoin="round"/>' + extra + '</svg>';
     }
-    function setLevel(pot, kind, level) {
-      var s = SHAPES[kind], y = s.bot - (s.bot - s.top) * level, w = pot.querySelector(".water"), v = pot.querySelector(".wave");
-      w.setAttribute("y", y); v.setAttribute("d", "M0 " + y + " Q25 " + (y - 6) + " 50 " + y + " T100 " + y + " T150 " + y + " T200 " + y + " V" + (y + 8) + " H0 Z");
-      v.style.display = level <= 0.005 ? "none" : "";
+    function setLevel(pot, kind, level, tipped) {
+      var s = SHAPES[kind], y = s.bot - (s.bot - s.top) * level, w = pot.querySelector(".water"), v = pot.querySelector(".wave"), turn = "";
+      if (tipped) {  // keep the water surface flat while the container leans
+        var h = function (p) { return 0.53 * p[1] - 0.848 * p[0]; }, at = h(LIPS[kind]) + (1 - level) * (h(LOW[kind]) - h(LIPS[kind]));
+        y = (at + 84.8) / 0.53; turn = "rotate(58 100 " + y + ")";
+      }
+      w.setAttribute("y", y); v.setAttribute("d", waveD(y)); w.setAttribute("transform", turn); v.setAttribute("transform", turn);
+      w.style.display = v.style.display = level <= 0.005 ? "none" : "";
     }
     var A = document.getElementById("potA"), B = document.getElementById("potB"), tapB = document.getElementById("tap"), hold = document.getElementById("hold"),
         stream = document.getElementById("stream"), pour = document.getElementById("pour"), board = document.getElementById("board"),
@@ -325,7 +333,7 @@
       who.innerHTML = r.t === "fill" || r.t === "pickFull" ? WHO.bear : WHO.squirrel; bubble.textContent = bubbleFor(r);
       [A, B].forEach(function (p) { p.className = "pot"; p.style.transform = ""; });
       if (r.t === "fill" || r.t === "tip") {
-        level = r.t === "fill" ? 0 : 1; A.innerHTML = potSVG(kind, level); A.setAttribute("aria-label", kind); B.hidden = true; A.hidden = false;
+        level = r.t === "fill" ? 0 : 1; A.innerHTML = potSVG(kind, level, true); A.setAttribute("aria-label", kind); B.hidden = true; A.hidden = false;
         tapB.hidden = r.t !== "fill"; hold.hidden = false; hold.textContent = r.t === "fill" ? "💧 Hold to fill" : "👐 Hold to tip it out";
         A.tabIndex = -1;
       } else {
@@ -338,34 +346,39 @@
       busy = false; armIdle(); if (first !== false) ask();
     }
     // ---- hold to fill / tip ----
-    function stopFlow() { clearInterval(loopT); loopT = null; stream.style.height = "0"; pour.style.height = "0"; hold.classList.remove("on"); holding = false; }
+    function stopFlow() { clearInterval(loopT); loopT = null; stream.style.height = "0"; pour.setAttribute("d", ""); hold.classList.remove("on"); holding = false; }
     function startHold(e) {
       if (e) e.preventDefault(); if (busy || finished || !started || holding) return; var r = rounds[n]; if (r.t !== "fill" && r.t !== "tip") return;
       holding = true; hold.classList.add("on"); armIdle(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
-      if (r.t === "tip") { A.classList.add("tipped"); }
+      if (r.t === "tip") { A.classList.add("tipped"); setLevel(A, kind, level, true); }
+      var began = Date.now();
       var br = board.getBoundingClientRect(), pr = A.getBoundingClientRect();
       loopT = setInterval(function () {
         var s = SHAPES[kind], ph = pr.height, topPx = (pr.top - br.top) + ph * (s.bot - (s.bot - s.top) * level) / 230;
         if (r.t === "fill") {
-          level = Math.min(1, level + 0.011); stream.style.height = Math.max(0, topPx - 58) + "px"; setLevel(A, kind, level);
+          level = Math.min(1, level + 0.011); stream.style.height = Math.max(0, topPx - 77) + "px"; setLevel(A, kind, level);
           if (level >= 1) done(true);
         } else {
-          level = Math.max(0, level - 0.012); setLevel(A, kind, level);
-          pour.style.left = (pr.left - br.left + 6) + "px"; pour.style.top = (pr.top - br.top + ph * 0.55) + "px"; pour.style.height = (level > 0 ? Math.min(140, br.bottom - pr.top - ph * 0.55) : 0) + "px";
+          if (!still && Date.now() - began < 450) return;
+          level = Math.max(0, level - 0.012); setLevel(A, kind, level, true);
+          var m = A.querySelector("svg").getScreenCTM(), p = LIPS[kind], b = board.getBoundingClientRect();
+          var x = m.a * p[0] + m.c * p[1] + m.e - b.left, t = m.b * p[0] + m.d * p[1] + m.f - b.top, end = b.height - 4;
+          pour.setAttribute("stroke-width", 5 + 9 * level);
+          pour.setAttribute("d", level > 0 ? "M" + x + " " + t + " Q" + (x - 26) + " " + (t + 4) + " " + (x - 30) + " " + end : "");
           if (level <= 0) done(false);
         }
       }, 30);
     }
     function endHold() {
       if (!holding) return; var r = rounds[n]; stopFlow();
-      if (r.t === "tip") A.classList.remove("tipped");
+      if (r.t === "tip") { A.classList.remove("tipped"); setLevel(A, kind, level); }
       if (busy || finished) return;
       if (Date.now() - lastTalk > 1500) { lastTalk = Date.now();
         if (r.t === "fill" && level < 1) { heard.textContent = "Not full yet. Keep going!"; sayK(["not_full"]); }
         if (r.t === "tip" && level > 0) { heard.textContent = "Not empty yet. Keep going!"; sayK(["not_empty"]); } }
     }
     function done(isFill) {
-      stopFlow(); busy = true; A.classList.remove("tipped"); play("ding");
+      stopFlow(); busy = true; A.classList.remove("tipped"); setLevel(A, kind, level); play("ding");
       heard.textContent = isFill ? "Full! Well done!" : "Empty! Well done!"; bubble.textContent = isFill ? "It is full!" : "It is empty!";
       step(isFill ? ["yes_full"] : ["yes_empty"]);
     }
