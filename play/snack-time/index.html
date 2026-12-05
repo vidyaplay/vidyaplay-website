@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snack Time! More or Less Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free pre-maths game for ages 3 to 5: tap the plate with more for Monkey, the one with less for Little Ant, then add and take away. Works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/snack-time/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Snack Time! More or Less Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free pre-maths game for ages 3 to 5: tap the plate with more for Monkey, the one with less for Little Ant, then add and take away. Works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/snack-time/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .game-card { position: relative; max-width: 480px; margin: 0 auto 20px; padding: 12px 10px 14px; border-radius: 24px; background: var(--bg, #FDEFF4); text-align: center; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .go { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: rgba(255, 255, 255, .55); }
+    .go[hidden] { display: none; }
+    .tip { margin: 8px 0 0; font-size: 15px; color: #5A6377; }
+    .heard { margin: 4px 0 0; min-height: 30px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .win { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px 14px;
+      border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44, 53, 80, 0.18); }
+    .win[hidden] { display: none; }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win-big { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+    .win-text { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .btn-print { background: var(--green); }
+    .game-help { max-width: 480px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 480px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @keyframes wiggle { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 50% { transform: translate(-50%, -50%) rotate(8deg); } 75% { transform: translate(-50%, -50%) rotate(-4deg); } }
+    .game-card { --bg: #FFF3E0; }
+    .stage { position: relative; width: 100%; border-radius: 18px; background: #FFFFFF; padding: 10px 8px 12px; overflow: hidden; }
+    .who { display: flex; align-items: center; gap: 10px; min-height: 84px; }
+    .who img { width: 84px; height: 78px; object-fit: contain; flex: none; }
+    .bubble { position: relative; flex: 1; min-height: 78px; display: flex; align-items: center; padding: 8px 14px; border-radius: 18px; background: #FFF3E0; font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--navy); text-align: left; }
+    .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #FFF3E0; border-left: 0; }
+    .board { display: flex; justify-content: center; gap: 4%; margin-top: 8px; }
+    .dish { position: relative; width: 47%; aspect-ratio: 1; max-width: 210px; border: 0; padding: 0; background: transparent; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+    .dish.pickable { cursor: pointer; }
+    .dish:focus-visible { outline: 4px solid #1E88E5; outline-offset: 2px; }
+    .dish > .base { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .dish > .base.tray { border-radius: 18px; background: #F3F6FB; border: 2px solid #DCE3EE; }
+    .dish .it { position: absolute; object-fit: contain; pointer-events: none; transition: transform .25s ease, opacity .25s ease; }
+    .dish .it.tap { pointer-events: auto; cursor: pointer; }
+    .dish .it.new { animation: pop .35s ease-out; }
+    .dish .it.gone { transform: scale(0) rotate(30deg); opacity: 0; }
+    .name { position: absolute; left: 0; right: 0; bottom: -26px; font-size: 16px; font-weight: 800; color: var(--navy); pointer-events: none; }
+    .board.named { margin-bottom: 28px; }
+    .owner { position: absolute; left: -6px; top: -12px; width: 38%; height: 38%; object-fit: contain; pointer-events: none; z-index: 2; filter: drop-shadow(0 2px 3px rgba(0,0,0,.15)); }
+    .dish.wig { animation: shake .5s ease-in-out; }
+    .dish.hint { animation: glow .8s ease-in-out 2; }
+    .dish.got::after { content: "✓"; position: absolute; right: 2px; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; font-size: 21px; font-weight: 800; line-height: 34px; z-index: 3; }
+    .give { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; margin-top: 12px; border: 0; border-radius: 18px; background: #E67E22; color: #FFFFFF; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; }
+    .give img { width: 40px; height: 40px; object-fit: contain; }
+    .give[hidden] { display: none; }
+    .give:active { transform: scale(.98); }
+    .give.hint { animation: glow .8s ease-in-out 2; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .dots span { width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 3px solid #F5C28A; }
+    .dots span.full { background: #E67E22; border-color: #B35C10; }
+    @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+    @keyframes glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 6px #FFD23F; } }
+    @media (max-width: 380px), (max-height: 700px) { .bubble { font-size: 18px; min-height: 64px; } .who { min-height: 66px; } .who img { width: 64px; height: 60px; } }
+    @media (prefers-reduced-motion: reduce) { .dish, .dish .it, .give { transition: none !important; animation: none !important; } }
+
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Snack Time! More or Less?","item":"https://vidyaplay.in/play/snack-time/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Snack Time!</span>
+    </nav>
+    <p class="back-link"><a class="button btn-download" href="../../nursery/pre-maths/#more-less">&larr; Back to Pre-maths worksheets</a></p>
+
+    <h1 class="page-title">Snack Time! More or Less?</h1>
+    <p class="facts">Pre-maths · More and less · Ages 3 to 5</p>
+
+    <section class="game-card" id="card" aria-label="Snack Time! game">
+      <div class="game-top">
+        <p class="game-ask">More or <span class="orange">less</span>?</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="who"><span id="who" aria-hidden="true"><img src="monkey.webp" alt=""></span><p class="bubble" id="bubble" aria-live="polite">Monkey wants more. Tap it!</p></div>
+        <div class="board"><button class="dish" id="dA" type="button"></button><button class="dish" id="dB" type="button"></button></div>
+        <button class="give" id="give" type="button" hidden><img src="mango.webp" alt="">Give a mango</button>
+        <div class="go" id="go"><button class="button btn-play" id="start" type="button">▶ Play</button></div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="tip">More means a bigger number of things. Less means fewer things.</p>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <p class="score-text" id="score" aria-live="polite">0 of 6 done</p>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">🐒🍌🐜🍪</div>
+        <p class="win-big">Well done! More and less!</p>
+        <p class="win-text">At snack time, ask: who has more, who has less?</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-print" href="../../downloads/PM-15_Help_Hungry_Monkey.pdf" download>Print: Help Hungry Monkey (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-16_Help_Little_Ant.pdf" download>Print: Help Little Ant (PDF)</a>
+        <a class="button btn-print" href="../../downloads/PM-17_More_or_Less.pdf" download>Print: More or Less? (PDF)</a>
+        <a class="button btn-blue" href="../fill-it-up/">🥛 Fill It Up!</a>
+        <a class="button btn-blue" href="../see-saw-guess/">🦛 See-saw Guess</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 3 minutes. Say the words "more" and "less" with your child, and count the things together. After the game, at snack time, make two small piles of grapes or biscuits and ask: which pile has more? Which has less?
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // Snack Time!: pick more / pick less / give more (add) / make less (take away). 6 rounds in a fixed order of kinds.
+    var NAMES = ["want_more", "want_less", "give_more", "make_less", "yes_more", "yes_less", "has_less", "has_more", "more", "less"];
+    var LINES = {"want_more": "Monkey wants more. Tap it!", "want_less": "Little Ant wants less. Tap it!", "give_more": "Give Monkey more!", "make_less": "Make it less for Ant!", "yes_more": "Yes! Monkey has more!", "yes_less": "Yes! Ant has less!", "has_less": "That one has less. Try again!", "has_more": "That one has more. Try again!", "more": "More.", "less": "Less."};
+
+    var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        if (kind === "click") { tone(900, 1300, 0, 0.08, 0.25); tone(1300, 1600, 0.06, 0.06, 0.18); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+        if (kind === "ding") { tone(880, 1760, 0, 0.25, 0.22); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) { /* no sound: the game still works */ }
+    }
+    var clips = {};
+    NAMES.forEach(function (k) {
+      var a = new Audio(); a.preload = "auto";
+      a.addEventListener("canplaythrough", function () { a._ok = true; }); a.addEventListener("error", function () { a._ok = false; });
+      a.src = "audio/" + k + ".mp3"; clips[k] = a;
+    });
+    function stopClips() { NAMES.forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); }
+    var voice = null;
+    function pickVoice() {
+      if (!window.speechSynthesis) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return v.localService && /^en/i.test(v.lang); })[0] || null;
+    }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var pendingT = [];
+    function later(fn, ms) { pendingT.push(setTimeout(fn, ms)); }
+    function cancelLater() { pendingT.forEach(clearTimeout); pendingT = []; }
+    function speak(text, then) {
+      var done = false; function once() { if (done) return; done = true; if (then) then(); }
+      if (!window.speechSynthesis) { if (then) later(once, 900); return; }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85;
+        if (then) { u.onend = once; later(once, 4200); } window.speechSynthesis.speak(u); } catch (e) { if (then) later(once, 900); }
+    }
+    function say(names, text, then) {
+      cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (!soundOn) { if (then) later(then, 900); return; }
+      var list = names.map(function (n) { return clips[n]; });
+      if (list.some(function (c) { return !c || c._ok === false; })) { speak(text, then); return; }
+      var i = 0;
+      (function next() {
+        if (i >= list.length) { if (then) then(); return; }
+        var c = list[i++]; c.currentTime = 0; c.onended = function () { c.onended = null; next(); };
+        var pr = c.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (err && (err.name === "NotAllowedError" || err.name === "NotSupportedError")) { c.onended = null; speak(text, then); } });
+      })();
+    }
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+      if (!soundOn) { stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    });
+    function top() { var c = document.getElementById("card"), r = c.getBoundingClientRect(); if (r.top < 60 || r.top > 90) { try { window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, window.pageYOffset + r.top - 70); } } }
+
+    function sayK(keys, then) { say(keys, keys.map(function (k) { return LINES[k]; }).join(" "), then); }
+    // where n things sit (share of the inner square, y down) and how big each is: the same as the printed sheets
+    var SPOTS = { 1: [[.5, .5]], 2: [[.25, .5], [.75, .5]], 3: [[.25, .26], [.75, .26], [.5, .74]], 4: [[.25, .25], [.75, .25], [.25, .75], [.75, .75]],
+                  5: [[.19, .19], [.81, .19], [.5, .5], [.19, .81], [.81, .81]] };
+    var SIZE = { 1: .62, 2: .46, 3: .44, 4: .44, 5: .36 };
+    var INNER = { plate: [.11, .11, .78], leaf: [.22, .2, .56], jar: [.2, .34, .6], tray: [.05, .05, .9] };  // left, top, size (share of the dish)
+    var A = document.getElementById("dA"), B = document.getElementById("dB"), give = document.getElementById("give"),
+        bubble = document.getElementById("bubble"), who = document.getElementById("who"), heard = document.getElementById("heard"), score = document.getElementById("score"),
+        win = document.getElementById("win"), go = document.getElementById("go"), dots = document.querySelectorAll("#dots span");
+    function pic(name, cls) { var im = document.createElement("img"); im.className = cls || ""; im.alt = ""; im.src = name + ".webp"; return im; }
+    function dish(el, base, item, n, owner, most) {
+      el.innerHTML = base === "tray" ? '<span class="base tray"></span>' : ""; if (base !== "tray") el.appendChild(pic(base, "base"));
+      if (owner) { el.appendChild(pic(owner, "owner")); var t = document.createElement("span"); t.className = "name"; t.textContent = { monkey: "Monkey", baby_monkey: "Baby Monkey", ant: "Little Ant" }[owner]; el.appendChild(t); } el.dataset.base = base; el.dataset.item = item; el.dataset.n = n; el.dataset.most = most || n; lay(el, n, false);
+    }
+    function lay(el, n, fresh) {  // put n things on the dish
+      el.querySelectorAll(".it").forEach(function (x) { x.remove(); });
+      var g = INNER[el.dataset.base], k = SIZE[Math.max(1, +el.dataset.most)] * g[2];  // same size in both dishes of a pair
+      (SPOTS[n] || []).forEach(function (p, i) {
+        var im = document.createElement("img"); im.className = "it" + (fresh && i === n - 1 ? " new" : ""); im.src = el.dataset.item + ".webp"; im.alt = "";
+        im.style.width = im.style.height = (k * 100) + "%"; im.style.left = ((g[0] + p[0] * g[2] - k / 2) * 100) + "%"; im.style.top = ((g[1] + p[1] * g[2] - k / 2) * 100) + "%";
+        el.appendChild(im);
+      });
+      el.dataset.n = n; el.setAttribute("aria-label", n + " " + el.dataset.item + (n === 1 ? "" : "s"));
+    }
+    var PAIRS = [[1, 4], [2, 5], [1, 3], [1, 5], [2, 4]];
+    var rounds = [], n = 0, started = false, finished = false, busy = true, run = 0, timers = [], idleT = null, lastTalk = 0;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function after(fn, ms) { var r = run; timers.push(setTimeout(function () { if (r === run) fn(); }, ms)); }
+    function shuffle(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function plan() {
+      var p = shuffle(PAIRS.slice()), side = function (q) { return Math.random() < .5 ? q : [q[1], q[0]]; };
+      return [{ t: "more", base: "plate", item: "banana", c: side(p[0]) }, { t: "less", base: "leaf", item: "sugar", c: side(p[1]) },
+              { t: "give" }, { t: "take" },
+              { t: "more", base: "jar", item: "sweet", c: side(p[2]) }, { t: "less", base: "tray", item: "ball", c: side(p[3]) }];
+    }
+    var ASK = { more: "want_more", less: "want_less", give: "give_more", take: "make_less" };
+    var BUBBLE = { more: "Monkey wants MORE. Tap it!", less: "Little Ant wants LESS. Tap it!", give: "Give Monkey more!", take: "Make it less for Ant!" };
+    function ask() { sayK([ASK[rounds[n].t]]); }
+    document.getElementById("hear").addEventListener("click", function () { if (started && !busy && !finished) ask(); });
+    function target() { var r = rounds[n];
+      if (r.t === "give") return give; if (r.t === "take") return B;
+      var a = +A.dataset.n, b = +B.dataset.n; return (r.t === "more") === (a > b) ? A : B; }
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (finished || !started) return;
+      if (!busy) { var g = target(); g.classList.remove("hint"); void g.offsetWidth; g.classList.add("hint"); setTimeout(function () { g.classList.remove("hint"); }, 1700); } armIdle(); }, 9000); }
+    function show(first) {
+      var r = rounds[n]; heard.innerHTML = "&nbsp;";
+      who.innerHTML = ""; who.appendChild(pic(r.t === "less" || r.t === "take" ? "ant" : "monkey")); bubble.textContent = BUBBLE[r.t];
+      [A, B].forEach(function (d) { d.className = "dish"; });
+      give.hidden = r.t !== "give"; document.querySelector(".board").classList.toggle("named", r.t === "give" || r.t === "take");
+      if (r.t === "give") { dish(A, "plate", "mango", 1, "baby_monkey", 4); dish(B, "plate", "mango", 0, "monkey", 4); }
+      else if (r.t === "take") { dish(A, "plate", "biscuit", 4, "monkey", 5); dish(B, "plate", "biscuit", 5, "ant");
+        B.querySelectorAll(".it").forEach(function (x) { x.classList.add("tap"); }); }
+      else { var mx = Math.max(r.c[0], r.c[1]); dish(A, r.base, r.item, r.c[0], null, mx); dish(B, r.base, r.item, r.c[1], null, mx); [A, B].forEach(function (d) { d.classList.add("pickable"); }); }
+      busy = false; armIdle(); if (first !== false) ask();
+    }
+    function wiggle(d) { d.classList.remove("wig"); void d.offsetWidth; d.classList.add("wig"); play("nope"); }
+    // ---- pick more / less ----
+    function pick(d, e) {
+      var r = rounds[n]; if (busy || finished || !started) return;
+      if (r.t === "take") { takeOne(d, e); return; }
+      if (r.t === "give") { if (Date.now() - lastTalk > 1500) { lastTalk = Date.now(); bubble.textContent = "Tap the mango button!"; sayK(["give_more"]); } return; }
+      armIdle(); var other = d === A ? B : A, more = +d.dataset.n > +other.dataset.n;
+      if (more !== (r.t === "more")) { wiggle(d); heard.textContent = more ? "That one has more. Try again!" : "That one has less. Try again!"; sayK([more ? "has_more" : "has_less"]); return; }
+      busy = true; play("ding"); d.classList.add("got");
+      heard.textContent = r.t === "more" ? "Yes! Monkey has more!" : "Yes! Ant has less!"; step(r.t === "more" ? ["more", "yes_more"] : ["less", "yes_less"]);
+    }
+    [A, B].forEach(function (d) { d.addEventListener("click", function (e) { pick(d, e); }); });
+    // ---- give Monkey more: one mango a tap ----
+    give.addEventListener("click", function () {
+      var r = rounds[n]; if (busy || finished || !started || r.t !== "give") return; armIdle();
+      var m = +B.dataset.n + 1; lay(B, m, true); play("click"); heard.textContent = "Monkey has " + m + ", Baby Monkey has 1.";
+      if (m >= 3) { busy = true; give.hidden = true; play("ding"); B.classList.add("got"); heard.textContent = "Yes! Monkey has more!"; step(["more", "yes_more"]); }
+    });
+    // ---- make it less for Ant: tap Ant's biscuits away ----
+    function takeOne(d, e) {
+      armIdle();
+      if (d === A) { wiggle(A); heard.textContent = "That is Monkey's plate. Tap Ant's biscuits!"; return; }
+      var it = e && e.target && e.target.classList && e.target.classList.contains("it") ? e.target : d.querySelector(".it:not(.gone)");
+      if (!it || it.classList.contains("gone")) return;
+      var left = +B.dataset.n - 1; B.dataset.n = left; it.classList.add("gone"); play("click");
+      heard.textContent = "Ant has " + left + ", Monkey has 4.";
+      if (left <= 2) { busy = true; B.querySelectorAll(".it").forEach(function (x) { x.classList.remove("tap"); });
+        after(function () { lay(B, left, false); }, 300); play("ding"); B.classList.add("got"); heard.textContent = "Yes! Ant has less!"; step(["less", "yes_less"]); }
+    }
+    function step(clip) {
+      dots[n].className = "full"; n++; score.textContent = n + " of 6 done";
+      var last = n === 6, waitT = false, waitV = false, gone = false, myRun = run;
+      function next() { if (gone || myRun !== run || !waitT || !waitV) return; gone = true;
+        if (last) { finished = true; clearTimeout(idleT); play("win"); win.hidden = false; document.getElementById("again").focus({ preventScroll: true }); } else show(); }
+      after(function () { waitT = true; next(); }, still ? 300 : 1800);
+      sayK(clip, function () { later(function () { waitV = true; next(); }, 400); });
+      after(function () { waitV = true; next(); }, 7000);
+      if (last) finished = true;
+    }
+    function newGame() {
+      run++; cancelLater(); stopClips(); if (window.speechSynthesis) window.speechSynthesis.cancel(); timers.forEach(clearTimeout); timers = []; clearTimeout(idleT);
+      rounds = plan(); n = 0; finished = false; busy = true; win.hidden = true; score.textContent = "0 of 6 done"; dots.forEach(function (d) { d.className = ""; });
+      if (started) show(); else { show(false); busy = true; clearTimeout(idleT); }
+    }
+    document.getElementById("start").addEventListener("click", function () { started = true; go.hidden = true; top(); newGame(); });
+    document.getElementById("again").addEventListener("click", function () { newGame(); top(); });
+    newGame();
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>
