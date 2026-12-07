@@ -103,7 +103,7 @@
     })();
   </script>
 
-  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Who Is First? First and Last Game","item":"https://vidyaplay.in/play/who-is-first/"}]}</script>
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Who Is First?","item":"https://vidyaplay.in/play/who-is-first/"}]}</script>
 </head>
 <body>
 
@@ -194,8 +194,8 @@
   (function () {
     // Who Is First? 6 rounds: tap the picture that matches the word. Sides are random each time.
     var NAMES = ["r1", "r2", "r3", "r4", "r5", "r6", "yes", "well_done"];
-    var LINES = {"r1": "Tap the animal that is first in the line.", "r2": "Tap the animal that is last in the line.", "r3": "Who is first? Tap it!", "r4": "Who is last? Tap it!", "r5": "Tap the animal next to the cart. It is first!", "r6": "Tap the animal at the end. It is last!", "yes": "Yes! Well done.", "well_done": "Well done! First and last!"};
-    var ROUNDS = [{"order": ["duck", "hen", "goat"], "want": "first", "text": "Tap the animal that is FIRST in the line.", "ask": "r1"}, {"order": ["cow", "duck", "elephant"], "want": "last", "text": "Tap the animal that is LAST in the line.", "ask": "r2"}, {"order": ["goat", "elephant", "hen"], "want": "first", "text": "Who is FIRST? Tap it!", "ask": "r3"}, {"order": ["hen", "cow", "duck"], "want": "last", "text": "Who is LAST? Tap it!", "ask": "r4"}, {"order": ["elephant", "goat", "cow"], "want": "first", "text": "Tap the animal next to the cart. It is FIRST!", "ask": "r5"}, {"order": ["duck", "goat", "hen"], "want": "last", "text": "Tap the animal at the end. It is LAST!", "ask": "r6"}], PRE = "fl_", MODE = "line", TARGETS = [];
+    var LINES = {"r1": "Tap the animal that is first in the line.", "r2": "Tap the animal that is last in the line.", "r3": "Who is last? Tap it!", "r4": "Who is first? Tap it!", "r5": "Tap the animal at the end. It is last!", "r6": "Tap the animal next to the cart. It is first!", "yes": "Yes! Well done.", "well_done": "Well done! First and last!"};
+    var ROUNDS = [{"n": 3, "want": "first", "text": "Tap the animal that is FIRST in the line.", "ask": "r1"}, {"n": 3, "want": "last", "text": "Tap the animal that is LAST in the line.", "ask": "r2"}, {"n": 4, "want": "last", "text": "Who is LAST? Tap it!", "ask": "r3"}, {"n": 4, "want": "first", "text": "Who is FIRST? Tap it!", "ask": "r4"}, {"n": 5, "want": "last", "text": "Tap the animal at the end. It is LAST!", "ask": "r5"}, {"n": 5, "want": "first", "text": "Tap the animal next to the cart. It is FIRST!", "ask": "r6"}], PRE = "fl_", MODE = "line", TARGETS = [], ANIMALS = ["duck", "hen", "goat", "cow", "elephant"];
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
     function tone(freq, endFreq, start, length, volume) {
@@ -272,8 +272,11 @@
       var r = ROUNDS[n]; heard.innerHTML = "&nbsp;"; bubble.textContent = r.text; scene.innerHTML = ""; hintEl = null;
       var opts = [];
       if (MODE === "line") {  // cart on the left (not a button), animals walk to it; tap first or last
-        var c0 = document.createElement("img"); c0.src = PRE + "cart.webp"; c0.alt = "mango cart"; c0.className = "fixed"; c0.style.cssText = "left:0;top:22%;width:23%;height:56%"; scene.appendChild(c0);
-        r.order.forEach(function (a, i) { opts.push({ src: PRE + a + ".webp", label: a, good: r.want === "first" ? i === 0 : i === r.order.length - 1, left: 25 + i * 25, w: 24, top: 18, h: 64 }); });
+        var c0 = document.createElement("img"); c0.src = PRE + "cart.webp"; c0.alt = "mango cart"; c0.className = "fixed"; c0.style.cssText = "left:0;top:30%;width:19%;height:40%"; scene.appendChild(c0);
+        // her note 7 Dec "repetitive": line of r.n animals picked at random each time (3, then 4, then 5); slots shrink to fit
+        var pool = ANIMALS.slice(), order = []; while (order.length < r.n) order.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        var sw = 80 / r.n;
+        order.forEach(function (a, i) { opts.push({ src: PRE + a + ".webp", label: a, good: r.want === "first" ? i === 0 : i === order.length - 1, left: 20 + i * sw, w: sw - 1, top: 50 - sw * 0.9, h: sw * 1.8 }); });
       } else if (MODE === "sort") {  // the thing on top, two places below
         var t0 = document.createElement("img"); t0.src = PRE + r.obj + ".webp"; t0.alt = r.obj; t0.className = "fixed"; t0.style.cssText = "left:30%;top:0;width:40%;height:42%"; scene.appendChild(t0);
         TARGETS.forEach(function (t, i) { opts.push({ src: PRE + t + ".webp", label: t, good: t === r.want, left: i ? 51 : 1, w: 48, top: 48, h: 50 }); });

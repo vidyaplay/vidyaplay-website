@@ -103,7 +103,7 @@
     })();
   </script>
 
-  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Near or Far? Position Game","item":"https://vidyaplay.in/play/near-or-far/"}]}</script>
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Near or Far?","item":"https://vidyaplay.in/play/near-or-far/"}]}</script>
 </head>
 <body>
 
@@ -195,7 +195,7 @@
     // Near or Far? 6 rounds: tap the picture that matches the word. Sides are random each time.
     var NAMES = ["r1", "r2", "r3", "r4", "r5", "r6", "yes", "well_done"];
     var LINES = {"r1": "Which puppy is near its bowl?", "r2": "Which rabbit is far from its carrot?", "r3": "Which bee is near the flower?", "r4": "Which car is far from the house?", "r5": "Which rabbit is near its carrot?", "r6": "Which bee is far from the flower?", "yes": "Yes! Well done.", "well_done": "Well done! Near and far!"};
-    var ROUNDS = [{"obj": "puppy", "want": "near", "other": "far", "text": "Which puppy is NEAR its bowl?", "ask": "r1"}, {"obj": "rabbit", "want": "far", "other": "near", "text": "Which rabbit is FAR from its carrot?", "ask": "r2"}, {"obj": "bee", "want": "near", "other": "far", "text": "Which bee is NEAR the flower?", "ask": "r3"}, {"obj": "car", "want": "far", "other": "near", "text": "Which car is FAR from the house?", "ask": "r4"}, {"obj": "rabbit", "want": "near", "other": "far", "text": "Which rabbit is NEAR its carrot?", "ask": "r5"}, {"obj": "bee", "want": "far", "other": "near", "text": "Which bee is FAR from the flower?", "ask": "r6"}], PRE = "nf_", MODE = "pair", TARGETS = [];
+    var ROUNDS = [{"obj": "puppy", "want": "near", "other": "far", "text": "Which puppy is NEAR its bowl?", "ask": "r1"}, {"obj": "rabbit", "want": "far", "other": "near", "text": "Which rabbit is FAR from its carrot?", "ask": "r2"}, {"obj": "bee", "want": "near", "other": "far", "text": "Which bee is NEAR the flower?", "ask": "r3"}, {"obj": "car", "want": "far", "other": "near", "text": "Which car is FAR from the house?", "ask": "r4"}, {"obj": "rabbit", "want": "near", "other": "far", "text": "Which rabbit is NEAR its carrot?", "ask": "r5"}, {"obj": "bee", "want": "far", "other": "near", "text": "Which bee is FAR from the flower?", "ask": "r6"}], PRE = "nf_", MODE = "pair", TARGETS = [], ANIMALS = [];
 
     var soundBtn = document.getElementById("sound"), soundOn = true, audio = null;
     function tone(freq, endFreq, start, length, volume) {
@@ -272,8 +272,11 @@
       var r = ROUNDS[n]; heard.innerHTML = "&nbsp;"; bubble.textContent = r.text; scene.innerHTML = ""; hintEl = null;
       var opts = [];
       if (MODE === "line") {  // cart on the left (not a button), animals walk to it; tap first or last
-        var c0 = document.createElement("img"); c0.src = PRE + "cart.webp"; c0.alt = "mango cart"; c0.className = "fixed"; c0.style.cssText = "left:0;top:22%;width:23%;height:56%"; scene.appendChild(c0);
-        r.order.forEach(function (a, i) { opts.push({ src: PRE + a + ".webp", label: a, good: r.want === "first" ? i === 0 : i === r.order.length - 1, left: 25 + i * 25, w: 24, top: 18, h: 64 }); });
+        var c0 = document.createElement("img"); c0.src = PRE + "cart.webp"; c0.alt = "mango cart"; c0.className = "fixed"; c0.style.cssText = "left:0;top:30%;width:19%;height:40%"; scene.appendChild(c0);
+        // her note 7 Dec "repetitive": line of r.n animals picked at random each time (3, then 4, then 5); slots shrink to fit
+        var pool = ANIMALS.slice(), order = []; while (order.length < r.n) order.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        var sw = 80 / r.n;
+        order.forEach(function (a, i) { opts.push({ src: PRE + a + ".webp", label: a, good: r.want === "first" ? i === 0 : i === order.length - 1, left: 20 + i * sw, w: sw - 1, top: 50 - sw * 0.9, h: sw * 1.8 }); });
       } else if (MODE === "sort") {  // the thing on top, two places below
         var t0 = document.createElement("img"); t0.src = PRE + r.obj + ".webp"; t0.alt = r.obj; t0.className = "fixed"; t0.style.cssText = "left:30%;top:0;width:40%;height:42%"; scene.appendChild(t0);
         TARGETS.forEach(function (t, i) { opts.push({ src: PRE + t + ".webp", label: t, good: t === r.want, left: i ? 51 : 1, w: 48, top: 48, h: 50 }); });
