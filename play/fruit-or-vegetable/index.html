@@ -206,7 +206,7 @@
   
   <script>
   (function () {
-    var G = {"options": {"fruit": {"img": "apple_colour", "label": "Fruits"}, "veg": {"img": "carrot_colour", "label": "Vegetables"}}, "rounds": [{"img": "apple_colour", "alt": "An apple", "say": "Is an apple a fruit or a vegetable?", "yes": "Yes! An apple is a fruit.", "ans": "fruit", "opts": ["fruit", "veg"]}, {"img": "carrot_colour", "alt": "A carrot", "say": "Is a carrot a fruit or a vegetable?", "yes": "Yes! A carrot is a vegetable.", "ans": "veg", "opts": ["fruit", "veg"]}, {"img": "banana_colour", "alt": "A banana", "say": "Is a banana a fruit or a vegetable?", "yes": "Yes! A banana is a fruit.", "ans": "fruit", "opts": ["fruit", "veg"]}, {"img": "brinjal_colour", "alt": "A brinjal", "say": "Is a brinjal a fruit or a vegetable?", "yes": "Yes! A brinjal is a vegetable.", "ans": "veg", "opts": ["fruit", "veg"]}, {"img": "mango_colour", "alt": "A mango", "say": "Is a mango a fruit or a vegetable?", "yes": "Yes! A mango is a fruit.", "ans": "fruit", "opts": ["fruit", "veg"]}, {"img": "broccoli_colour", "alt": "Broccoli", "say": "Is broccoli a fruit or a vegetable?", "yes": "Yes! Broccoli is a vegetable.", "ans": "veg", "opts": ["fruit", "veg"]}], "winSay": "Yummy! You sorted all the fruits and vegetables!"};
+    var G = {"options": {"fruit": {"img": "apple_colour", "label": "Fruits"}, "veg": {"img": "carrot_colour", "label": "Vegetables"}}, "rounds": [{"img": "apple_colour", "alt": "An apple", "say": "Is an apple a fruit or a vegetable?", "yes": "Yes! An apple is a fruit.", "ans": "fruit", "opts": ["fruit", "veg"]}, {"img": "carrot_colour", "alt": "A carrot", "say": "Is a carrot a fruit or a vegetable?", "yes": "Yes! A carrot is a vegetable.", "ans": "veg", "opts": ["fruit", "veg"]}, {"img": "banana_colour", "alt": "A banana", "say": "Is a banana a fruit or a vegetable?", "yes": "Yes! A banana is a fruit.", "ans": "fruit", "opts": ["fruit", "veg"]}, {"img": "brinjal_colour", "alt": "A brinjal", "say": "Is a brinjal a fruit or a vegetable?", "yes": "Yes! A brinjal is a vegetable.", "ans": "veg", "opts": ["fruit", "veg"]}, {"img": "mango_colour", "alt": "A mango", "say": "Is a mango a fruit or a vegetable?", "yes": "Yes! A mango is a fruit.", "ans": "fruit", "opts": ["fruit", "veg"]}, {"img": "broccoli_colour", "alt": "Broccoli", "say": "Is broccoli a fruit or a vegetable?", "yes": "Yes! Broccoli is a vegetable.", "ans": "veg", "opts": ["fruit", "veg"]}], "winSay": "Yummy! You sorted all the fruits and vegetables!", "clips": {"Is an apple a fruit or a vegetable?": "v00.mp3", "Yes! An apple is a fruit.": "v01.mp3", "Is a carrot a fruit or a vegetable?": "v02.mp3", "Yes! A carrot is a vegetable.": "v03.mp3", "Is a banana a fruit or a vegetable?": "v04.mp3", "Yes! A banana is a fruit.": "v05.mp3", "Is a brinjal a fruit or a vegetable?": "v06.mp3", "Yes! A brinjal is a vegetable.": "v07.mp3", "Is a mango a fruit or a vegetable?": "v08.mp3", "Yes! A mango is a fruit.": "v09.mp3", "Is broccoli a fruit or a vegetable?": "v10.mp3", "Yes! Broccoli is a vegetable.": "v11.mp3", "Yummy! You sorted all the fruits and vegetables!": "v12.mp3", "Try again!": "v13.mp3"}};
     var card = document.getElementById("card"), stim = document.getElementById("stim"), opts = document.getElementById("opts"), heard = document.getElementById("heard"),
         dotsBox = document.getElementById("dots"), win = document.getElementById("win"), soundBtn = document.getElementById("sound");
     var r = 0, wrong = 0, locked = false, idleT = null, soundOn = true, audio = null, voice = null;
@@ -233,9 +233,16 @@
       voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
     }
     if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
-    function say(text) {
-      heard.textContent = text;
-      if (!soundOn || !window.speechSynthesis) return;
+    var CL = G.clips || {}, cur = null, cache = {};
+    Object.keys(CL).forEach(function (t) { var au = new Audio(); au.preload = "auto"; au.src = "audio/" + CL[t]; cache[t] = au; });
+    function say(text, quiet) {
+      if (!quiet) heard.textContent = text;
+      if (!soundOn) return;
+      if (cur) { cur.pause(); cur = null; }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      var au = cache[text];
+      if (au && au.error === null) { try { au.currentTime = 0; cur = au; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); return; } catch (e) {} }
+      if (!window.speechSynthesis) return;
       try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-IN"; u.rate = 0.85; u.pitch = 1.1; if (voice) u.voice = voice; window.speechSynthesis.speak(u); } catch (e) {}
     }
     function armIdle() {
@@ -264,7 +271,7 @@
         setTimeout(function () { r++; if (r >= G.rounds.length) finish(); else show(); }, 1900);
       } else {
         wrong++; b.classList.add("no"); play("nope"); setTimeout(function () { b.classList.remove("no"); }, 600);
-        heard.innerHTML = '<span class="no">Try again!</span>';
+        heard.innerHTML = '<span class="no">Try again!</span>'; setTimeout(function () { say("Try again!", true); }, 350);
         if (wrong >= 2) { var o = opts.querySelector('[data-k="' + rd.ans + '"]'); o.classList.add("hint"); setTimeout(function () { o.classList.remove("hint"); }, 1000); }
         armIdle();
       }
@@ -275,7 +282,7 @@
     document.getElementById("hear").addEventListener("click", function () { if (card.classList.contains("pre") || card.classList.contains("won")) return; say(G.rounds[r].say); });
     soundBtn.addEventListener("click", function () {
       soundOn = !soundOn; soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false"); soundBtn.textContent = soundOn ? "🔊" : "🔇";
-      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn) { if (window.speechSynthesis) window.speechSynthesis.cancel(); if (cur) cur.pause(); }
     });
     document.getElementById("again").addEventListener("click", function () {
       r = 0; win.hidden = true; card.classList.remove("won"); Array.prototype.forEach.call(dotsBox.children, function (d) { d.className = ""; }); show();

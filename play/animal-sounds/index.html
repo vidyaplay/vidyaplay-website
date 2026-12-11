@@ -206,7 +206,7 @@
   
   <script>
   (function () {
-    var G = {"options": {"cow": {"img": "cow_colour", "label": "Cow"}, "hen": {"img": "hen_colour", "label": "Hen"}, "duck": {"img": "duck_colour", "label": "Duck"}, "goat": {"img": "goat_colour", "label": "Goat"}, "dog": {"img": "dog_colour", "label": "Dog"}, "cat": {"img": "cat_colour", "label": "Cat"}}, "rounds": [{"text": "Moo!", "say": "Moo moo! Who says moo?", "yes": "Yes! The cow says moo.", "ans": "cow", "opts": ["cow", "duck", "dog"]}, {"text": "Cluck cluck!", "say": "Cluck cluck! Who says cluck cluck?", "yes": "Yes! The hen says cluck cluck.", "ans": "hen", "opts": ["goat", "hen", "cat"]}, {"text": "Quack quack!", "say": "Quack quack! Who says quack quack?", "yes": "Yes! The duck says quack quack.", "ans": "duck", "opts": ["cow", "dog", "duck"]}, {"text": "Maa maa!", "say": "Maa maa! Who says maa maa?", "yes": "Yes! The goat says maa maa.", "ans": "goat", "opts": ["goat", "hen", "duck"]}, {"text": "Woof woof!", "say": "Woof woof! Who says woof woof?", "yes": "Yes! The dog says woof woof.", "ans": "dog", "opts": ["cat", "dog", "cow"]}, {"text": "Meow!", "say": "Meow! Who says meow?", "yes": "Yes! The cat says meow.", "ans": "cat", "opts": ["hen", "goat", "cat"]}], "winSay": "Great listening! You know all the animal sounds!"};
+    var G = {"options": {"cow": {"img": "cow_colour", "label": "Cow"}, "hen": {"img": "hen_colour", "label": "Hen"}, "duck": {"img": "duck_colour", "label": "Duck"}, "goat": {"img": "goat_colour", "label": "Goat"}, "dog": {"img": "dog_colour", "label": "Dog"}, "cat": {"img": "cat_colour", "label": "Cat"}}, "rounds": [{"text": "Moo!", "say": "Moo moo! Who says moo?", "yes": "Yes! The cow says moo.", "ans": "cow", "opts": ["cow", "duck", "dog"]}, {"text": "Cluck cluck!", "say": "Cluck cluck! Who says cluck cluck?", "yes": "Yes! The hen says cluck cluck.", "ans": "hen", "opts": ["goat", "hen", "cat"]}, {"text": "Quack quack!", "say": "Quack quack! Who says quack quack?", "yes": "Yes! The duck says quack quack.", "ans": "duck", "opts": ["cow", "dog", "duck"]}, {"text": "Maa maa!", "say": "Maa maa! Who says maa maa?", "yes": "Yes! The goat says maa maa.", "ans": "goat", "opts": ["goat", "hen", "duck"]}, {"text": "Woof woof!", "say": "Woof woof! Who says woof woof?", "yes": "Yes! The dog says woof woof.", "ans": "dog", "opts": ["cat", "dog", "cow"]}, {"text": "Meow!", "say": "Meow! Who says meow?", "yes": "Yes! The cat says meow.", "ans": "cat", "opts": ["hen", "goat", "cat"]}], "winSay": "Great listening! You know all the animal sounds!", "clips": {"Moo moo! Who says moo?": "v00.mp3", "Yes! The cow says moo.": "v01.mp3", "Cluck cluck! Who says cluck cluck?": "v02.mp3", "Yes! The hen says cluck cluck.": "v03.mp3", "Quack quack! Who says quack quack?": "v04.mp3", "Yes! The duck says quack quack.": "v05.mp3", "Maa maa! Who says maa maa?": "v06.mp3", "Yes! The goat says maa maa.": "v07.mp3", "Woof woof! Who says woof woof?": "v08.mp3", "Yes! The dog says woof woof.": "v09.mp3", "Meow! Who says meow?": "v10.mp3", "Yes! The cat says meow.": "v11.mp3", "Great listening! You know all the animal sounds!": "v12.mp3", "Try again!": "v13.mp3"}};
     var card = document.getElementById("card"), stim = document.getElementById("stim"), opts = document.getElementById("opts"), heard = document.getElementById("heard"),
         dotsBox = document.getElementById("dots"), win = document.getElementById("win"), soundBtn = document.getElementById("sound");
     var r = 0, wrong = 0, locked = false, idleT = null, soundOn = true, audio = null, voice = null;
@@ -233,9 +233,16 @@
       voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
     }
     if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
-    function say(text) {
-      heard.textContent = text;
-      if (!soundOn || !window.speechSynthesis) return;
+    var CL = G.clips || {}, cur = null, cache = {};
+    Object.keys(CL).forEach(function (t) { var au = new Audio(); au.preload = "auto"; au.src = "audio/" + CL[t]; cache[t] = au; });
+    function say(text, quiet) {
+      if (!quiet) heard.textContent = text;
+      if (!soundOn) return;
+      if (cur) { cur.pause(); cur = null; }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      var au = cache[text];
+      if (au && au.error === null) { try { au.currentTime = 0; cur = au; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); return; } catch (e) {} }
+      if (!window.speechSynthesis) return;
       try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-IN"; u.rate = 0.85; u.pitch = 1.1; if (voice) u.voice = voice; window.speechSynthesis.speak(u); } catch (e) {}
     }
     function armIdle() {
@@ -264,7 +271,7 @@
         setTimeout(function () { r++; if (r >= G.rounds.length) finish(); else show(); }, 1900);
       } else {
         wrong++; b.classList.add("no"); play("nope"); setTimeout(function () { b.classList.remove("no"); }, 600);
-        heard.innerHTML = '<span class="no">Try again!</span>';
+        heard.innerHTML = '<span class="no">Try again!</span>'; setTimeout(function () { say("Try again!", true); }, 350);
         if (wrong >= 2) { var o = opts.querySelector('[data-k="' + rd.ans + '"]'); o.classList.add("hint"); setTimeout(function () { o.classList.remove("hint"); }, 1000); }
         armIdle();
       }
@@ -275,7 +282,7 @@
     document.getElementById("hear").addEventListener("click", function () { if (card.classList.contains("pre") || card.classList.contains("won")) return; say(G.rounds[r].say); });
     soundBtn.addEventListener("click", function () {
       soundOn = !soundOn; soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false"); soundBtn.textContent = soundOn ? "🔊" : "🔇";
-      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn) { if (window.speechSynthesis) window.speechSynthesis.cancel(); if (cur) cur.pause(); }
     });
     document.getElementById("again").addEventListener("click", function () {
       r = 0; win.hidden = true; card.classList.remove("won"); Array.prototype.forEach.call(dotsBox.children, function (d) { d.className = ""; }); show();
