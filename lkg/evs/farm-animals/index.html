@@ -49,6 +49,24 @@
     .alpha-strip .alpha-letter { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
     .soon-note { margin: 6px 0 0; color: #5B6B7D; font-size: .95rem; }
   </style>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
   <script>
     (function () {
@@ -82,24 +100,6 @@
       }, true);
     })();
   </script>
-<style data-split>
-.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
-.topic-group, .topic-anchor { scroll-margin-top: 80px; }
-.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
-.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
-.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
-.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
-.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
-.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
-.topic-words { flex: 1; min-width: 0; }
-.topic-words b { display: block; font-size: 17px; color: var(--accent); }
-.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
-.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
-.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
-.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
-@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
-</style>
 <style data-guide-css>
 .parent-guide { margin: 26px 0 10px; padding: 18px 20px; border-radius: 20px; background: #FFF8EC; border: 2px solid #FFE2B0; }
 .parent-guide h2 { margin: 0 0 8px; font-size: 20px; color: var(--navy, #1B2A4A); }
@@ -159,28 +159,28 @@
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-AN-01.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: animal sounds">
-          <span class="sheet-code">Worksheet 16</span>
+          <span class="sheet-code">Worksheet 26</span>
           <h3 class="sheet-title">Animals and Their Sounds</h3>
           <p class="sheet-text">Make the sound, then match.</p>
           <a class="button btn-download" href="../../../downloads/E-AN-01_Animals_and_Their_Sounds.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-AN-02.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: farm animals">
-          <span class="sheet-code">Worksheet 17</span>
+          <span class="sheet-code">Worksheet 27</span>
           <h3 class="sheet-title">Farm Animals</h3>
           <p class="sheet-text">Names, sounds and counting.</p>
           <a class="button btn-download" href="../../../downloads/E-AN-02_Farm_Animals.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-AN-03.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: animal homes">
-          <span class="sheet-code">Worksheet 18</span>
+          <span class="sheet-code">Worksheet 28</span>
           <h3 class="sheet-title">Animal Homes</h3>
           <p class="sheet-text">Nest, burrow, kennel, beehive.</p>
           <a class="button btn-download" href="../../../downloads/E-AN-03_Animal_Homes.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-AN-04.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: where farm animals live">
-          <span class="sheet-code">Worksheet 19</span>
+          <span class="sheet-code">Worksheet 29</span>
           <h3 class="sheet-title">Where Farm Animals Live</h3>
           <p class="sheet-text">Cowshed, coop, stable, pond, pen.</p>
           <a class="button btn-download" href="../../../downloads/E-AN-04_Farm_Animals_and_Their_Homes.pdf" download>Download PDF</a>

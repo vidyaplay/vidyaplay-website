@@ -49,6 +49,24 @@
     .alpha-strip .alpha-letter { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
     .soon-note { margin: 6px 0 0; color: #5B6B7D; font-size: .95rem; }
   </style>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
   <script>
     (function () {
@@ -82,24 +100,6 @@
       }, true);
     })();
   </script>
-<style data-split>
-.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
-.topic-group, .topic-anchor { scroll-margin-top: 80px; }
-.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
-.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
-.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
-.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
-.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
-.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
-.topic-words { flex: 1; min-width: 0; }
-.topic-words b { display: block; font-size: 17px; color: var(--accent); }
-.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
-.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
-.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
-.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
-@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
-</style>
 <style data-guide-css>
 .parent-guide { margin: 26px 0 10px; padding: 18px 20px; border-radius: 20px; background: #FFF8EC; border: 2px solid #FFE2B0; }
 .parent-guide h2 { margin: 0 0 8px; font-size: 20px; color: var(--navy, #1B2A4A); }
@@ -163,35 +163,35 @@
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-LV-01.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: living and non-living things, moving mystery">
-          <span class="sheet-code">Worksheet 6</span>
+          <span class="sheet-code">Worksheet 16</span>
           <h3 class="sheet-title">Moving Mystery</h3>
           <p class="sheet-text">Tick the living things. Some are asleep or still!</p>
           <a class="button btn-download" href="../../../downloads/E-LV-01_Moving_Mystery.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-LV-02.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: cut and paste living and non-living things">
-          <span class="sheet-code">Worksheet 7</span>
+          <span class="sheet-code">Worksheet 17</span>
           <h3 class="sheet-title">Cut and Paste Sort</h3>
           <p class="sheet-text">Cut out the pictures and paste them in the Living or Non-living box.</p>
           <a class="button btn-download" href="../../../downloads/E-LV-02_Cut_and_Paste_Sort.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-LV-03.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: what living things need">
-          <span class="sheet-code">Worksheet 8</span>
+          <span class="sheet-code">Worksheet 18</span>
           <h3 class="sheet-title">What Living Things Need</h3>
           <p class="sheet-text">Draw a line from each living thing to what it needs.</p>
           <a class="button btn-download" href="../../../downloads/E-LV-03_What_Living_Things_Need.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-LV-04.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: seed life cycle">
-          <span class="sheet-code">Worksheet 9</span>
+          <span class="sheet-code">Worksheet 19</span>
           <h3 class="sheet-title">Seed Life Cycle</h3>
           <p class="sheet-text">Cut and paste the seed, sprout, plant and flower in order.</p>
           <a class="button btn-download" href="../../../downloads/E-LV-04_Seed_Life_Cycle.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-LV-05.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: living and non-living things at home">
-          <span class="sheet-code">Worksheet 10</span>
+          <span class="sheet-code">Worksheet 20</span>
           <h3 class="sheet-title">Alive at Home</h3>
           <p class="sheet-text">Find living and non-living things at home and draw them.</p>
           <a class="button btn-download" href="../../../downloads/E-LV-05_Alive_at_Home.pdf" download>Download PDF</a>

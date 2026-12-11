@@ -49,6 +49,24 @@
     .alpha-strip .alpha-letter { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
     .soon-note { margin: 6px 0 0; color: #5B6B7D; font-size: .95rem; }
   </style>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
   <script>
     (function () {
@@ -82,24 +100,6 @@
       }, true);
     })();
   </script>
-<style data-split>
-.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
-.topic-group, .topic-anchor { scroll-margin-top: 80px; }
-.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
-.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
-.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
-.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
-.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
-.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
-.topic-words { flex: 1; min-width: 0; }
-.topic-words b { display: block; font-size: 17px; color: var(--accent); }
-.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
-.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
-.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
-.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
-@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
-</style>
 <style data-guide-css>
 .parent-guide { margin: 26px 0 10px; padding: 18px 20px; border-radius: 20px; background: #FFF8EC; border: 2px solid #FFE2B0; }
 .parent-guide h2 { margin: 0 0 8px; font-size: 20px; color: var(--navy, #1B2A4A); }
@@ -164,56 +164,56 @@
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-01.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: Good for Me or Not?">
-          <span class="sheet-code">Worksheet 39</span>
+          <span class="sheet-code">Worksheet 49</span>
           <h3 class="sheet-title">Good for Me or Not?</h3>
           <p class="sheet-text">Cut, sort and paste six everyday habits.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-01_Good_for_Me_or_Not.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-02.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: When Do We Wash Hands?">
-          <span class="sheet-code">Worksheet 40</span>
+          <span class="sheet-code">Worksheet 50</span>
           <h3 class="sheet-title">When Do We Wash Hands?</h3>
           <p class="sheet-text">Draw a line to the tap when hands need washing.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-02_When_Do_We_Wash_Hands.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-03.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: My Day in Order">
-          <span class="sheet-code">Worksheet 41</span>
+          <span class="sheet-code">Worksheet 51</span>
           <h3 class="sheet-title">My Day in Order</h3>
           <p class="sheet-text">Put morning and night pictures in order with dots.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-03_My_Day_in_Order.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-04.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: Tidy-up Detective">
-          <span class="sheet-code">Worksheet 42</span>
+          <span class="sheet-code">Worksheet 52</span>
           <h3 class="sheet-title">Tidy-up Detective</h3>
           <p class="sheet-text">Find five things in the wrong place.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-04_Tidy-up_Detective.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-05.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: My Good Habits">
-          <span class="sheet-code">Worksheet 43</span>
+          <span class="sheet-code">Worksheet 53</span>
           <h3 class="sheet-title">My Good Habits</h3>
           <p class="sheet-text">Tick habits, draw soap bubbles, colour the water.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-05_My_Good_Habits.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-06.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: Every Day Food">
-          <span class="sheet-code">Worksheet 44</span>
+          <span class="sheet-code">Worksheet 54</span>
           <h3 class="sheet-title">Every Day Food</h3>
           <p class="sheet-text">Circle the foods we can eat every day.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-06_Every_Day_Food.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-07.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: Magic Words">
-          <span class="sheet-code">Worksheet 45</span>
+          <span class="sheet-code">Worksheet 55</span>
           <h3 class="sheet-title">Magic Words</h3>
           <p class="sheet-text">Please, thank you or sorry? Say it and colour.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-07_Magic_Words.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-HA-08.webp" width="480" height="679" loading="lazy" alt="Good habits worksheet for LKG: Safe or Not Safe at Home">
-          <span class="sheet-code">Worksheet 46</span>
+          <span class="sheet-code">Worksheet 56</span>
           <h3 class="sheet-title">Safe or Not Safe at Home</h3>
           <p class="sheet-text">Colour the tick or the cross.</p>
           <a class="button btn-download" href="../../../downloads/E-HA-08_Safe_or_Not_Safe_at_Home.pdf" download>Download PDF</a>

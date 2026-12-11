@@ -49,6 +49,24 @@
     .alpha-strip .alpha-letter { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
     .soon-note { margin: 6px 0 0; color: #5B6B7D; font-size: .95rem; }
   </style>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
   <script>
     (function () {
@@ -82,24 +100,6 @@
       }, true);
     })();
   </script>
-<style data-split>
-.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
-.topic-group, .topic-anchor { scroll-margin-top: 80px; }
-.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
-.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
-.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
-.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
-.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
-.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
-.topic-words { flex: 1; min-width: 0; }
-.topic-words b { display: block; font-size: 17px; color: var(--accent); }
-.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
-.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
-.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
-.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
-@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
-</style>
 <style data-guide-css>
 .parent-guide { margin: 26px 0 10px; padding: 18px 20px; border-radius: 20px; background: #FFF8EC; border: 2px solid #FFE2B0; }
 .parent-guide h2 { margin: 0 0 8px; font-size: 20px; color: var(--navy, #1B2A4A); }
@@ -164,63 +164,63 @@
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-01.webp" width="480" height="679" loading="lazy" alt="EVS transport worksheet: how many wheels">
-          <span class="sheet-code">Worksheet 30</span>
+          <span class="sheet-code">Worksheet 40</span>
           <h3 class="sheet-title">How Many Wheels?</h3>
           <p class="sheet-text">Count the wheels from the top, match to 2, 3 or 4.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-01_How_Many_Wheels.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-02.webp" width="480" height="679" loading="lazy" alt="EVS transport worksheet: match vehicles to shadows">
-          <span class="sheet-code">Worksheet 31</span>
+          <span class="sheet-code">Worksheet 41</span>
           <h3 class="sheet-title">Park It Right</h3>
           <p class="sheet-text">Park each vehicle in its shadow spot.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-02_Park_It_Right.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-03.webp" width="480" height="679" loading="lazy" alt="Road safety worksheet: traffic light stop wait go">
-          <span class="sheet-code">Worksheet 32</span>
+          <span class="sheet-code">Worksheet 42</span>
           <h3 class="sheet-title">Traffic Light: Stop, Wait, Go</h3>
           <p class="sheet-text">Colour the right light for each child.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-03_Traffic_Light_Stop_Wait_Go.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-04.webp" width="480" height="679" loading="lazy" alt="EVS transport worksheet: who drives it">
-          <span class="sheet-code">Worksheet 33</span>
+          <span class="sheet-code">Worksheet 43</span>
           <h3 class="sheet-title">Who Drives It?</h3>
           <p class="sheet-text">Pilot, ship captain, loco pilot: match to the vehicle.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-04_Who_Drives_It.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-05.webp" width="480" height="679" loading="lazy" alt="EVS transport worksheet: trip to grandma&#x27;s village">
-          <span class="sheet-code">Worksheet 34</span>
+          <span class="sheet-code">Worksheet 44</span>
           <h3 class="sheet-title">Trip to Grandma&#x27;s Village</h3>
           <p class="sheet-text">Trace the road and circle the vehicle at each stop.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-05_Trip_to_Grandmas_Village.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-06.webp" width="480" height="679" loading="lazy" alt="EVS worksheet: rescue vehicles and helpers">
-          <span class="sheet-code">Worksheet 35</span>
+          <span class="sheet-code">Worksheet 45</span>
           <h3 class="sheet-title">Rescue Mission!</h3>
           <p class="sheet-text">Ambulance, fire engine or police car: who helps?</p>
           <a class="button btn-download" href="../../../downloads/E-TR-06_Rescue_Mission.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-07.webp" width="480" height="679" loading="lazy" alt="EVS transport worksheet: land, water and air cut and paste">
-          <span class="sheet-code">Worksheet 36</span>
+          <span class="sheet-code">Worksheet 46</span>
           <h3 class="sheet-title">Which Vehicle Can Travel Here?</h3>
           <p class="sheet-text">Cut and stick: road, water, sky, railway.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-07_Which_Vehicle_Can_Travel_Here.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-08.webp" width="480" height="679" loading="lazy" alt="EVS transport worksheet: find the missing part">
-          <span class="sheet-code">Worksheet 37</span>
+          <span class="sheet-code">Worksheet 47</span>
           <h3 class="sheet-title">Find the Missing Part</h3>
           <p class="sheet-text">Wheel, wing or sail? Circle what is missing.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-08_Find_the_Missing_Part.pdf" download>Download PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../../../images/worksheets/E-TR-09.webp" width="480" height="679" loading="lazy" alt="Road safety worksheet: spot the mistakes">
-          <span class="sheet-code">Worksheet 38</span>
+          <span class="sheet-code">Worksheet 48</span>
           <h3 class="sheet-title">Traffic Detective</h3>
           <p class="sheet-text">Find 3 people who are not safe on the road.</p>
           <a class="button btn-download" href="../../../downloads/E-TR-09_Traffic_Detective.pdf" download>Download PDF</a>
