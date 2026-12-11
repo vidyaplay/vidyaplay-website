@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Sense? Five Senses Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free five senses game for LKG kids: see a bell, a flower or a banana and tap the body part we use to hear, smell or taste. Works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/which-sense/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Which Sense? Five Senses Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free five senses game for LKG kids: see a bell, a flower or a banana and tap the body part we use to hear, smell or taste. Works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/which-sense/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    /* ===== Quick EVS tap games (shared) ===== */
+    .game-card { position: relative; max-width: 520px; margin: 0 auto 20px; padding: 14px 12px 18px; border-radius: 24px; background: var(--gbg, #FFF6DD); text-align: center; overflow: hidden; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 6px; }
+    .game-ask { margin: 0; font-size: 20px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .stim { display: flex; align-items: center; justify-content: center; width: min(62%, 250px, 30vh); aspect-ratio: 1 / 1; margin: 6px auto 10px; padding: 10px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 3px 12px rgba(44,53,80,.12); font-family: "Baloo 2", inherit; font-size: 34px; font-weight: 800; line-height: 1.1; color: var(--navy); text-wrap: balance; }
+    .stim img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .stim.pop { animation: pop .35s ease-out; }
+    .opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .opt { position: relative; flex: 0 0 calc(33.333% - 7px); min-width: 0; padding: 8px 6px 6px; border: 4px solid #2C3550; border-radius: 20px; background: #FFFFFF; font: inherit; color: var(--navy); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .opts.two .opt { flex-basis: calc(50% - 6px); }
+    .opt img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; pointer-events: none; }
+    .opt span { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .opts.two .opt span { font-size: 20px; }
+    .opt:focus-visible { border-color: var(--blue); border-width: 6px; outline: none; }
+    .opt.no { animation: shake .5s ease-in-out; border-color: #E5533D; }
+    .opt.no::after { content: "✕"; position: absolute; right: -6px; top: -6px; width: 30px; height: 30px; border-radius: 50%; background: #E5533D; color: #FFFFFF; border: 3px solid #FFFFFF; font-size: 17px; font-weight: 800; line-height: 24px; }
+    .opt.yes { border-color: #2E9E4F; background: #E8F7EC; }
+    .opt.yes::after { content: "✓"; position: absolute; right: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: #2E9E4F; color: #FFFFFF; border: 3px solid #FFFFFF; font-size: 19px; font-weight: 800; line-height: 26px; }
+    .opt.hint { animation: wiggle .45s ease-in-out 2; border-color: #FB8C00; }
+    .heard { margin: 8px 0 0; min-height: 30px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .heard .no { color: #C0392B; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+    .dots span { width: 18px; height: 18px; border-radius: 50%; border: 2.5px dashed #9AA3B2; background: #FFFFFF; }
+    .dots span.on { background: #43A047; border: 2.5px solid #1B5E20; }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+    @keyframes pop { 0% { transform: scale(0.6); } 80% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .win { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 14px 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44, 53, 80, 0.18); z-index: 5; }
+    .win[hidden] { display: none; }
+    .game-card.won > :not(.win) { visibility: hidden; }
+    .win-big { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+    .win-text { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win:not([hidden]) .win-icons { animation: bounce .9s ease-in-out infinite; }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .game-help { max-width: 520px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 520px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    .start-box { display: none; }
+    .game-card.pre > :not(.start-box) { display: none; }
+    .game-card.pre .start-box { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 4px 22px; }
+    .sb-hero { display: flex; justify-content: center; gap: 6px; }
+    .sb-hero img { width: 30%; max-width: 110px; aspect-ratio: 1 / 1; object-fit: contain; animation: bob 2.4s ease-in-out infinite; }
+    .sb-hero img:nth-child(2) { animation-delay: .4s; } .sb-hero img:nth-child(3) { animation-delay: .8s; }
+    .sb-title { margin: 0; font-family: "Baloo 2", inherit; font-size: 34px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .sb-line { margin: 0 16px 6px; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .sb-go { font-size: 22px; padding: 14px 30px; border-radius: 40px; box-shadow: 0 6px 0 #C46F00; animation: pulse 1.6s ease-in-out infinite; }
+    @media (max-height: 640px) and (orientation: landscape) { .stim { width: 22vh; margin: 2px auto 6px; } .opt { padding: 4px; border-width: 3px; } }
+    @media (prefers-reduced-motion: reduce) { .sb-hero img, .sb-go, .win-icons, .opt, .stim { animation: none !important; } }
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Which Sense?","item":"https://vidyaplay.in/play/which-sense/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide" style="--gbg:#F3E5F5">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Which Sense?</span>
+    </nav>
+
+    <h1 class="page-title">Which Sense?</h1>
+    <p class="facts">LKG EVS · My senses · Ages 3.5 to 5</p>
+
+    <section class="game-card pre" id="card" aria-label="Which Sense? game">
+      <div class="start-box">
+        <div class="sb-hero" aria-hidden="true"><img src="bell_colour.webp" alt=""><img src="flower_colour.webp" alt=""><img src="banana_colour.webp" alt=""></div>
+        <p class="sb-title">Five senses!</p>
+        <p class="sb-line">Look at the picture. Which part do we use?</p>
+        <button class="button btn-play sb-go" id="start" type="button">👂 Let's play!</button>
+      </div>
+      <div class="game-top">
+        <p class="game-ask">Which body part do we use?</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="stim" id="stim"></div>
+      <div class="opts" id="opts"></div>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">👀👂👃👅🤲</div>
+        <p class="win-big">Brilliant! You know your senses.</p>
+        <p class="win-text">Eyes see, ears hear, nose smells, tongue tastes, hands touch.</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-download" href="../../lkg/evs/my-body/">My Senses worksheets</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 3 minutes. Do the action for real after each round: ring a bell, sniff a flower, taste a banana, hug a teddy, watch a butterfly.
+    </p>
+
+  </main>
+
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  
+  <script>
+  (function () {
+    var G = {"options": {"eyes": {"img": "eyes_colour", "label": "Eyes"}, "ear": {"img": "ear_colour", "label": "Ears"}, "nose": {"img": "nose2_colour", "label": "Nose"}, "tongue": {"img": "tongue_colour", "label": "Tongue"}, "hand": {"img": "hand_colour", "label": "Hands"}}, "rounds": [{"img": "bell_colour", "alt": "A bell", "say": "Ding dong! Which part of the body do we use to hear a bell?", "yes": "Yes! We hear with our ears.", "ans": "ear", "opts": ["eyes", "ear", "nose", "tongue", "hand"]}, {"img": "flower_colour", "alt": "A flower", "say": "Which part of the body do we use to smell a flower?", "yes": "Yes! We smell with our nose.", "ans": "nose", "opts": ["hand", "tongue", "nose", "ear", "eyes"]}, {"img": "banana_colour", "alt": "A banana", "say": "Which part of the body do we use to taste a banana?", "yes": "Yes! We taste with our tongue.", "ans": "tongue", "opts": ["tongue", "nose", "hand", "eyes", "ear"]}, {"img": "teddy_colour", "alt": "A teddy bear", "say": "Which part of the body do we use to feel a soft teddy?", "yes": "Yes! We touch with our hands.", "ans": "hand", "opts": ["ear", "eyes", "tongue", "hand", "nose"]}, {"img": "bluebutterfly_colour", "alt": "A blue butterfly", "say": "Which part of the body do we use to see a butterfly?", "yes": "Yes! We see with our eyes.", "ans": "eyes", "opts": ["nose", "ear", "eyes", "hand", "tongue"]}], "winSay": "Brilliant! Eyes see, ears hear, nose smells, tongue tastes and hands touch."};
+    var card = document.getElementById("card"), stim = document.getElementById("stim"), opts = document.getElementById("opts"), heard = document.getElementById("heard"),
+        dotsBox = document.getElementById("dots"), win = document.getElementById("win"), soundBtn = document.getElementById("sound");
+    var r = 0, wrong = 0, locked = false, idleT = null, soundOn = true, audio = null, voice = null;
+    G.rounds.forEach(function () { dotsBox.appendChild(document.createElement("span")); });
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        if (kind === "ding") { tone(880, 1320, 0, 0.18, 0.25); tone(1320, 1760, 0.12, 0.2, 0.2); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) { /* no sound: the game still works */ }
+    }
+    function pickVoice() {
+      if (!window.speechSynthesis) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return v.localService && /^en[-_](IN|GB|US)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+    }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    function say(text) {
+      heard.textContent = text;
+      if (!soundOn || !window.speechSynthesis) return;
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-IN"; u.rate = 0.85; u.pitch = 1.1; if (voice) u.voice = voice; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+    function armIdle() {
+      clearTimeout(idleT);
+      idleT = setTimeout(function () { if (locked) return; var o = opts.querySelector('[data-k="' + G.rounds[r].ans + '"]'); if (o) { o.classList.add("hint"); setTimeout(function () { o.classList.remove("hint"); }, 1000); } armIdle(); }, 9000);
+    }
+    function show() {
+      var rd = G.rounds[r]; wrong = 0; locked = false;
+      stim.className = "stim"; void stim.offsetWidth; stim.className = "stim pop";
+      stim.textContent = "";
+      if (rd.img) { var si = document.createElement("img"); si.src = rd.img + ".webp"; si.alt = rd.alt || ""; stim.appendChild(si); } else { stim.textContent = rd.text; }
+      opts.className = "opts" + (rd.opts.length === 2 ? " two" : ""); opts.innerHTML = "";
+      rd.opts.forEach(function (k) {
+        var o = G.options[k], b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.setAttribute("data-k", k);
+        var oi = document.createElement("img"); oi.src = o.img + ".webp"; oi.alt = ""; var os = document.createElement("span"); os.textContent = o.label;
+        b.appendChild(oi); b.appendChild(os); b.setAttribute("aria-label", o.label);
+        b.addEventListener("click", function () { pick(b, k); }); opts.appendChild(b);
+      });
+      say(rd.say); armIdle();
+    }
+    function pick(b, k) {
+      if (locked) return; var rd = G.rounds[r];
+      if (k === rd.ans) {
+        locked = true; b.classList.add("yes"); play("ding"); dotsBox.children[r].className = "on";
+        say(rd.yes);
+        setTimeout(function () { r++; if (r >= G.rounds.length) finish(); else show(); }, 1900);
+      } else {
+        wrong++; b.classList.add("no"); play("nope"); setTimeout(function () { b.classList.remove("no"); }, 600);
+        heard.innerHTML = '<span class="no">Try again!</span>';
+        if (wrong >= 2) { var o = opts.querySelector('[data-k="' + rd.ans + '"]'); o.classList.add("hint"); setTimeout(function () { o.classList.remove("hint"); }, 1000); }
+        armIdle();
+      }
+    }
+    function finish() {
+      clearTimeout(idleT); card.classList.add("won"); win.hidden = false; play("win"); say(G.winSay);
+    }
+    document.getElementById("hear").addEventListener("click", function () { if (card.classList.contains("pre") || card.classList.contains("won")) return; say(G.rounds[r].say); });
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn; soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false"); soundBtn.textContent = soundOn ? "🔊" : "🔇";
+      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+    });
+    document.getElementById("again").addEventListener("click", function () {
+      r = 0; win.hidden = true; card.classList.remove("won"); Array.prototype.forEach.call(dotsBox.children, function (d) { d.className = ""; }); show();
+    });
+    document.getElementById("start").addEventListener("click", function () { card.classList.remove("pre"); play("ding"); show(); });
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>
