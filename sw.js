@@ -1,5 +1,5 @@
 // VidyaPlay offline helper. Pages: fresh from the internet, saved copy when offline. Pictures, sounds, worksheets: saved after first use.
-const V = "v1-2026-12-12";
+const V = "v2-2026-12-12";
 const CORE = ["/", "/play/", "/play/stickers/", "/offline.html", "/style.css?v=11", "/vidyaplay-icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
