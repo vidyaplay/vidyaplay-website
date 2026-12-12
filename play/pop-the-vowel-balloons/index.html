@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pop the Vowel Balloons: Vowel Sounds Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free vowel sounds game for LKG kids: pop every balloon that starts like ant, egg, igloo, octopus or umbrella. Short vowel sounds, works on phones.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/pop-the-vowel-balloons/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Pop the Vowel Balloons: Vowel Sounds Game for Kids | VidyaPlay">
+  <meta property="og:description" content="Free vowel sounds game for LKG kids: pop every balloon that starts like ant, egg, igloo, octopus or umbrella. Short vowel sounds, works on phones.">
+  <meta property="og:url" content="https://vidyaplay.in/play/pop-the-vowel-balloons/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .bg-card { position: relative; max-width: 560px; margin: 0 auto 20px; border-radius: 24px; overflow: hidden; background: linear-gradient(#BFE6FF, #E9F7FF 70%, #DFF3D9); text-align: center; }
+    .bg-top { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 10px 10px 6px; }
+    .key { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 3px solid #D81B6A; border-radius: 18px; background: #FFFFFF; }
+    .key img { width: 56px; height: 56px; object-fit: contain; }
+    .key b { font-size: 24px; color: var(--navy); line-height: 1; } .key b i { font-style: normal; color: #D81B6A; }
+    .key small { display: block; font-size: 12px; font-weight: 700; color: #6B7280; }
+    .ask { flex: 1; margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 46px; height: 46px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 21px; cursor: pointer; }
+    .sky { position: relative; height: max(320px, min(56vh, 480px)); touch-action: manipulation; }
+    @media (max-width: 520px) { .ask { display: none; } .bg-top { justify-content: space-between; } }
+    .balloon { position: absolute; left: 0; bottom: 0; width: 118px; height: 190px; margin-left: -59px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; will-change: transform; }
+    .balloon .body { position: absolute; left: 4px; top: 0; width: 110px; height: 128px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; box-shadow: inset -10px -12px 0 rgba(0,0,0,.08), inset 10px 10px 0 rgba(255,255,255,.35); }
+    .balloon .body::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top: 10px solid; border-top-color: inherit; }
+    .balloon .face { position: absolute; left: 14px; top: 10px; width: 82px; height: 82px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+    .balloon .face img { width: 70px; height: 70px; object-fit: contain; pointer-events: none; }
+    .balloon .word { position: absolute; left: 0; right: 0; top: 95px; font-size: 16px; font-weight: 800; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,.35); pointer-events: none; }
+    .balloon .string { position: absolute; left: 58px; top: 136px; width: 2px; height: 54px; background: #9AA3B2; }
+    .balloon.wob { animation: wob .5s ease-in-out; }
+    .balloon.popped { pointer-events: none; animation: popb .35s ease-out forwards; }
+    .burst { position: absolute; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; z-index: 4; animation: burst .6s ease-out forwards; }
+    @keyframes wob { 0%,100% { rotate: 0deg; } 25% { rotate: -12deg; } 50% { rotate: 10deg; } 75% { rotate: -6deg; } }
+    @keyframes popb { to { scale: 1.6; opacity: 0; } }
+    @keyframes burst { to { translate: var(--dx) var(--dy); opacity: 0; scale: .4; } }
+    .bar { position: relative; z-index: 3; display: flex; justify-content: center; gap: 6px; padding: 8px 0 10px; background: rgba(255,255,255,.7); }
+    .bar span { width: 26px; height: 26px; border-radius: 50%; border: 2.5px dashed #9AA3B2; background: #FFFFFF; font-size: 14px; font-weight: 800; line-height: 21px; color: #9AA3B2; }
+    .bar span.on { border: 2.5px solid #1B5E20; background: #43A047; color: #FFFFFF; }
+    .bar span.now { border-color: #D81B6A; color: #D81B6A; }
+    .heard { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 3; margin: 0; font-size: 22px; font-weight: 800; color: var(--navy); pointer-events: none; }
+    .heard .no { color: #C0392B; }
+    .overlay { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; background: rgba(233,247,255,.94); }
+    .overlay[hidden] { display: none; }
+    .ov-title { margin: 0; font-family: "Baloo 2", inherit; font-size: 34px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .ov-line { margin: 0 10px 6px; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .ov-icons { font-size: 40px; letter-spacing: 6px; }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; font-size: 22px; padding: 14px 30px; border-radius: 40px; box-shadow: 0 6px 0 #C46F00; }
+    .game-help { max-width: 560px; margin: 0 auto 24px; text-align: center; }
+    .parent-note { margin: 0 auto 28px; max-width: 560px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @media (prefers-reduced-motion: reduce) { .balloon.wob, .ov-icons { animation: none; } }
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Pop the Vowel Balloons","item":"https://vidyaplay.in/play/pop-the-vowel-balloons/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Pop the Vowel Balloons</span>
+    </nav>
+
+    <h1 class="page-title">Pop the Vowel Balloons</h1>
+    <p class="facts">LKG English · Vowels a e i o u · Ages 4 to 5</p>
+
+    <section class="bg-card" aria-label="Pop the Vowel Balloons game">
+      <div class="bg-top">
+        <div class="key"><img id="keyimg" src="ant_colour.webp" alt=""><div><small>Starts like</small><b id="keyword"><i>a</i>nt</b></div></div>
+        <p class="ask">Pop the balloons that start the same!</p>
+        <button class="sound-btn" id="hear" type="button" aria-label="Hear it again">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+      </div>
+      <div class="sky" id="sky"><p class="heard" id="heard" aria-live="polite">&nbsp;</p></div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="overlay" id="startov">
+        <div class="ov-icons" aria-hidden="true">🎈🎈🎈</div>
+        <p class="ov-title">Pop the balloons!</p>
+        <p class="ov-line">Listen to the word. Pop every balloon that starts the same way.</p>
+        <button class="button btn-play" id="start" type="button">🎈 Let's play!</button>
+      </div>
+      <div class="overlay" id="winov" hidden>
+        <div class="ov-icons" aria-hidden="true">🎈🎉🎈</div>
+        <p class="ov-title">Hooray! All 5 vowels!</p>
+        <p class="ov-line">a for ant, e for egg, i for igloo, o for octopus, u for umbrella.</p>
+        <button class="button btn-play" id="again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-download" href="../../lkg/english/">English worksheets</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> play together for about 5 minutes. Say the key word slowly (a-a-ant) and let your child say it back. Only the first short sound matters: a as in ant, e as in egg, i as in igloo, o as in octopus, u as in umbrella.
+    </p>
+
+  </main>
+
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  
+  <script>
+  (function () {
+    var G = {"rounds": [{"key": {"img": "ant_colour", "word": "ant"}, "intro": "Pop the balloons that start like ant!", "yes": [{"img": "apple_colour", "word": "apple", "say": "Apple!"}, {"img": "alligator_colour", "word": "alligator", "say": "Alligator!"}, {"img": "arrow_clay", "word": "arrow", "say": "Arrow!"}], "no": [{"img": "ball_colour", "word": "ball"}, {"img": "sun_colour", "word": "sun"}, {"img": "fish_colour", "word": "fish"}], "letter": "a"}, {"key": {"img": "egg_colour", "word": "egg"}, "intro": "Pop the balloons that start like egg!", "yes": [{"img": "elephant_colour", "word": "elephant", "say": "Elephant!"}, {"img": "elbow_colour", "word": "elbow", "say": "Elbow!"}, {"img": "envelope_colour", "word": "envelope", "say": "Envelope!"}], "no": [{"img": "dog_colour", "word": "dog"}, {"img": "cat_colour", "word": "cat"}, {"img": "hat_colour", "word": "hat"}], "letter": "e"}, {"key": {"img": "igloo_colour", "word": "igloo"}, "intro": "Pop the balloons that start like igloo!", "yes": [{"img": "ink_colour", "word": "ink", "say": "Ink!"}, {"img": "iguana_colour", "word": "iguana", "say": "Iguana!"}], "no": [{"img": "kite_colour", "word": "kite"}, {"img": "cup_colour", "word": "cup"}, {"img": "pen_colour", "word": "pen"}], "letter": "i"}, {"key": {"img": "octopus_colour", "word": "octopus"}, "intro": "Pop the balloons that start like octopus!", "yes": [{"img": "ox_colour", "word": "ox", "say": "Ox!"}, {"img": "otter_colour", "word": "otter", "say": "Otter!"}, {"img": "ostrich_colour", "word": "ostrich", "say": "Ostrich!"}], "no": [{"img": "car_colour", "word": "car"}, {"img": "tree_colour", "word": "tree"}, {"img": "bus_colour", "word": "bus"}], "letter": "o"}, {"key": {"img": "umbrella_colour", "word": "umbrella"}, "intro": "Pop the balloons that start like umbrella!", "yes": [{"img": "umpire3_colour", "word": "umpire", "say": "Umpire!"}, {"img": "uncle2_colour", "word": "uncle", "say": "Uncle!"}], "no": [{"img": "goat_colour", "word": "goat"}, {"img": "moon_colour", "word": "moon"}, {"img": "lion_colour", "word": "lion"}], "letter": "u"}], "clips": {"Pop the balloons that start like ant!": "v00.mp3", "Apple!": "v01.mp3", "Alligator!": "v02.mp3", "Arrow!": "v03.mp3", "Pop the balloons that start like egg!": "v04.mp3", "Elephant!": "v05.mp3", "Elbow!": "v06.mp3", "Envelope!": "v07.mp3", "Pop the balloons that start like igloo!": "v08.mp3", "Ink!": "v09.mp3", "Iguana!": "v10.mp3", "Pop the balloons that start like octopus!": "v11.mp3", "Ox!": "v12.mp3", "Otter!": "v13.mp3", "Ostrich!": "v14.mp3", "Pop the balloons that start like umbrella!": "v15.mp3", "Umpire!": "v16.mp3", "Uncle!": "v17.mp3", "Great popping!": "v18.mp3", "Hooray! You popped all the vowel sounds!": "v19.mp3", "Try again!": "v20.mp3"}, "colors": ["#E53935", "#1E88E5", "#43A047", "#FB8C00", "#8E24AA", "#D81B6A", "#00ACC1"], "winSay": "Hooray! You popped all the vowel sounds!"};
+    var sky = document.getElementById("sky"), heard = document.getElementById("heard"), bar = document.getElementById("bar"), keyImg = document.getElementById("keyimg"),
+        keyWord = document.getElementById("keyword"), startOv = document.getElementById("startov"), winOv = document.getElementById("winov"), soundBtn = document.getElementById("sound");
+    var r = 0, soundOn = true, audio = null, cur = null, bufs = {}, raw = {}, live = [], need = [], queue = [], spawnT = null, raf = null, tryT = null, busy = true, lane = 0;
+    G.rounds.forEach(function (rd) { var s = document.createElement("span"); s.textContent = rd.letter; bar.appendChild(s); });
+    function tone(freq, endFreq, start, length, volume) {
+      var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(endFreq, t + length);
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t + length + 0.02);
+    }
+    function play(kind) {
+      if (!soundOn || !audio) return;
+      try {
+        if (kind === "pop") { tone(500, 1600, 0, 0.08, 0.35); }
+        if (kind === "nope") { tone(330, 260, 0, 0.14, 0.25); tone(260, 190, 0.14, 0.2, 0.25); }
+        if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); tone(1047, 1050, 0.5, 0.4, 0.2); }
+      } catch (e) {}
+    }
+    // voice through Web Audio (iPhone-safe once Start is tapped)
+    Object.keys(G.clips).forEach(function (t) { fetch("audio/" + G.clips[t]).then(function (x) { return x.arrayBuffer(); }).then(function (ab) { raw[t] = ab; decode(t); }).catch(function () {}); });
+    function decode(t) { if (!audio || !raw[t] || bufs[t]) return; var ab = raw[t]; raw[t] = null; try { var p = audio.decodeAudioData(ab, function (b) { bufs[t] = b; }, function () {}); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function unlock() {
+      try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume();
+        var s = audio.createBufferSource(); s.buffer = audio.createBuffer(1, 1, 22050); s.connect(audio.destination); s.start(0); } catch (e) {}
+      Object.keys(raw).forEach(decode);
+    }
+    function len(t) { return bufs[t] ? bufs[t].duration * 1000 : 1400; }
+    function say(t, show) {
+      if (show !== false) heard.textContent = t;
+      if (!soundOn || !audio || !bufs[t]) return;
+      if (cur) { try { cur.stop(); } catch (e) {} }
+      try { var s = audio.createBufferSource(); s.buffer = bufs[t]; s.connect(audio.destination); s.start(0); cur = s; } catch (e) {}
+    }
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function refill() {
+      var rd = G.rounds[r]; var pool = need.map(function (k) { return rd.yes[k]; }).concat(rd.no);
+      queue = queue.concat(shuffle(pool.slice()));
+    }
+    function spawn() {
+      if (busy) return;
+      if (live.length < 4) {
+        if (!queue.length) refill();
+        var it = queue.shift(); var rd = G.rounds[r]; var isYes = rd.yes.indexOf(it) > -1;
+        if (isYes && need.indexOf(rd.yes.indexOf(it)) < 0) { spawn(); return; }
+        var b = document.createElement("button"); b.type = "button"; b.className = "balloon"; b.setAttribute("aria-label", it.word);
+        var col = G.colors[Math.floor(Math.random() * G.colors.length)];
+        b.innerHTML = '<span class="string"></span><span class="body" style="background:' + col + ';border-top-color:' + col + '"></span><span class="face"><img alt=""></span><span class="word"></span>';
+        b.querySelector("img").src = it.img + ".webp"; b.querySelector(".word").textContent = it.word;
+        var lanes = [0.17, 0.5, 0.83, 0.33, 0.67]; lane = (lane + 1 + Math.floor(Math.random() * 2)) % lanes.length;
+        var o = { el: b, it: it, yes: isYes, x: lanes[lane], y: -200, v: 55 + Math.random() * 20, ph: Math.random() * 6 };
+        b.addEventListener("click", function () { tap(o); });
+        sky.appendChild(b); live.push(o);
+      }
+      spawnT = setTimeout(spawn, 1300);
+    }
+    var last = 0;
+    function step(ts) {
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+      var H = sky.clientHeight, Wd = sky.clientWidth;
+      live.slice().forEach(function (o) {
+        if (o.gone) return;
+        o.y += o.v * dt; o.ph += dt * 2;
+        var x = o.x * Wd + Math.sin(o.ph) * 10;
+        o.el.style.transform = "translate(" + x + "px," + (-o.y) + "px)";
+        if (o.y > H + 20) { remove(o); }
+      });
+      raf = requestAnimationFrame(step);
+    }
+    function remove(o) { o.gone = true; if (o.el.parentNode) o.el.parentNode.removeChild(o.el); live = live.filter(function (x) { return x !== o; }); }
+    function burst(o) {
+      var rect = o.el.getBoundingClientRect(), sr = sky.getBoundingClientRect();
+      for (var i = 0; i < 10; i++) {
+        var d = document.createElement("span"); d.className = "burst"; d.style.background = G.colors[i % G.colors.length];
+        d.style.left = (rect.left - sr.left + rect.width / 2) + "px"; d.style.top = (rect.top - sr.top + 60) + "px";
+        var a = i / 10 * Math.PI * 2; d.style.setProperty("--dx", Math.cos(a) * 70 + "px"); d.style.setProperty("--dy", Math.sin(a) * 70 + "px");
+        sky.appendChild(d); setTimeout(function (x) { return function () { x.remove(); }; }(d), 650);
+      }
+    }
+    function tap(o) {
+      if (busy || o.gone) return;
+      var rd = G.rounds[r];
+      if (o.yes) {
+        clearTimeout(tryT); o.el.classList.add("popped"); play("pop"); burst(o); setTimeout(function () { remove(o); }, 360);
+        var k = rd.yes.indexOf(o.it); need = need.filter(function (x) { return x !== k; });
+        live.forEach(function (x) { if (x.it === o.it && x !== o) remove(x); });
+        say(o.it.say);
+        if (!need.length) roundDone();
+      } else {
+        o.el.classList.remove("wob"); void o.el.offsetWidth; o.el.classList.add("wob"); play("nope");
+        heard.innerHTML = '<span class="no">Try again!</span>';
+        clearTimeout(tryT); tryT = setTimeout(function () { if (!busy) say("Try again!", false); }, 250);
+      }
+    }
+    function clearSky() { live.slice().forEach(remove); queue = []; }
+    function roundDone() {
+      busy = true; clearTimeout(spawnT);
+      bar.children[r].className = "on";
+      var wait = len(G.rounds[r].yes[0].say) + 300;
+      setTimeout(function () {
+        clearSky();
+        if (r === G.rounds.length - 1) { finish(); return; }
+        say("Great popping!"); setTimeout(function () { r++; startRound(); }, len("Great popping!") + 400);
+      }, wait);
+    }
+    function startRound() {
+      var rd = G.rounds[r]; need = rd.yes.map(function (_, i) { return i; }); queue = [];
+      Array.prototype.forEach.call(bar.children, function (s, i) { if (i === r) s.className = "now"; });
+      keyImg.src = rd.key.img + ".webp"; keyWord.innerHTML = "<i>" + rd.key.word.charAt(0) + "</i>" + rd.key.word.slice(1);
+      say(rd.intro);
+      busy = true; setTimeout(function () { busy = false; spawn(); }, len(rd.intro) + 200);
+    }
+    function finish() { busy = true; winOv.hidden = false; play("win"); say(G.winSay, false); }
+    document.getElementById("hear").addEventListener("click", function () { if (!startOv.hidden || !winOv.hidden) return; say(G.rounds[r].intro); });
+    soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false"); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn && cur) { try { cur.stop(); } catch (e) {} } });
+    function go() { unlock(); try { document.querySelector(".bg-card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} var waited = 0; (function w() { if (Object.keys(bufs).length >= Object.keys(G.clips).length || waited >= 1500) { startOv.hidden = true; r = 0; startRound(); } else { waited += 100; setTimeout(w, 100); } })(); }
+    document.getElementById("start").addEventListener("click", go);
+    document.getElementById("again").addEventListener("click", function () { winOv.hidden = true; Array.prototype.forEach.call(bar.children, function (s) { s.className = ""; }); r = 0; startRound(); });
+    raf = requestAnimationFrame(step);
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+</body>
+</html>
