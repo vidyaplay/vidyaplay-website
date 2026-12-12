@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Sticker Book: Stickers and Streaks for Kids' Games | VidyaPlay</title>
+  <meta name="description" content="Your child's VidyaPlay sticker book: one sticker for every game finished, plus a streak for playing on more days. Saved only on your phone.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/stickers/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="My Sticker Book: Stickers and Streaks for Kids' Games | VidyaPlay">
+  <meta property="og:description" content="Your child's VidyaPlay sticker book: one sticker for every game finished, plus a streak for playing on more days. Saved only on your phone.">
+  <meta property="og:url" content="https://vidyaplay.in/play/stickers/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    .sb-hero { max-width: 640px; margin: 0 auto 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sb-stat { padding: 16px 12px; border-radius: 22px; background: #FFF3C4; text-align: center; }
+    .sb-stat.fire { background: #FFE3D6; }
+    .sb-big { display: block; font-family: "Baloo 2", inherit; font-size: 40px; font-weight: 800; line-height: 1; color: var(--navy); }
+    .sb-small { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .week { max-width: 640px; margin: 0 auto 18px; display: flex; justify-content: center; gap: 8px; }
+    .week span { width: 40px; padding: 6px 0; border-radius: 12px; background: #EEF2F7; font-size: 13px; font-weight: 800; color: #6B7280; text-align: center; }
+    .week span b { display: block; font-size: 18px; }
+    .week span.on { background: #43A047; color: #fff; } .week span.today { outline: 3px solid #FB8C00; }
+    .goals { max-width: 640px; margin: 0 auto 22px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .goal { padding: 8px 12px; border-radius: 999px; background: #EEF2F7; font-weight: 800; color: #9AA3B2; font-size: 15px; }
+    .goal.got { background: #FFF3C4; color: #8A4B00; }
+    .sticker-grid { max-width: 760px; margin: 0 auto 26px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+    .stk a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 12px; border-radius: 20px; background: #fff; border: 3px dashed #CFD8E3; text-decoration: none; color: var(--navy); min-height: 44px; }
+    .stk img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; filter: grayscale(1) opacity(.35); }
+    .stk b { font-size: 13px; line-height: 1.15; text-align: center; }
+    .stk .n { font-size: 12px; font-weight: 800; color: #9AA3B2; }
+    .stk.got a { border: 3px solid #F4B400; background: #FFFBEA; }
+    .stk.got img { filter: none; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #F4B400; animation: shine 2.4s ease-in-out infinite; }
+    .stk.got .n { color: #8A4B00; }
+    @keyframes shine { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.04); } }
+    .app-card { max-width: 640px; margin: 0 auto 22px; padding: 16px 18px; border-radius: 22px; background: #E3F2FD; text-align: center; }
+    .app-card p { margin: 6px 0; font-size: 16px; }
+    .app-card button { font: inherit; font-weight: 800; font-size: 18px; padding: 12px 22px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; cursor: pointer; min-height: 44px; }
+    .app-card [hidden] { display: none; }
+    .parent-note { margin: 0 auto 28px; max-width: 640px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    .reset { font: inherit; font-size: 14px; background: none; border: 0; color: #6B7280; text-decoration: underline; cursor: pointer; padding: 10px; }
+    @media (prefers-reduced-motion: reduce) { .stk.got img { animation: none; } }
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+  <!-- VidyaPlay app (PWA) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2C3550">
+  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; }</style>
+
+  <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"My Sticker Book ⭐","item":"https://vidyaplay.in/play/stickers/"}]}</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>My Sticker Book</span>
+    </nav>
+
+    <h1 class="page-title">My Sticker Book ⭐</h1>
+    <p class="facts">Finish a game to win its sticker. Play on more days to grow your streak!</p>
+
+    <div class="sb-hero">
+      <div class="sb-stat"><span class="sb-big" id="got">0</span><span class="sb-small">of 27 stickers</span></div>
+      <div class="sb-stat fire"><span class="sb-big" id="streak">0</span><span class="sb-small" id="streak-label">days in a row 🔥</span></div>
+    </div>
+    <div class="week" id="week" aria-label="This week"></div>
+    <div class="goals" id="goals"></div>
+
+    <ul class="sticker-grid" id="grid">
+        <li class="stk" data-game="sound-match"><a href="../sound-match/"><img src="../../images/games/sound-match.webp" width="64" height="64" alt="" loading="lazy"><b>Sound Match</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="abc-train"><a href="../abc-train/"><img src="../../images/games/abc-train.webp" width="64" height="64" alt="" loading="lazy"><b>ABC Train</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="count-and-tap"><a href="../count-and-tap/"><img src="../../images/games/count-and-tap.webp" width="64" height="64" alt="" loading="lazy"><b>Count and Tap</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="compare-and-choose"><a href="../compare-and-choose/"><img src="../../images/games/compare-and-choose.webp" width="64" height="64" alt="" loading="lazy"><b>Big or Small?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="see-saw-guess"><a href="../see-saw-guess/"><img src="../../images/games/see-saw-guess.webp" width="64" height="64" alt="" loading="lazy"><b>See-saw Guess</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="fill-it-up"><a href="../fill-it-up/"><img src="../../images/games/fill-it-up.webp" width="64" height="64" alt="" loading="lazy"><b>Fill It Up!</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="snack-time"><a href="../snack-time/"><img src="../../images/games/snack-time.webp" width="64" height="64" alt="" loading="lazy"><b>Snack Time!</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="in-or-out"><a href="../in-or-out/"><img src="../../images/games/in-or-out.webp" width="64" height="64" alt="" loading="lazy"><b>In or Out?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="whole-or-half"><a href="../whole-or-half/"><img src="../../images/games/whole-or-half.webp" width="64" height="64" alt="" loading="lazy"><b>Whole or Half?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="tidy-up"><a href="../tidy-up/"><img src="../../images/games/tidy-up.webp" width="64" height="64" alt="" loading="lazy"><b>Tidy Up!</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="in-front-or-behind"><a href="../in-front-or-behind/"><img src="../../images/games/in-front-or-behind.webp" width="64" height="64" alt="" loading="lazy"><b>In Front or Behind?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="who-is-first"><a href="../who-is-first/"><img src="../../images/games/who-is-first.webp" width="64" height="64" alt="" loading="lazy"><b>Who Is First?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="near-or-far"><a href="../near-or-far/"><img src="../../images/games/near-or-far.webp" width="64" height="64" alt="" loading="lazy"><b>Near or Far?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="above-or-below"><a href="../above-or-below/"><img src="../../images/games/above-or-below.webp" width="64" height="64" alt="" loading="lazy"><b>Above or Below?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="rescue-mission"><a href="../rescue-mission/"><img src="../../images/games/rescue-mission.webp" width="64" height="64" alt="" loading="lazy"><b>Rescue Mission</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="traffic-detective"><a href="../traffic-detective/"><img src="../../images/games/traffic-detective.webp" width="64" height="64" alt="" loading="lazy"><b>Traffic Detective</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="alive-or-not"><a href="../alive-or-not/"><img src="../../images/games/alive-or-not.webp" width="64" height="64" alt="" loading="lazy"><b>Alive or Not?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="impossible-garden"><a href="../impossible-garden/"><img src="../../images/games/impossible-garden.webp" width="64" height="64" alt="" loading="lazy"><b>The Impossible Garden</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="wash-hands"><a href="../wash-hands/"><img src="../../images/games/wash-hands.webp" width="64" height="64" alt="" loading="lazy"><b>Wash Hands: When?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="pack-the-lunch-box"><a href="../pack-the-lunch-box/"><img src="../../images/games/pack-the-lunch-box.webp" width="64" height="64" alt="" loading="lazy"><b>Pack the Lunch Box</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="touch-the-body-part"><a href="../touch-the-body-part/"><img src="../../images/games/touch-the-body-part.webp" width="64" height="64" alt="" loading="lazy"><b>Touch the Body Part</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="which-sense"><a href="../which-sense/"><img src="../../images/games/which-sense.webp" width="64" height="64" alt="" loading="lazy"><b>Which Sense?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="animal-sounds"><a href="../animal-sounds/"><img src="../../images/games/animal-sounds.webp" width="64" height="64" alt="" loading="lazy"><b>Animal Sounds</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="fruit-or-vegetable"><a href="../fruit-or-vegetable/"><img src="../../images/games/fruit-or-vegetable.webp" width="64" height="64" alt="" loading="lazy"><b>Fruit or Vegetable?</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="furnish-the-room"><a href="../furnish-the-room/"><img src="../../images/games/furnish-the-room.webp" width="64" height="64" alt="" loading="lazy"><b>Furnish the Room</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="pop-the-vowel-balloons"><a href="../pop-the-vowel-balloons/"><img src="../../images/games/pop-the-vowel-balloons.webp" width="64" height="64" alt="" loading="lazy"><b>Pop the Vowel Balloons</b><span class="n">Play to win</span></a></li>
+        <li class="stk" data-game="colour-sort"><a href="../colour-sort/"><img src="../../images/games/colour-sort.webp" width="64" height="64" alt="" loading="lazy"><b>Colour Sort</b><span class="n">Play to win</span></a></li>
+    </ul>
+
+    <div class="app-card" id="app">
+      <p><b>Put VidyaPlay on your phone</b></p>
+      <p>Open it like an app. Games and sheets you already opened work without internet too.</p>
+      <button type="button" id="install" hidden>📲 Add VidyaPlay to my phone</button>
+      <p id="ios" hidden>On iPhone: tap the Share button <b>⬆</b> in Safari, then <b>Add to Home Screen</b>.</p>
+      <p id="other" hidden>Open your browser menu <b>⋮</b> and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>
+      <p id="done" hidden>✅ You are using the VidyaPlay app.</p>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> stickers and the streak are saved only on this phone or computer. Nothing is sent to us and there is no sign-up. Clearing the browser data removes them.
+      <br><button class="reset" type="button" id="reset">Start a new sticker book</button>
+    </p>
+
+  </main>
+
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  
+  <script>
+  (function () {
+    var played = {}, days = [];
+    try { played = JSON.parse(localStorage.getItem("vp_played") || "{}"); days = JSON.parse(localStorage.getItem("vp_days") || "[]"); } catch (e) {}
+    function key(t) { return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+    var got = 0;
+    document.querySelectorAll(".stk").forEach(function (li) {
+      var n = played[li.getAttribute("data-game")] || 0;
+      if (n) { got++; li.classList.add("got"); li.querySelector(".n").textContent = n > 1 ? "⭐ x " + n : "⭐ Won!"; }
+    });
+    document.getElementById("got").textContent = got;
+    var grid = document.getElementById("grid"); Array.prototype.slice.call(grid.querySelectorAll(".stk.got")).reverse().forEach(function (li) { grid.insertBefore(li, grid.firstChild); });
+    // streak: days in a row ending today (or yesterday, so it does not break before today's game)
+    var set = {}; days.forEach(function (d) { set[d] = 1; });
+    var t = new Date(), s = 0; if (!set[key(t)]) t.setDate(t.getDate() - 1);
+    while (set[key(t)]) { s++; t.setDate(t.getDate() - 1); }
+    document.getElementById("streak").textContent = s;
+    document.getElementById("streak-label").textContent = (s === 1 ? "day" : "days") + " in a row 🔥";
+    // this week Mon..Sun
+    var w = document.getElementById("week"), now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(function (n, i) {
+      var d = new Date(mon); d.setDate(mon.getDate() + i); var sp = document.createElement("span");
+      sp.innerHTML = n + "<b>" + (set[key(d)] ? "⭐" : "·") + "</b>"; if (set[key(d)]) sp.className = "on"; if (key(d) === key(now)) sp.className += " today"; w.appendChild(sp);
+    });
+    var g = document.getElementById("goals");
+    [[5, "🥉 5 stickers"], [10, "🥈 10 stickers"], [20, "🥇 20 stickers"], [30, "🏆 30 stickers"]].forEach(function (x) {
+      var b = document.createElement("span"); b.className = "goal" + (got >= x[0] ? " got" : ""); b.textContent = x[1]; g.appendChild(b);
+    });
+    // install as app
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), ev = null;
+    function show(id) { ["install", "ios", "other", "done"].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); }
+    if (standalone) show("done"); else show(ios ? "ios" : "other");
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; if (!standalone) show("install"); });
+    document.getElementById("install").addEventListener("click", function () { if (!ev) return; ev.prompt(); ev.userChoice.then(function (c) { if (c.outcome === "accepted") show("done"); ev = null; }); });
+    window.addEventListener("appinstalled", function () { show("done"); });
+    var rb = document.getElementById("reset"), sure = false;
+    rb.addEventListener("click", function () {
+      if (!sure) { sure = true; rb.textContent = "Tap again to remove all stickers"; setTimeout(function () { sure = false; rb.textContent = "Start a new sticker book"; }, 4000); return; }
+      try { localStorage.removeItem("vp_played"); localStorage.removeItem("vp_days"); } catch (e) {} location.reload();
+    });
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+  <!-- VidyaPlay app: offline + stickers -->
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+      }
+      if (!/^\/play\/[^/]+\//.test(location.pathname) || /\/play\/stickers\//.test(location.pathname)) return;
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box) return;
+      function today() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+      new MutationObserver(function () {
+        if (box.hidden) return;
+        try { var d = JSON.parse(localStorage.getItem("vp_days") || "[]"), k = today();
+          if (d.indexOf(k) < 0) { d.push(k); localStorage.setItem("vp_days", JSON.stringify(d.slice(-200))); } } catch (e) {}
+        if (!box.querySelector(".vp-sticker-link")) {
+          var a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book";
+          box.appendChild(a);
+        }
+      }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+    })();
+  </script>
+</body>
+</html>

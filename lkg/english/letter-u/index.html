@@ -59,6 +59,10 @@
       }, true);
     })();
   </script>
+  <!-- VidyaPlay app (PWA) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2C3550">
+  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; }</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"LKG","item":"https://vidyaplay.in/lkg/"},{"@type":"ListItem","position":3,"name":"English","item":"https://vidyaplay.in/lkg/english/"},{"@type":"ListItem","position":4,"name":"Letter U u Worksheets for LKG","item":"https://vidyaplay.in/lkg/english/letter-u/"}]}</script>
 </head>
@@ -198,6 +202,27 @@
       });
       document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+  <!-- VidyaPlay app: offline + stickers -->
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+      }
+      if (!/^\/play\/[^/]+\//.test(location.pathname) || /\/play\/stickers\//.test(location.pathname)) return;
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box) return;
+      function today() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+      new MutationObserver(function () {
+        if (box.hidden) return;
+        try { var d = JSON.parse(localStorage.getItem("vp_days") || "[]"), k = today();
+          if (d.indexOf(k) < 0) { d.push(k); localStorage.setItem("vp_days", JSON.stringify(d.slice(-200))); } } catch (e) {}
+        if (!box.querySelector(".vp-sticker-link")) {
+          var a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book";
+          box.appendChild(a);
+        }
+      }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
     })();
   </script>
 </body>
