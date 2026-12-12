@@ -62,7 +62,11 @@
   <!-- VidyaPlay app (PWA) -->
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#2C3550">
-  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; }</style>
+  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; min-height: 44px; box-sizing: border-box; }
+  .vp-earn { position: fixed; left: 50%; top: 42%; width: min(46vw, 200px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 11px #F4B400, 0 12px 30px rgba(0,0,0,.25); z-index: 9999; pointer-events: none; transform: translate(-50%, -50%) scale(0); }
+  .vp-spark { position: fixed; z-index: 9999; font-size: 22px; pointer-events: none; }
+  .vp-bump { animation: vpbump .5s ease-out 2; }
+  @keyframes vpbump { 50% { transform: scale(1.15); } }</style>
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"LKG","item":"https://vidyaplay.in/lkg/"},{"@type":"ListItem","position":3,"name":"English","item":"https://vidyaplay.in/lkg/english/"},{"@type":"ListItem","position":4,"name":"Letter Y y Worksheets for LKG","item":"https://vidyaplay.in/lkg/english/letter-y/"}]}</script>
 </head>
@@ -218,11 +222,38 @@
         if (box.hidden) return;
         try { var d = JSON.parse(localStorage.getItem("vp_days") || "[]"), k = today();
           if (d.indexOf(k) < 0) { d.push(k); localStorage.setItem("vp_days", JSON.stringify(d.slice(-200))); } } catch (e) {}
-        if (!box.querySelector(".vp-sticker-link")) {
-          var a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book";
-          box.appendChild(a);
-        }
+        var a = box.querySelector(".vp-sticker-link");
+        if (!a) { a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book"; box.appendChild(a); }
+        if (!box.dataset.vpEarned) { box.dataset.vpEarned = "1"; setTimeout(function () { earn(a); }, 600); }
       }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function () { if (box.hidden) delete box.dataset.vpEarned; }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      // the game's sticker pops up big, spins, then flies into the sticker-book button (her pick 12 Dec)
+      function earn(link) {
+        if (!document.body.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { link.classList.add("vp-bump"); return; }
+        var slug = location.pathname.split("/").filter(Boolean)[1]; if (!slug) return;
+        var s = document.createElement("img"); s.className = "vp-earn"; s.alt = ""; s.src = "/images/games/" + slug + ".webp";
+        s.onerror = function () { s.remove(); link.classList.add("vp-bump"); };
+        s.onload = function () {
+          var c = "translate(-50%, -50%) ";
+          s.animate([{ transform: c + "scale(0) rotate(-200deg)" }, { transform: c + "scale(1.25) rotate(15deg)", offset: 0.65 }, { transform: c + "scale(1) rotate(0deg)" }],
+                    { duration: 750, easing: "ease-out", fill: "forwards" }).onfinish = function () {
+            setTimeout(function () {
+              var r = link.getBoundingClientRect(), dx = r.left + 26 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight * 0.42;
+              s.animate([{ transform: c + "scale(1)", opacity: 1 }, { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.15)", opacity: 0.7 }],
+                        { duration: 650, easing: "ease-in", fill: "forwards" }).onfinish = function () {
+                s.remove(); link.classList.add("vp-bump");
+                for (var i = 0; i < 6; i++) {
+                  var k = document.createElement("span"); k.className = "vp-spark"; k.textContent = i % 2 ? "✨" : "⭐";
+                  k.style.left = (r.left + 20) + "px"; k.style.top = (r.top + r.height / 2 - 12) + "px"; document.body.appendChild(k);
+                  var ang = i / 6 * Math.PI * 2;
+                  k.animate([{ transform: "translate(0,0) scale(.6)", opacity: 1 }, { transform: "translate(" + Math.cos(ang) * 50 + "px," + Math.sin(ang) * 50 + "px) scale(1.1)", opacity: 0 }], { duration: 700, easing: "ease-out", fill: "forwards" }).onfinish = (function (x) { return function () { x.remove(); }; })(k);
+                }
+              };
+            }, 700);
+          };
+        };
+        document.body.appendChild(s);
+      }
     })();
   </script>
 </body>
