@@ -86,6 +86,23 @@
   .home-grid .home-card .home-btn { justify-self: start; padding: 8px 14px; font-size: 14px; }
 }
 </style>
+<style>
+.shop-top{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:8px}
+.shop-top img{width:100%;height:auto;border-radius:14px;box-shadow:0 6px 20px rgba(20,30,60,.12)}
+.shop-price{font-size:34px;font-weight:800;color:var(--navy);margin:6px 0 2px}
+.shop-buy{display:inline-block;background:#E8456B;color:#fff;font-weight:800;font-size:20px;padding:14px 30px;border-radius:40px;text-decoration:none;margin:10px 0 6px}
+.shop-buy:hover{filter:brightness(.95)}
+.shop-small{font-size:14px;color:#5b6478;margin:4px 0}
+.shop-list{columns:2;gap:24px;padding-left:18px;margin:10px 0 0}
+.shop-list li{margin:0 0 6px;break-inside:avoid}
+.shop-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.shop-pics img{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 14px rgba(20,30,60,.10)}
+.shop-box{background:#FFF7EC;border:2px solid #E8456B;border-radius:16px;padding:18px 20px;margin:22px 0;display:flex;gap:18px;align-items:center}
+.shop-box img{width:150px;height:auto;border-radius:10px}
+.shop-box h2{margin:0 0 4px;font-size:21px;color:var(--navy)}
+.shop-box p{margin:0 0 8px}
+@media (max-width:720px){.shop-top{grid-template-columns:1fr}.shop-list{columns:1}.shop-pics{grid-template-columns:1fr 1fr}.shop-box{flex-direction:column;text-align:center}}
+</style>
   <!-- VidyaPlay app (PWA) -->
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#2C3550">
@@ -148,6 +165,17 @@
         <img class="p3" src="images/worksheets/FE-XM-07.webp" width="480" height="679" alt="">
       </div>
     </section>
+
+    <!-- shop-box -->
+    <section class="shop-box">
+      <a href="shop/christmas-new-year-pack/"><img src="images/shop/xmas-pack-cover.webp" width="900" height="900" loading="lazy" alt="Christmas and New Year Fun Pack"></a>
+      <div>
+        <h2>New: Christmas &amp; New Year Fun Pack</h2>
+        <p>20 pages of tracing, cutting, first sounds, counting and puzzles. Tested by real LKG kids. ₹99, instant PDF.</p>
+        <a class="button btn-download" href="shop/christmas-new-year-pack/">See the pack</a>
+      </div>
+    </section>
+    <!-- /shop-box -->
 
     <!-- Age choice -->
     <section class="home-sec" id="age">
