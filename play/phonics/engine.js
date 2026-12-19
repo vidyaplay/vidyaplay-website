@@ -132,8 +132,14 @@
     stepIdx = i; var s = L.steps[i]; card.classList.remove("has-repeat");
     steps(i + 1);
     if (i === 0) { missedAny = 0; missedWords = []; }
+    if (i === 1) track("phonics_lesson_start");
     TYPES[s.type](s);
     var nx = L.steps[i + 1]; if (nx) preload(clipsOf(nx));
+  }
+  var sent = {};                                            // 19 Dec (her OK): Google Analytics events, once per lesson visit; nothing personal
+  function track(name, extra) {
+    var k = name + ":" + L.id; if (sent[k]) return; sent[k] = 1;
+    try { if (window.gtag) { var p = { lesson: L.id }; for (var x in extra || {}) p[x] = extra[x]; window.gtag("event", name, p); } } catch (e) {}
   }
   function next() { go(stepIdx + 1); }
   function clipsOf(s) {
@@ -412,6 +418,7 @@
   TYPES.done = function (s) {
     var stars = missedAny === 0 ? 3 : missedAny <= 2 ? 2 : 1;
     prog.done[L.id] = Math.max(prog.done[L.id] || 0, stars);
+    track("phonics_lesson_complete", { stars: stars });
     var h = prog.history[L.id] || { best: 0, plays: 0, missed: [] };
     h.best = Math.max(h.best || 0, stars); h.plays = (h.plays || 0) + 1; h.last = today(); h.missed = missedWords.slice(0, 12);
     prog.history[L.id] = h; save(); drawMap();
