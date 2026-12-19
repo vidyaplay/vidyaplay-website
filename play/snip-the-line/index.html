@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snip the Line: Cutting Practice Game for Kids | VidyaPlay</title>
+  <meta name="description" content="Free cutting practice game for Nursery and LKG (ages 2.5 to 5): slide a finger along easy to super hard lines. Builds hands for writing. No sign-up.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <link rel="canonical" href="https://vidyaplay.in/play/snip-the-line/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Snip the Line: Cutting Practice Game for Kids">
+  <meta property="og:description" content="Free cutting practice game for Nursery and LKG (ages 2.5 to 5): slide a finger along easy to super hard lines. Builds hands for writing. No sign-up.">
+  <meta property="og:url" content="https://vidyaplay.in/play/snip-the-line/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    /* ===== Snip the Line ===== */
+    .sg { position: relative; max-width: min(520px, calc((100svh - 130px) * 0.9)); margin: 0 auto 18px; scroll-margin-top: 70px; }
+    .sg-top { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+    .meter { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 8px 10px; border-radius: 18px; background: #FFFFFF; border: 3px solid var(--pink); }
+    .meter i { height: 14px; border-radius: 8px; border: 2px solid #13234A; background: #FFFFFF; transition: background .4s; }
+    .sound-btn { flex: none; width: 46px; height: 46px; border: 0; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(44,53,80,.15); font-size: 21px; cursor: pointer; }
+    .scene { position: relative; aspect-ratio: 1 / 1.05; border-radius: 26px; overflow: hidden; background: #F6D9B8 url(room.webp) center 55% / cover; box-shadow: 0 6px 22px rgba(44,53,80,.18); }
+    .badge { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); padding: 6px 20px; border-radius: 30px; color: #FFFFFF; font-family: "Baloo 2", inherit; font-size: 24px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+    .badge.pop { animation: bpop .5s cubic-bezier(.3,1.6,.5,1); }
+    svg.paper { position: absolute; left: 3%; width: 94%; top: 22%; touch-action: none; overflow: visible; }
+    .snipword { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); font-family: "Baloo 2", inherit; font-size: 44px; font-weight: 800; color: #FFFFFF; text-shadow: 0 3px 0 var(--pink), 0 6px 14px rgba(0,0,0,.3); opacity: 0; pointer-events: none; }
+    .snipword.show { animation: numpop 1.1s ease-out; }
+    .start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 18px; background: linear-gradient(to top, rgba(255,246,233,.97) 0, rgba(255,246,233,.88) 38%, rgba(255,246,233,0) 66%); z-index: 6; text-align: center; }
+    .start[hidden], .end[hidden] { display: none; }
+    .sg-title { margin: 0; font-family: "Baloo 2", inherit; font-size: 32px; font-weight: 800; line-height: 1.05; color: var(--pink); }
+    .sg-line { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .btn-play { background: var(--pink); border: 0; cursor: pointer; font-family: inherit; font-size: 22px; padding: 12px 30px; }
+    .end { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; padding: 14px 12px 16px; border-radius: 22px; background: #FFFFFF; border: 3px solid var(--pink); text-align: center; }
+    .end .buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .end .button { font-size: 16px; padding: 10px 16px; }
+    .btn-pack { background: var(--green); }
+    .tip { margin: 8px 0 0; text-align: center; font-size: 15px; font-weight: 700; color: var(--navy); }
+    .game-help { max-width: 520px; margin: 0 auto 24px; text-align: center; }
+    .parent-note { margin: 0 auto 28px; max-width: 520px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    .sg.pre .sg-top { visibility: hidden; }
+    @keyframes bpop { 0% { transform: translateX(-50%) scale(.3); } 100% { transform: translateX(-50%) scale(1); } }
+    @keyframes numpop { 0% { opacity: 0; transform: translateX(-50%) scale(.4); } 30% { opacity: 1; transform: translateX(-50%) scale(1.15); } 75% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0; } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+  </style>
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+
+    <!-- VidyaPlay app (PWA) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2C3550">
+  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; min-height: 44px; box-sizing: border-box; }
+  .vp-earn { position: fixed; left: 50%; top: 42%; width: min(46vw, 200px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 11px #F4B400, 0 12px 30px rgba(0,0,0,.25); z-index: 9999; pointer-events: none; transform: translate(-50%, -50%) scale(0); }
+  .vp-spark { position: fixed; z-index: 9999; font-size: 22px; pointer-events: none; }
+  .vp-bump { animation: vpbump .5s ease-out 2; }
+  @keyframes vpbump { 50% { transform: scale(1.15); } }</style>
+
+  <script type="application/ld+json" data-seo="vidyaplay">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://vidyaplay.in/play/"},{"@type":"ListItem","position":3,"name":"Snip the Line","item":"https://vidyaplay.in/play/snip-the-line/"}]},{"@context":"https://schema.org","@type":"LearningResource","name":"Snip the Line","url":"https://vidyaplay.in/play/snip-the-line/","description":"Free cutting practice game for Nursery and LKG (ages 2.5 to 5): slide a finger along easy to super hard lines. Builds hands for writing. No sign-up.","learningResourceType":"Game","educationalLevel":"Nursery and LKG","typicalAgeRange":"2.5-5","isAccessibleForFree":true,"inLanguage":"en-IN","publisher":{"@type":"Organization","name":"VidyaPlay","url":"https://vidyaplay.in/"}}]</script>
+</head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../shop/">Shop</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Snip the Line</span>
+    </nav>
+
+    <h1 class="page-title">Snip the Line</h1>
+    <p class="facts">Cutting practice · Hands for writing · Nursery &amp; LKG · Ages 2.5 to 5</p>
+
+    <section class="sg pre" id="sg" aria-label="Snip the Line game">
+      <div class="sg-top">
+        <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button class="sound-btn" id="hear" type="button" aria-label="Hear it again">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+      </div>
+      <div class="scene" id="scene">
+        <div class="badge" id="badge" hidden></div>
+        <svg class="paper" id="paper" viewBox="0 0 1000 660" role="img" aria-label="A paper with a line to cut">
+          <defs>
+            <clipPath id="cTop"><polygon id="pTop" points=""/></clipPath>
+            <clipPath id="cBot"><polygon id="pBot" points=""/></clipPath>
+          </defs>
+          <g id="halfTop" clip-path="url(#cTop)"><g class="sheet"></g></g>
+          <g id="halfBot" clip-path="url(#cBot)"><g class="sheet"></g></g>
+          <image id="deer" href="reindeer.webp" x="12" y="225" width="190" height="190"/>
+          <image id="carrot" href="carrot.webp" x="815" y="250" width="160" height="160"/>
+          <g id="sc" style="pointer-events:none"></g>
+          <circle id="ghost" r="26" fill="rgba(232,69,107,.35)" stroke="#E8456B" stroke-width="4" style="display:none"/>
+        </svg>
+        <div class="snipword" id="word" aria-hidden="true">Snip!</div>
+        <div class="start" id="start">
+          <p class="sg-title">Snip the line! ✂️</p>
+          <p class="sg-line">Slide your finger along the line to the carrot.</p>
+          <button class="button btn-play" id="go" type="button">✂️ Let's play!</button>
+        </div>
+      </div>
+      <p class="tip" id="tip">Start at the scissors. Slide slowly along the line.</p>
+      <div class="end" id="win" hidden>
+        <p class="sg-title">Cutting super star! ⭐</p>
+        <p class="sg-line">Easy, medium, hard and super hard: all done!</p>
+        <div class="buttons">
+          <button class="button btn-play" id="again" type="button">Play again</button>
+          <a class="button btn-pack" href="../../shop/christmas-new-year-pack/">Real cutting sheet: Christmas pack ₹99</a>
+          <a class="button btn-download" href="../../festivals/christmas/">Free Christmas worksheets</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-download" href="../../nursery/pre-writing/">Pre-writing worksheets</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+
+    <p class="parent-note">
+      <strong>For parents:</strong> finger first, then real scissors. Cutting builds the small hand muscles for holding a pencil, and the two hands learn to work together (one holds, one cuts). Use child-safe scissors and always sit together. Ages 2.5 to 5, about 3 minutes.
+    </p>
+
+  </main>
+
+
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  
+
+  <script>
+  (function () {
+    var G = {"levels": [{"kind": "straight", "name": "EASY", "clip": "l1", "col": "#2E9E4F"}, {"kind": "wavy", "name": "MEDIUM", "clip": "l2", "col": "#E8B014"}, {"kind": "zigzag", "name": "HARD", "clip": "l3", "col": "#F39A1E"}, {"kind": "steps", "name": "SUPER HARD!", "clip": "l4", "col": "#E1323C"}], "paths": {"straight": [[215.0, 330.0], [219.2, 330.0], [223.4, 330.0], [227.6, 330.0], [231.8, 330.0], [236.0, 330.0], [240.3, 330.0], [244.5, 330.0], [248.7, 330.0], [252.9, 330.0], [257.1, 330.0], [261.3, 330.0], [265.5, 330.0], [269.7, 330.0], [273.9, 330.0], [278.1, 330.0], [282.3, 330.0], [286.5, 330.0], [290.8, 330.0], [295.0, 330.0], [299.2, 330.0], [303.4, 330.0], [307.6, 330.0], [311.8, 330.0], [316.0, 330.0], [320.2, 330.0], [324.4, 330.0], [328.6, 330.0], [332.8, 330.0], [337.1, 330.0], [341.3, 330.0], [345.5, 330.0], [349.7, 330.0], [353.9, 330.0], [358.1, 330.0], [362.3, 330.0], [366.5, 330.0], [370.7, 330.0], [374.9, 330.0], [379.1, 330.0], [383.3, 330.0], [387.6, 330.0], [391.8, 330.0], [396.0, 330.0], [400.2, 330.0], [404.4, 330.0], [408.6, 330.0], [412.8, 330.0], [417.0, 330.0], [421.2, 330.0], [425.4, 330.0], [429.6, 330.0], [433.8, 330.0], [438.1, 330.0], [442.3, 330.0], [446.5, 330.0], [450.7, 330.0], [454.9, 330.0], [459.1, 330.0], [463.3, 330.0], [467.5, 330.0], [471.7, 330.0], [475.9, 330.0], [480.1, 330.0], [484.4, 330.0], [488.6, 330.0], [492.8, 330.0], [497.0, 330.0], [501.2, 330.0], [505.4, 330.0], [509.6, 330.0], [513.8, 330.0], [518.0, 330.0], [522.2, 330.0], [526.4, 330.0], [530.6, 330.0], [534.9, 330.0], [539.1, 330.0], [543.3, 330.0], [547.5, 330.0], [551.7, 330.0], [555.9, 330.0], [560.1, 330.0], [564.3, 330.0], [568.5, 330.0], [572.7, 330.0], [576.9, 330.0], [581.2, 330.0], [585.4, 330.0], [589.6, 330.0], [593.8, 330.0], [598.0, 330.0], [602.2, 330.0], [606.4, 330.0], [610.6, 330.0], [614.8, 330.0], [619.0, 330.0], [623.2, 330.0], [627.4, 330.0], [631.7, 330.0], [635.9, 330.0], [640.1, 330.0], [644.3, 330.0], [648.5, 330.0], [652.7, 330.0], [656.9, 330.0], [661.1, 330.0], [665.3, 330.0], [669.5, 330.0], [673.7, 330.0], [677.9, 330.0], [682.2, 330.0], [686.4, 330.0], [690.6, 330.0], [694.8, 330.0], [699.0, 330.0], [703.2, 330.0], [707.4, 330.0], [711.6, 330.0], [715.8, 330.0], [720.0, 330.0], [724.2, 330.0], [728.5, 330.0], [732.7, 330.0], [736.9, 330.0], [741.1, 330.0], [745.3, 330.0], [749.5, 330.0], [753.7, 330.0], [757.9, 330.0], [762.1, 330.0], [766.3, 330.0], [770.5, 330.0], [774.7, 330.0], [779.0, 330.0], [783.2, 330.0], [787.4, 330.0], [791.6, 330.0], [795.8, 330.0], [800.0, 330.0]], "wavy": [[215.0, 330.0], [218.1, 336.4], [221.3, 342.8], [224.5, 349.2], [227.7, 355.6], [231.0, 362.0], [234.3, 368.3], [237.7, 374.6], [241.3, 380.8], [244.9, 386.9], [248.7, 393.0], [252.8, 398.9], [257.1, 404.6], [261.7, 410.1], [266.7, 415.1], [272.3, 419.6], [278.6, 423.0], [285.4, 424.8], [292.6, 424.6], [299.3, 422.3], [305.4, 418.5], [310.8, 413.9], [315.8, 408.7], [320.3, 403.2], [324.5, 397.4], [328.5, 391.5], [332.3, 385.4], [335.9, 379.2], [339.4, 373.0], [342.8, 366.7], [346.1, 360.4], [349.3, 354.0], [352.6, 347.6], [355.7, 341.2], [358.9, 334.8], [362.0, 328.4], [365.2, 322.0], [368.4, 315.6], [371.5, 309.2], [374.8, 302.8], [378.1, 296.4], [381.4, 290.1], [384.9, 283.9], [388.4, 277.7], [392.1, 271.5], [396.0, 265.5], [400.1, 259.7], [404.4, 254.0], [409.1, 248.6], [414.3, 243.7], [420.1, 239.5], [426.5, 236.4], [433.5, 235.0], [440.6, 235.8], [447.1, 238.6], [453.1, 242.6], [458.4, 247.3], [463.2, 252.6], [467.6, 258.2], [471.8, 264.0], [475.7, 270.0], [479.4, 276.1], [483.0, 282.3], [486.5, 288.6], [489.9, 294.9], [493.2, 301.2], [496.4, 307.6], [499.6, 314.0], [502.8, 320.4], [505.9, 326.8], [509.1, 333.2], [512.2, 339.6], [515.4, 346.0], [518.6, 352.4], [521.8, 358.8], [525.1, 365.1], [528.5, 371.4], [532.0, 377.7], [535.6, 383.9], [539.3, 390.0], [543.2, 396.0], [547.4, 401.8], [551.8, 407.4], [556.6, 412.7], [561.9, 417.4], [567.9, 421.4], [574.4, 424.2], [581.5, 425.0], [588.5, 423.6], [594.9, 420.5], [600.7, 416.3], [605.9, 411.4], [610.6, 406.0], [614.9, 400.3], [619.0, 394.5], [622.9, 388.5], [626.6, 382.3], [630.1, 376.1], [633.6, 369.9], [636.9, 363.6], [640.2, 357.2], [643.5, 350.8], [646.6, 344.4], [649.8, 338.0], [653.0, 331.6], [656.1, 325.2], [659.3, 318.8], [662.4, 312.4], [665.7, 306.0], [668.9, 299.6], [672.2, 293.3], [675.6, 287.0], [679.1, 280.8], [682.7, 274.6], [686.5, 268.5], [690.5, 262.6], [694.7, 256.8], [699.2, 251.3], [704.2, 246.1], [709.6, 241.5], [715.7, 237.7], [722.4, 235.4], [729.6, 235.2], [736.4, 237.0], [742.7, 240.4], [748.3, 244.9], [753.3, 249.9], [757.9, 255.4], [762.2, 261.1], [766.3, 267.0], [770.1, 273.1], [773.7, 279.2], [777.3, 285.4], [780.7, 291.7], [784.0, 298.0], [787.3, 304.4], [790.5, 310.8], [793.7, 317.2], [796.9, 323.6], [800.0, 330.0]], "zigzag": [[215.0, 445.0], [219.2, 431.9], [223.3, 418.7], [227.5, 405.6], [231.7, 392.5], [235.9, 379.4], [240.0, 366.2], [244.2, 353.1], [248.4, 340.0], [252.6, 326.8], [256.7, 313.7], [260.9, 300.6], [265.1, 287.4], [269.3, 274.3], [273.4, 261.2], [277.6, 248.1], [281.8, 234.9], [286.0, 221.8], [290.5, 222.4], [294.6, 235.5], [298.8, 248.6], [303.0, 261.8], [307.2, 274.9], [311.3, 288.0], [315.5, 301.1], [319.7, 314.3], [323.9, 327.4], [328.0, 340.5], [332.2, 353.7], [336.4, 366.8], [340.6, 379.9], [344.7, 393.1], [348.9, 406.2], [353.1, 419.3], [357.3, 432.4], [362.1, 442.4], [366.2, 429.3], [370.4, 416.2], [374.6, 403.0], [378.8, 389.9], [382.9, 376.8], [387.1, 363.6], [391.3, 350.5], [395.5, 337.4], [399.6, 324.3], [403.8, 311.1], [408.0, 298.0], [412.2, 284.9], [416.3, 271.7], [420.5, 258.6], [424.7, 245.5], [428.9, 232.3], [433.0, 219.2], [438.1, 226.8], [442.3, 239.9], [446.5, 253.0], [450.6, 266.1], [454.8, 279.3], [459.0, 292.4], [463.2, 305.5], [467.3, 318.7], [471.5, 331.8], [475.7, 344.9], [479.9, 358.0], [484.0, 371.2], [488.2, 384.3], [492.4, 397.4], [496.6, 410.6], [500.7, 423.7], [504.9, 436.8], [510.1, 436.8], [514.3, 423.7], [518.4, 410.6], [522.6, 397.4], [526.8, 384.3], [531.0, 371.2], [535.1, 358.0], [539.3, 344.9], [543.5, 331.8], [547.7, 318.7], [551.8, 305.5], [556.0, 292.4], [560.2, 279.3], [564.4, 266.1], [568.5, 253.0], [572.7, 239.9], [576.9, 226.8], [582.0, 219.2], [586.1, 232.3], [590.3, 245.5], [594.5, 258.6], [598.7, 271.7], [602.8, 284.9], [607.0, 298.0], [611.2, 311.1], [615.4, 324.3], [619.5, 337.4], [623.7, 350.5], [627.9, 363.6], [632.1, 376.8], [636.2, 389.9], [640.4, 403.0], [644.6, 416.2], [648.8, 429.3], [652.9, 442.4], [657.7, 432.4], [661.9, 419.3], [666.1, 406.2], [670.3, 393.1], [674.4, 379.9], [678.6, 366.8], [682.8, 353.7], [687.0, 340.5], [691.1, 327.4], [695.3, 314.3], [699.5, 301.1], [703.7, 288.0], [707.8, 274.9], [712.0, 261.8], [716.2, 248.6], [720.4, 235.5], [724.5, 222.4], [729.0, 221.8], [733.2, 234.9], [737.4, 248.1], [741.6, 261.2], [745.7, 274.3], [749.9, 287.4], [754.1, 300.6], [758.3, 313.7], [762.4, 326.8], [766.6, 340.0], [770.8, 353.1], [775.0, 366.2], [779.1, 379.4], [783.3, 392.5], [787.5, 405.6], [791.7, 418.7], [795.8, 431.9], [800.0, 445.0]], "steps": [[215.0, 330.0], [215.0, 316.1], [215.0, 302.2], [215.0, 288.4], [215.0, 274.5], [215.0, 260.6], [215.0, 246.7], [216.1, 234.0], [230.0, 234.0], [243.9, 234.0], [257.8, 234.0], [271.7, 234.0], [285.5, 234.0], [298.6, 234.8], [298.6, 248.7], [298.6, 262.6], [298.6, 276.5], [298.6, 290.3], [298.6, 304.2], [298.6, 318.1], [298.6, 332.0], [298.6, 345.9], [298.6, 359.7], [298.6, 373.6], [298.6, 387.5], [298.6, 401.4], [298.6, 415.2], [301.7, 426.0], [315.6, 426.0], [329.5, 426.0], [343.3, 426.0], [357.2, 426.0], [371.1, 426.0], [382.1, 423.2], [382.1, 409.3], [382.1, 395.4], [382.1, 381.5], [382.1, 367.7], [382.1, 353.8], [382.1, 339.9], [382.1, 326.0], [382.1, 312.2], [382.1, 298.3], [382.1, 284.4], [382.1, 270.5], [382.1, 256.6], [382.1, 242.8], [387.3, 234.0], [401.1, 234.0], [415.0, 234.0], [428.9, 234.0], [442.8, 234.0], [456.6, 234.0], [465.7, 238.8], [465.7, 252.7], [465.7, 266.6], [465.7, 280.4], [465.7, 294.3], [465.7, 308.2], [465.7, 322.1], [465.7, 335.9], [465.7, 349.8], [465.7, 363.7], [465.7, 377.6], [465.7, 391.5], [465.7, 405.3], [465.7, 419.2], [472.8, 426.0], [486.7, 426.0], [500.6, 426.0], [514.4, 426.0], [528.3, 426.0], [542.2, 426.0], [549.3, 419.2], [549.3, 405.3], [549.3, 391.5], [549.3, 377.6], [549.3, 363.7], [549.3, 349.8], [549.3, 335.9], [549.3, 322.1], [549.3, 308.2], [549.3, 294.3], [549.3, 280.4], [549.3, 266.6], [549.3, 252.7], [549.3, 238.8], [558.4, 234.0], [572.2, 234.0], [586.1, 234.0], [600.0, 234.0], [613.9, 234.0], [627.7, 234.0], [632.9, 242.8], [632.9, 256.6], [632.9, 270.5], [632.9, 284.4], [632.9, 298.3], [632.9, 312.2], [632.9, 326.0], [632.9, 339.9], [632.9, 353.8], [632.9, 367.7], [632.9, 381.5], [632.9, 395.4], [632.9, 409.3], [632.9, 423.2], [643.9, 426.0], [657.8, 426.0], [671.7, 426.0], [685.5, 426.0], [699.4, 426.0], [713.3, 426.0], [716.4, 415.2], [716.4, 401.4], [716.4, 387.5], [716.4, 373.6], [716.4, 359.7], [716.4, 345.9], [716.4, 332.0], [716.4, 318.1], [716.4, 304.2], [716.4, 290.3], [716.4, 276.5], [716.4, 262.6], [716.4, 248.7], [716.4, 234.8], [729.5, 234.0], [743.3, 234.0], [757.2, 234.0], [771.1, 234.0], [785.0, 234.0], [798.9, 234.0], [800.0, 246.7], [800.0, 260.6], [800.0, 274.5], [800.0, 288.4], [800.0, 302.2], [800.0, 316.1], [800.0, 330.0]]}}, NS = "http://www.w3.org/2000/svg";
+    var sg = document.getElementById("sg"), svg = document.getElementById("paper"), badge = document.getElementById("badge"), meter = document.getElementById("meter"),
+        word = document.getElementById("word"), tip = document.getElementById("tip"), win = document.getElementById("win"), soundBtn = document.getElementById("sound"),
+        deer = document.getElementById("deer"), sc = document.getElementById("sc"), ghost = document.getElementById("ghost");
+    var lv = 0, pts = [], cur = 0, drag = false, done = false, soundOn = true, audio = null, srcNow = null, bufs = {}, raw = {}, lastSnip = 0, offSince = 0, stayAt = 0, idleT = null, ghostT = null;
+    ["intro", "l1", "l2", "l3", "l4", "yes", "stay", "end"].forEach(function (k) {
+      fetch("audio/" + k + ".mp3").then(function (x) { return x.arrayBuffer(); }).then(function (ab) { raw[k] = ab; dec(k); }).catch(function () {}); });
+    function dec(k) { if (!audio || !raw[k] || bufs[k]) return; var ab = raw[k]; raw[k] = null;
+      try { var p = audio.decodeAudioData(ab, function (b) { bufs[k] = b; }, function () {}); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function unlock() { try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume();
+      var s = audio.createBufferSource(); s.buffer = audio.createBuffer(1, 1, 22050); s.connect(audio.destination); s.start(0); } catch (e) {} Object.keys(raw).forEach(dec); }
+    function len(k) { return bufs[k] ? bufs[k].duration * 1000 : 1600; }
+    function say(k) { if (!soundOn || !audio || !bufs[k]) return; if (srcNow) { try { srcNow.stop(); } catch (e) {} }
+      try { var s = audio.createBufferSource(); s.buffer = bufs[k]; s.connect(audio.destination); s.start(0); srcNow = s; } catch (e) {} }
+    function snip() { if (!soundOn || !audio) return; try { var n = Math.floor(audio.sampleRate * 0.045), b = audio.createBuffer(1, n, audio.sampleRate), d = b.getChannelData(0), prev = 0;
+      for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; d[i] = (w - prev) * Math.exp(-i / n * 9) * 0.5; prev = w; }
+      var s = audio.createBufferSource(); s.buffer = b; s.connect(audio.destination); s.start(0); } catch (e) {} }
+    function tone(f1, f2, at, l, v) { if (!soundOn || !audio) return; try { var t = audio.currentTime + at, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + l); g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + l); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + l + 0.02); } catch (e) {} }
+    function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+    function poly(ps) { return ps.map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
+
+    function scissors() {
+      sc.innerHTML = ""; var g = el("g", {}, sc);
+      el("line", {x1: 0, y1: 0, x2: 70, y2: -6, stroke: "#9AA3B2", "stroke-width": 13, "stroke-linecap": "round"}, g);
+      el("line", {x1: 0, y1: 0, x2: 70, y2: 6, stroke: "#9AA3B2", "stroke-width": 13, "stroke-linecap": "round"}, g);
+      el("line", {x1: 0, y1: 0, x2: -40, y2: -26, stroke: "#9AA3B2", "stroke-width": 9}, g); el("line", {x1: 0, y1: 0, x2: -40, y2: 26, stroke: "#9AA3B2", "stroke-width": 9}, g);
+      el("circle", {cx: -54, cy: -34, r: 20, fill: "none", stroke: "#E8456B", "stroke-width": 11}, g); el("circle", {cx: -54, cy: 34, r: 20, fill: "none", stroke: "#E8456B", "stroke-width": 11}, g);
+      el("circle", {cx: 0, cy: 0, r: 7, fill: "#13234A"}, g); return g;
+    }
+    var scG = null, cutLine = null;
+    function placeScissors() { var i = Math.max(1, Math.min(pts.length - 2, cur)), a = pts[i - 1], b = pts[i + 1], p = pts[cur];
+      var ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, open = 1 + 0.25 * Math.abs(Math.sin(cur / 2));
+      scG.setAttribute("transform", "translate(" + p[0] + "," + p[1] + ") rotate(" + ang + ") scale(" + open + "," + (2 - open) + ")"); }
+    function buildSheet() {
+      Array.prototype.forEach.call(svg.querySelectorAll(".sheet"), function (s) {
+        s.innerHTML = "";
+        el("rect", {x: 6, y: 120, width: 988, height: 420, rx: 40, fill: "#FFFFFF", stroke: "#E8456B", "stroke-width": 9}, s);
+        el("polyline", {points: poly(pts), fill: "none", stroke: "#13234A", "stroke-width": 13, "stroke-dasharray": "14 16", "stroke-linecap": "round"}, s);
+        var c = el("polyline", {points: "", fill: "none", stroke: "#E8456B", "stroke-width": 18, "stroke-linecap": "round", "stroke-linejoin": "round"}, s); s._cut = c;
+      });
+      var top = [[0, 0]].concat([[0, pts[0][1]]]).concat(pts).concat([[1000, pts[pts.length - 1][1]], [1000, 0]]);
+      var bot = [[0, 660]].concat([[0, pts[0][1]]]).concat(pts).concat([[1000, pts[pts.length - 1][1]], [1000, 660]]);
+      document.getElementById("pTop").setAttribute("points", poly(top)); document.getElementById("pBot").setAttribute("points", poly(bot));
+      ["halfTop", "halfBot"].forEach(function (id) { var h = document.getElementById(id); h.style.transition = "none"; h.style.transform = "none"; });
+    }
+    function drawCut() { var p = poly(pts.slice(0, cur + 1)); Array.prototype.forEach.call(svg.querySelectorAll(".sheet"), function (s) { s._cut.setAttribute("points", p); }); placeScissors(); }
+
+    function show() {
+      var L = G.levels[lv]; pts = G.paths[L.kind]; cur = 0; done = false; drag = false;
+      Array.prototype.forEach.call(meter.children, function (m, i) { m.style.background = i <= lv ? G.levels[i].col : "#FFFFFF"; });
+      badge.hidden = false; badge.textContent = "LEVEL " + (lv + 1) + " · " + L.name; badge.style.background = L.col; badge.className = "badge"; void badge.offsetWidth; badge.className = "badge pop";
+      deer.style.transition = "none"; deer.setAttribute("x", 12); deer.style.transform = "none";
+      buildSheet(); scG = scissors(); drawCut(); tip.textContent = "Start at the scissors. Slide slowly along the line.";
+      say(L.clip); armIdle();
+    }
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (done || drag) return; showGhost(); armIdle(); }, 7000); }
+    function showGhost() { clearInterval(ghostT); var k = cur, stop = Math.min(pts.length - 1, cur + 45); ghost.style.display = "";
+      ghostT = setInterval(function () { if (k > stop || drag) { clearInterval(ghostT); ghost.style.display = "none"; return; } ghost.setAttribute("cx", pts[k][0]); ghost.setAttribute("cy", pts[k][1]); k += 1; }, 30); }
+    function toSvg(ev) { var r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * 1000 / r.width, (ev.clientY - r.top) * 660 / r.height]; }
+    var TOL = 85;
+    function track(ev) {
+      if (!drag || done) return; ev.preventDefault();
+      var p = toSvg(ev), best = -1, bd = 1e9, hi = Math.min(pts.length - 1, cur + 14);
+      for (var i = cur; i <= hi; i++) { var dx = pts[i][0] - p[0], dy = pts[i][1] - p[1], d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+      var near = Math.sqrt(bd) < TOL;
+      if (near) { offSince = 0; if (best > cur) { cur = best; drawCut(); var now = Date.now(); if (now - lastSnip > 130) { snip(); lastSnip = now; } } }
+      else { if (!offSince) offSince = Date.now(); if (Date.now() - offSince > 700 && Date.now() - stayAt > 3500) { stayAt = Date.now(); say("stay"); tip.textContent = "Stay on the line! Go back to the scissors."; scG.style.animation = "pulse .5s 2"; setTimeout(function () { scG.style.animation = ""; }, 1000); } }
+      if (cur >= pts.length - 1) finishLevel();
+    }
+    svg.addEventListener("pointerdown", function (ev) { if (sg.classList.contains("pre") || done) return; unlock();
+      var p = toSvg(ev), c = pts[cur], d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d > 150) { tip.textContent = "Put your finger on the scissors first."; showGhost(); return; }
+      drag = true; clearInterval(ghostT); ghost.style.display = "none"; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} armIdle(); track(ev); });
+    svg.addEventListener("pointermove", track);
+    ["pointerup", "pointercancel"].forEach(function (t) { svg.addEventListener(t, function () { drag = false; }); });
+
+    function finishLevel() {
+      done = true; drag = false; clearTimeout(idleT); sc.innerHTML = "";
+      var ht = document.getElementById("halfTop"), hb = document.getElementById("halfBot");
+      ht.style.transition = hb.style.transition = "transform .6s cubic-bezier(.3,1.4,.5,1)";
+      ht.style.transform = "translateY(-22px)"; hb.style.transform = "translateY(40px) rotate(3deg)"; hb.style.transformOrigin = "15% 50%";
+      tone(880, 1320, 0, 0.18, 0.2); tone(1320, 1760, 0.12, 0.25, 0.18);
+      word.textContent = lv < 3 ? "Snip!" : "WOW!"; word.className = "snipword"; void word.offsetWidth; word.className = "snipword show";
+      setTimeout(function () { deer.style.transition = "transform 1s ease-in-out"; deer.style.transform = "translate(640px, 0)"; say("yes"); }, 500);
+      setTimeout(function () { lv++; if (lv >= G.levels.length) end(); else show(); }, 500 + Math.max(1900, len("yes") + 500));
+    }
+    function end() { badge.hidden = true; tip.textContent = ""; [523, 659, 784, 1047].forEach(function (f, i) { tone(f, f * 1.01, i * 0.15, 0.3, 0.2); });
+      say("end"); setTimeout(function () { win.hidden = false; }, 1500); }
+    document.getElementById("go").addEventListener("click", function () { unlock(); document.getElementById("start").hidden = true; sg.classList.remove("pre");
+      try { sg.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} say("intro"); setTimeout(show, Math.max(3000, len("intro") + 300)); });
+    document.getElementById("again").addEventListener("click", function () { win.hidden = true; lv = 0; show(); });
+    document.getElementById("hear").addEventListener("click", function () { if (!sg.classList.contains("pre") && lv < G.levels.length) say(G.levels[lv].clip); });
+    soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn);
+      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); });
+    pts = G.paths.straight; buildSheet(); scG = scissors(); drawCut();
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+  <!-- VidyaPlay app: offline + stickers -->
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+      }
+      if (!/^\/play\/[^/]+\//.test(location.pathname) || /\/play\/stickers\//.test(location.pathname)) return;
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box) return;
+      function today() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+      new MutationObserver(function () {
+        if (box.hidden) return;
+        try { var d = JSON.parse(localStorage.getItem("vp_days") || "[]"), k = today();
+          if (d.indexOf(k) < 0) { d.push(k); localStorage.setItem("vp_days", JSON.stringify(d.slice(-200))); } } catch (e) {}
+        var a = box.querySelector(".vp-sticker-link");
+        if (!a) { a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book"; box.appendChild(a); }
+        if (!box.dataset.vpEarned) { box.dataset.vpEarned = "1"; setTimeout(function () { earn(a); }, 600); }
+      }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function () { if (box.hidden) delete box.dataset.vpEarned; }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      // the game's sticker pops up big, spins, then flies into the sticker-book button (her pick 12 Dec)
+      function earn(link) {
+        if (!document.body.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { link.classList.add("vp-bump"); return; }
+        var slug = location.pathname.split("/").filter(Boolean)[1]; if (!slug) return;
+        var s = document.createElement("img"); s.className = "vp-earn"; s.alt = ""; s.src = "/images/games/" + slug + ".webp";
+        s.onerror = function () { s.remove(); link.classList.add("vp-bump"); };
+        s.onload = function () {
+          var c = "translate(-50%, -50%) ";
+          s.animate([{ transform: c + "scale(0) rotate(-200deg)" }, { transform: c + "scale(1.25) rotate(15deg)", offset: 0.65 }, { transform: c + "scale(1) rotate(0deg)" }],
+                    { duration: 750, easing: "ease-out", fill: "forwards" }).onfinish = function () {
+            setTimeout(function () {
+              var r = link.getBoundingClientRect(), dx = r.left + 26 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight * 0.42;
+              s.animate([{ transform: c + "scale(1)", opacity: 1 }, { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.15)", opacity: 0.7 }],
+                        { duration: 650, easing: "ease-in", fill: "forwards" }).onfinish = function () {
+                s.remove(); link.classList.add("vp-bump");
+                for (var i = 0; i < 6; i++) {
+                  var k = document.createElement("span"); k.className = "vp-spark"; k.textContent = i % 2 ? "✨" : "⭐";
+                  k.style.left = (r.left + 20) + "px"; k.style.top = (r.top + r.height / 2 - 12) + "px"; document.body.appendChild(k);
+                  var ang = i / 6 * Math.PI * 2;
+                  k.animate([{ transform: "translate(0,0) scale(.6)", opacity: 1 }, { transform: "translate(" + Math.cos(ang) * 50 + "px," + Math.sin(ang) * 50 + "px) scale(1.1)", opacity: 0 }], { duration: 700, easing: "ease-out", fill: "forwards" }).onfinish = (function (x) { return function () { x.remove(); }; })(k);
+                }
+              };
+            }, 700);
+          };
+        };
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
