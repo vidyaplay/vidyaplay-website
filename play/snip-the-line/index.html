@@ -53,6 +53,16 @@
     .game-help { max-width: 520px; margin: 0 auto 24px; text-align: center; }
     .parent-note { margin: 0 auto 28px; max-width: 520px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
     .sg.pre .sg-top { visibility: hidden; }
+    svg.paper.party .sheet, svg.paper.party #halfTop, svg.paper.party #halfBot { opacity: 0 !important; transition: opacity .5s; }
+    .badge[hidden] { display: none; }
+    #deer, #carrot { transform-box: fill-box; transform-origin: center; }
+    svg.paper.party #carrot { transition: transform .8s cubic-bezier(.3,1.4,.5,1); transform: translate(-250px, -10px) scale(1.4); }
+    .superstar { position: absolute; left: 50%; top: 8%; transform: translateX(-50%) scale(0); padding: 8px 22px; border-radius: 30px; background: #FFD43B; color: #13234A; font-family: "Baloo 2", inherit; font-size: 30px; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    .superstar.show { animation: sstar .7s cubic-bezier(.3,1.6,.5,1) forwards; }
+    @keyframes sstar { to { transform: translateX(-50%) scale(1); } }
+    .conf { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .conf i { position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px; animation: cfall linear forwards; }
+    @keyframes cfall { to { transform: translateY(560px) rotate(540deg); } }
     @keyframes bpop { 0% { transform: translateX(-50%) scale(.3); } 100% { transform: translateX(-50%) scale(1); } }
     @keyframes numpop { 0% { opacity: 0; transform: translateX(-50%) scale(.4); } 30% { opacity: 1; transform: translateX(-50%) scale(1.15); } 75% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0; } }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
@@ -165,6 +175,8 @@
           <circle id="ghost" r="26" fill="rgba(232,69,107,.35)" stroke="#E8456B" stroke-width="4" style="display:none"/>
         </svg>
         <div class="snipword" id="word" aria-hidden="true">Snip!</div>
+        <div class="superstar" id="star" aria-hidden="true">⭐ SUPER STAR! ⭐</div>
+        <div class="conf" id="conf" aria-hidden="true"></div>
         <div class="start" id="start">
           <p class="sg-title">Snip the line! ✂️</p>
           <p class="sg-line">Slide your finger along the line to the carrot.</p>
@@ -251,7 +263,8 @@
       var top = [[0, 0]].concat([[0, pts[0][1]]]).concat(pts).concat([[1000, pts[pts.length - 1][1]], [1000, 0]]);
       var bot = [[0, 660]].concat([[0, pts[0][1]]]).concat(pts).concat([[1000, pts[pts.length - 1][1]], [1000, 660]]);
       document.getElementById("pTop").setAttribute("points", poly(top)); document.getElementById("pBot").setAttribute("points", poly(bot));
-      ["halfTop", "halfBot"].forEach(function (id) { var h = document.getElementById(id); h.style.transition = "none"; h.style.transform = "none"; });
+      ["halfTop", "halfBot"].forEach(function (id) { var h = document.getElementById(id); h.style.transition = "none"; h.style.transform = "none"; h.style.opacity = "1"; });
+      svg.classList.remove("party"); document.getElementById("star").classList.remove("show");
     }
     function drawCut() { var p = poly(pts.slice(0, cur + 1)); Array.prototype.forEach.call(svg.querySelectorAll(".sheet"), function (s) { s._cut.setAttribute("points", p); }); placeScissors(); }
 
@@ -287,20 +300,26 @@
       done = true; drag = false; clearTimeout(idleT); sc.innerHTML = "";
       var ht = document.getElementById("halfTop"), hb = document.getElementById("halfBot");
       ht.style.transition = hb.style.transition = "transform .6s cubic-bezier(.3,1.4,.5,1)";
-      ht.style.transform = "translateY(-22px)"; hb.style.transform = "translateY(40px) rotate(3deg)"; hb.style.transformOrigin = "15% 50%";
+      ht.style.transform = "translateY(-16px)"; hb.style.transform = "translateY(26px)";
+      setTimeout(function () { ht.style.transition = hb.style.transition = "transform .6s, opacity .7s"; ht.style.opacity = hb.style.opacity = "0"; }, 900);
       tone(880, 1320, 0, 0.18, 0.2); tone(1320, 1760, 0.12, 0.25, 0.18);
       word.textContent = lv < 3 ? "Snip!" : "WOW!"; word.className = "snipword"; void word.offsetWidth; word.className = "snipword show";
       setTimeout(function () { deer.style.transition = "transform 1s ease-in-out"; deer.style.transform = "translate(640px, 0)"; say("yes"); }, 500);
       setTimeout(function () { lv++; if (lv >= G.levels.length) end(); else show(); }, 500 + Math.max(1900, len("yes") + 500));
     }
-    function end() { badge.hidden = true; tip.textContent = ""; [523, 659, 784, 1047].forEach(function (f, i) { tone(f, f * 1.01, i * 0.15, 0.3, 0.2); });
+    function end() { badge.hidden = true; tip.textContent = ""; svg.classList.add("party"); document.getElementById("star").classList.add("show");
+      deer.style.transition = "transform .8s cubic-bezier(.3,1.4,.5,1)"; deer.style.transform = "translate(270px, -20px) scale(1.5)";
+      confetti(); [523, 659, 784, 1047].forEach(function (f, i) { tone(f, f * 1.01, i * 0.15, 0.3, 0.2); });
       say("end"); setTimeout(function () { win.hidden = false; }, 1500); }
     document.getElementById("go").addEventListener("click", function () { unlock(); document.getElementById("start").hidden = true; sg.classList.remove("pre");
       try { sg.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} say("intro"); setTimeout(show, Math.max(3000, len("intro") + 300)); });
-    document.getElementById("again").addEventListener("click", function () { win.hidden = true; lv = 0; show(); });
+    document.getElementById("again").addEventListener("click", function () { win.hidden = true; lv = 0; document.getElementById("conf").innerHTML = ""; show(); });
     document.getElementById("hear").addEventListener("click", function () { if (!sg.classList.contains("pre") && lv < G.levels.length) say(G.levels[lv].clip); });
     soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-pressed", soundOn);
       soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); });
+    function confetti() { var box = document.getElementById("conf"); box.innerHTML = ""; var C = ["#E8456B", "#2E9E4F", "#F39A1E", "#1E5BB8", "#7B4CC9", "#FFD43B"];
+      for (var i = 0; i < 46; i++) { var c = document.createElement("i"); c.style.left = Math.random() * 100 + "%"; c.style.background = C[i % 6];
+        c.style.animationDelay = Math.random() * 1.2 + "s"; c.style.animationDuration = 2.2 + Math.random() * 1.8 + "s"; if (i % 3 === 0) c.style.borderRadius = "50%"; box.appendChild(c); } }
     pts = G.paths.straight; buildSheet(); scG = scissors(); drawCut();
   })();
   </script>
