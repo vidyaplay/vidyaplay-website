@@ -73,6 +73,24 @@
     details.fold[open] > summary::after { content: "▴"; }
     details.fold[open] > summary { background: #EAF2FB; color: var(--navy, #1B2A4A); }
   </style>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
   <!-- VidyaPlay app (PWA) -->
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#2C3550">
@@ -129,7 +147,6 @@
       Early maths ideas before numbers: big and small, tall and short, long and short, heavy and light, full and empty, more and less, inside and outside, above and below, near and far, in front and behind, first and last, sorting, whole and half. Each sheet has an easy part and a challenge part. Also good for LKG: <a href="../../lkg/maths/#pre-maths">see LKG Maths</a>.
     </p>
     <p class="facts">Free · A4 PDF · Print in colour · 32 worksheets · Ages 3 to 5</p>
-    <ul class="topic-jump" aria-label="Jump to a concept"><li><a href="#big-small">Big and small</a></li><li><a href="#tall-short">Tall and short</a></li><li><a href="#long-short">Long and short</a></li><li><a href="#heavy-light">Heavy and light</a></li><li><a href="#full-empty">Full and empty</a></li><li><a href="#more-less">More and less</a></li><li><a href="#inside-outside">Inside and outside</a></li><li><a href="#above-below">Above and below</a></li><li><a href="#near-far">Near and far</a></li><li><a href="#first-last">First and last</a></li><li><a href="#front-behind">In front and behind</a></li><li><a href="#sorting">Sorting</a></li><li><a href="#whole-half">Whole and half</a></li></ul>
 
     <section class="pack">
       <div>
@@ -138,350 +155,27 @@
       </div>
       <div class="pack-buttons">
         <a class="button btn-download" href="../../downloads/VidyaPlay_Pre-Maths_Pack.pdf" download>Download the pack (PDF)</a>
-        <a class="button play-btn" href="../../play/compare-and-choose/">Play: Big or Small?</a>
-        <a class="button play-btn" href="../../play/compare-and-choose/?c=tall-short">Play: Tall or Short?</a>
-        <a class="button play-btn" href="../../play/compare-and-choose/?c=long-short">Play: Long or Short?</a>
-        <a class="button play-btn" href="../../play/see-saw-guess/">Play: See-saw Guess</a>
-        <a class="button play-btn" href="../../play/fill-it-up/">Play: Fill It Up!</a>
-        <a class="button play-btn" href="../../play/snack-time/">Play: Snack Time!</a>
-        <a class="button play-btn" href="../../play/in-or-out/">Play: In or Out?</a>
-        <a class="button play-btn" href="../../play/above-or-below/">Play: Above or Below?</a>
-        <a class="button play-btn" href="../../play/near-or-far/">Play: Near or Far?</a>
-        <a class="button play-btn" href="../../play/who-is-first/">Play: Who Is First?</a>
-        <a class="button play-btn" href="../../play/in-front-or-behind/">Play: In Front or Behind?</a>
-        <a class="button play-btn" href="../../play/tidy-up/">Play: Tidy Up!</a>
-        <a class="button play-btn" href="../../play/whole-or-half/">Play: Whole or Half?</a>
+        <a class="button play-btn" href="../../play/#maths">Play the maths games</a>
       </div>
     </section>
 
-    <section class="topic-section" id="big-small">
-      <h2>Big and small</h2>
-      <p>Find the big ones for Papa Elephant and the small ones for Baby Mouse. <a href="../../play/compare-and-choose/">Play the game: Big or Small?</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-01.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, big and small: Help Papa Elephant">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Help Papa Elephant</h3>
-          <p class="sheet-text">Circle the big one, then colour the biggest orange.</p>
-          <a class="button btn-download" href="../../downloads/PM-01_Help_Papa_Elephant.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-02.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, big and small: Help Baby Mouse">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Help Baby Mouse</h3>
-          <p class="sheet-text">Tick the small one, then match each animal to its house.</p>
-          <a class="button btn-download" href="../../downloads/PM-02_Help_Baby_Mouse.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="tall-short">
-      <h2>Tall and short</h2>
-      <p>Find the tall ones for Giraffe and the short ones for Little Rabbit, then spot the tall and short patterns. <a href="../../play/compare-and-choose/?c=tall-short">Play the game: Tall or Short?</a></p>
-      <details class="fold"><summary>See the 3 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-03.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, tall and short: Help Tall Giraffe">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Help Tall Giraffe</h3>
-          <p class="sheet-text">Circle the tall one, then colour the tallest giraffe.</p>
-          <a class="button btn-download" href="../../downloads/PM-03_Help_Tall_Giraffe.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-04.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, tall and short: Help Little Rabbit">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Help Little Rabbit</h3>
-          <p class="sheet-text">Tick the short one, then colour tall things yellow and short things green.</p>
-          <a class="button btn-download" href="../../downloads/PM-04_Help_Little_Rabbit.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-05.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, tall and short: Tall and Short Patterns">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Tall and Short Patterns</h3>
-          <p class="sheet-text">What comes next? Then circle the one that is different.</p>
-          <a class="button btn-download" href="../../downloads/PM-05_Tall_and_Short_Patterns.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="long-short">
-      <h2>Long and short</h2>
-      <p>Find the long ones for Long Snake and the short ones for Little Caterpillar, then spot the long and short patterns. <a href="../../play/compare-and-choose/?c=long-short">Play the game: Long or Short?</a></p>
-      <details class="fold"><summary>See the 3 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-06.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, long and short: Help Long Snake">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Help Long Snake</h3>
-          <p class="sheet-text">Circle the long one, then colour the longest ribbon.</p>
-          <a class="button btn-download" href="../../downloads/PM-06_Help_Long_Snake.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-07.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, long and short: Help Little Caterpillar">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Help Little Caterpillar</h3>
-          <p class="sheet-text">Tick the short one, then trace the short way to the leaf.</p>
-          <a class="button btn-download" href="../../downloads/PM-07_Help_Little_Caterpillar.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-08.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, long and short: Long and Short Patterns">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Long and Short Patterns</h3>
-          <p class="sheet-text">What comes next? Then circle the one that is different.</p>
-          <a class="button btn-download" href="../../downloads/PM-08_Long_and_Short_Patterns.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="heavy-light">
-      <h2>Heavy and light</h2>
-      <p>Find the heavy things for Big Hippo and the light things for Little Butterfly. Big is not always heavy! <a href="../../play/see-saw-guess/">Play the game: See-saw Guess</a></p>
-      <details class="fold"><summary>See the 3 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-09.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, heavy and light: Help Big Hippo">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Help Big Hippo</h3>
-          <p class="sheet-text">Circle the heavy one, then colour the dots: light, heavier, heaviest.</p>
-          <a class="button btn-download" href="../../downloads/PM-09_Help_Big_Hippo.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-10.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, heavy and light: Help Little Butterfly">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Help Little Butterfly</h3>
-          <p class="sheet-text">Tick the light one, then put the balloon and the stone on the see-saw.</p>
-          <a class="button btn-download" href="../../downloads/PM-10_Help_Little_Butterfly.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-11.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, heavy and light: Heavy or Light?">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Heavy or Light?</h3>
-          <p class="sheet-text">Heavy things to Hippo, light things to Butterfly, then circle the lightest.</p>
-          <a class="button btn-download" href="../../downloads/PM-11_Heavy_or_Light.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="full-empty">
-      <h2>Full and empty</h2>
-      <p>Find the full things for Hungry Bear and the empty things for Little Squirrel, then spot the half full one. <a href="../../play/fill-it-up/">Play the game: Fill It Up!</a></p>
-      <details class="fold"><summary>See the 3 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-12.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, full and empty: Help Hungry Bear">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Help Hungry Bear</h3>
-          <p class="sheet-text">Circle the full one, then colour up to the dotted line to make it full.</p>
-          <a class="button btn-download" href="../../downloads/PM-12_Help_Hungry_Bear.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-13.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, full and empty: Help Little Squirrel">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Help Little Squirrel</h3>
-          <p class="sheet-text">Tick the empty one, then draw a line from full to empty.</p>
-          <a class="button btn-download" href="../../downloads/PM-13_Help_Little_Squirrel.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-14.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, full and empty: Full or Empty?">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Full or Empty?</h3>
-          <p class="sheet-text">Circle Bear for full or Squirrel for empty, then find the half full one.</p>
-          <a class="button btn-download" href="../../downloads/PM-14_Full_or_Empty.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="more-less">
-      <h2>More and less</h2>
-      <p>Find the plate with more for Hungry Monkey and the one with less for Little Ant, then add and cross out. <a href="../../play/snack-time/">Play the game: Snack Time!</a></p>
-      <details class="fold"><summary>See the 3 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-15.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, more and less: Help Hungry Monkey">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Help Hungry Monkey</h3>
-          <p class="sheet-text">Circle the one with more, then trace balls so Monkey has more.</p>
-          <a class="button btn-download" href="../../downloads/PM-15_Help_Hungry_Monkey.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-16.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, more and less: Help Little Ant">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Help Little Ant</h3>
-          <p class="sheet-text">Tick the one with less, then cross out biscuits so Ant has less.</p>
-          <a class="button btn-download" href="../../downloads/PM-16_Help_Little_Ant.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-17.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, more and less: More or Less?">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">More or Less?</h3>
-          <p class="sheet-text">Monkey cards: circle more. Ant cards: circle less. Then match.</p>
-          <a class="button btn-download" href="../../downloads/PM-17_More_or_Less.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="inside-outside">
-      <h2>Inside and outside</h2>
-      <p>Find the kitten inside the basket, the puppy outside the kennel and the animals inside the fence. <a href="../../play/in-or-out/">Play the game: In or Out?</a></p>
-      <details class="fold"><summary>See the 3 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-18.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, inside and outside: Where Is the Kitten?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Where Is the Kitten?</h3>
-          <p class="sheet-text">Circle the one inside, then colour the teddy and the frog inside.</p>
-          <a class="button btn-download" href="../../downloads/PM-18_Where_Is_the_Kitten.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-19.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, inside and outside: Inside or Outside?">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Inside or Outside?</h3>
-          <p class="sheet-text">Tick the one outside, then trace the path to take the fish inside the bowl.</p>
-          <a class="button btn-download" href="../../downloads/PM-19_Inside_or_Outside.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-20.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, inside and outside: Inside the Fence">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Inside the Fence</h3>
-          <p class="sheet-text">Circle the animals inside the fence, then count inside and outside.</p>
-          <a class="button btn-download" href="../../downloads/PM-20_Inside_the_Fence.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="above-below">
-      <h2>Above and below</h2>
-      <p>Find the bird above the tree, the plane below the cloud and the cat under the table. <a href="../../play/above-or-below/">Play the game: Above or Below?</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-21.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, above and below: Up or Down?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Up or Down?</h3>
-          <p class="sheet-text">Circle the one above, then circle the up or down arrow.</p>
-          <a class="button btn-download" href="../../downloads/PM-21_Up_or_Down.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-22.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, above and below: Above or Below?">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Above or Below?</h3>
-          <p class="sheet-text">Tick the one below, then count the birds above and the fish below the water.</p>
-          <a class="button btn-download" href="../../downloads/PM-22_Above_or_Below.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="near-far">
-      <h2>Near and far</h2>
-      <p>Find the puppy near its bowl, the rabbit far from its carrot and the tree near the house. <a href="../../play/near-or-far/">Play the game: Near or Far?</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-23.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, near and far: Near or Far?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Near or Far?</h3>
-          <p class="sheet-text">Circle where it is near, then circle the tree near the house.</p>
-          <a class="button btn-download" href="../../downloads/PM-23_Near_or_Far.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-24.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, near and far: Far Away">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Far Away</h3>
-          <p class="sheet-text">Tick where it is far, then count the clouds near and far from the sun.</p>
-          <a class="button btn-download" href="../../downloads/PM-24_Far_Away.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="first-last">
-      <h2>First and last</h2>
-      <p>Animals line up at the mango cart: who is first, who is last? Then put little stories in order. <a href="../../play/who-is-first/">Play the game: Who Is First?</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-25.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, first and last: Who Is First?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Who Is First?</h3>
-          <p class="sheet-text">Circle the first animal, tick the last, then find first and last in two short lines.</p>
-          <a class="button btn-download" href="../../downloads/PM-25_Who_Is_First.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-26.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, first and last: First, Then, Last">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">First, Then, Last</h3>
-          <p class="sheet-text">Circle 1, 2 or 3: blow up a balloon, eat a mango.</p>
-          <a class="button btn-download" href="../../downloads/PM-26_First_Then_Last.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="front-behind">
-      <h2>In front and behind</h2>
-      <p>Find the puppy in front of the tree, the teddy behind the chair and the animals hiding behind the wall. <a href="../../play/in-front-or-behind/">Play the game: In Front or Behind?</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-27.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, in front and behind: In Front or Behind?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">In Front or Behind?</h3>
-          <p class="sheet-text">Circle the one in front, then tick the one behind.</p>
-          <a class="button btn-download" href="../../downloads/PM-27_In_Front_or_Behind.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-28.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, in front and behind: Who Is Hiding?">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Who Is Hiding?</h3>
-          <p class="sheet-text">Tick the ball in front, then count the animals behind and in front of the wall.</p>
-          <a class="button btn-download" href="../../downloads/PM-28_Who_Is_Hiding.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="sorting">
-      <h2>Sorting</h2>
-      <p>Sort by colour into red and blue baskets, and put fruit in the bowl and toys in the toy box. <a href="../../play/tidy-up/">Play the game: Tidy Up!</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-29.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, sorting: Red or Blue?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Red or Blue?</h3>
-          <p class="sheet-text">Join each thing to the red or blue basket, then circle the odd one out.</p>
-          <a class="button btn-download" href="../../downloads/PM-29_Red_or_Blue.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-30.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, sorting: Where Does It Go?">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Where Does It Go?</h3>
-          <p class="sheet-text">Fruit to the bowl, toys to the box, then count each group.</p>
-          <a class="button btn-download" href="../../downloads/PM-30_Where_Does_It_Go.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="whole-half">
-      <h2>Whole and half</h2>
-      <p>Find the whole apple and the half roti, then join each half to its other half. <a href="../../play/whole-or-half/">Play the game: Whole or Half?</a></p>
-      <details class="fold"><summary>See the 2 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-31.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, whole and half: Whole or Half?">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Whole or Half?</h3>
-          <p class="sheet-text">Circle the whole one, then tick the half.</p>
-          <a class="button btn-download" href="../../downloads/PM-31_Whole_or_Half.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PM-32.webp" width="480" height="679" loading="lazy" alt="Pre-maths worksheet, whole and half: Find the Other Half">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">Find the Other Half</h3>
-          <p class="sheet-text">Join the two halves, then colour one half of each shape.</p>
-          <a class="button btn-download" href="../../downloads/PM-32_Find_the_Other_Half.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
+    <div class="topic-groups" style="--tint:#E8F1FD;--accent:#2A62C9">
+      <ul class="topic-list">
+          <li id="big-small" class="topic-anchor"><a href="big-and-small/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Big and small</b><small>2 worksheets. Find the big ones for Papa Elephant and the small ones for Baby Mouse.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="tall-short" class="topic-anchor"><a href="tall-and-short/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-03.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Tall and short</b><small>3 worksheets. Find the tall ones for Giraffe and the short ones for Little Rabbit, then spot the tall and short patterns.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="long-short" class="topic-anchor"><a href="long-and-short/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-06.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Long and short</b><small>3 worksheets. Find the long ones for Long Snake and the short ones for Little Caterpillar, then spot the long and short patterns.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="heavy-light" class="topic-anchor"><a href="heavy-and-light/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-09.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Heavy and light</b><small>3 worksheets. Find the heavy things for Big Hippo and the light things for Little Butterfly. Big is not always heavy!</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="full-empty" class="topic-anchor"><a href="full-and-empty/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-12.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Full and empty</b><small>3 worksheets. Find the full things for Hungry Bear and the empty things for Little Squirrel, then spot the half full one.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="more-less" class="topic-anchor"><a href="more-and-less/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-15.webp" alt="" loading="lazy"></span><span class="topic-words"><b>More and less</b><small>3 worksheets. Find the plate with more for Hungry Monkey and the one with less for Little Ant, then add and cross out.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="inside-outside" class="topic-anchor"><a href="inside-and-outside/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-18.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Inside and outside</b><small>3 worksheets. Find the kitten inside the basket, the puppy outside the kennel and the animals inside the fence.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="above-below" class="topic-anchor"><a href="above-and-below/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-21.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Above and below</b><small>2 worksheets. Find the bird above the tree, the plane below the cloud and the cat under the table.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="near-far" class="topic-anchor"><a href="near-and-far/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-23.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Near and far</b><small>2 worksheets. Find the puppy near its bowl, the rabbit far from its carrot and the tree near the house.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="first-last" class="topic-anchor"><a href="first-and-last/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-25.webp" alt="" loading="lazy"></span><span class="topic-words"><b>First and last</b><small>2 worksheets. Animals line up at the mango cart: who is first, who is last? Then put little stories in order.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="front-behind" class="topic-anchor"><a href="in-front-and-behind/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-27.webp" alt="" loading="lazy"></span><span class="topic-words"><b>In front and behind</b><small>2 worksheets. Find the puppy in front of the tree, the teddy behind the chair and the animals hiding behind the wall.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="sorting" class="topic-anchor"><a href="sorting/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-29.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Sorting</b><small>2 worksheets. Sort by colour into red and blue baskets, and put fruit in the bowl and toys in the toy box.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="whole-half" class="topic-anchor"><a href="whole-and-half/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PM-31.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Whole and half</b><small>2 worksheets. Find the whole apple and the half roti, then join each half to its other half.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
 
     <section class="tips">
       <h2 class="tips-title">Tips for parents</h2>
@@ -525,12 +219,8 @@
     })();
   </script>
 <script>
-// Pre-maths page: open the concept the link or jump button points to (sections are folded).
-(function () {
-  function openHash() { var id = location.hash.slice(1); if (!id) return; var s = document.getElementById(id);
-    var d = s && s.querySelector("details.fold"); if (d) { d.open = true; s.scrollIntoView(); } }
-  window.addEventListener("hashchange", openHash); openHash();
-})();
+// old links like #big-small open the concept's own page (pages split 19 Dec)
+(function () { var m = {"big-small":"big-and-small","tall-short":"tall-and-short","long-short":"long-and-short","heavy-light":"heavy-and-light","full-empty":"full-and-empty","more-less":"more-and-less","inside-outside":"inside-and-outside","above-below":"above-and-below","near-far":"near-and-far","first-last":"first-and-last","front-behind":"in-front-and-behind","sorting":"sorting","whole-half":"whole-and-half"}; var h = location.hash.slice(1); if (m[h]) location.replace(m[h] + "/"); })();
 </script>
   <!-- VidyaPlay app: offline + stickers -->
   <script>

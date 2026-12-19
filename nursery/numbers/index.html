@@ -71,6 +71,24 @@
     details.fold[open] > summary::after { content: "▴"; }
     details.fold[open] > summary { background: #EAF2FB; color: var(--navy, #1B2A4A); }
   </style>
+<style data-split>
+.topic-groups { margin: 18px 0 22px; padding: 18px 18px 20px; border-radius: 22px; background: var(--tint); }
+.topic-group, .topic-anchor { scroll-margin-top: 80px; }
+.topic-group + .topic-group, .topic-list + .topic-group, .topic-group + .topic-list { margin-top: 16px; }
+.topic-group h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+.topic-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.topic-list a { display: flex; align-items: center; gap: 14px; height: 100%; box-sizing: border-box; padding: 10px 14px 10px 10px; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 8px rgba(20,40,80,.06); border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+.topic-list a:hover, .topic-list a:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.topic-thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font-size: 28px; }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.35); }
+.topic-words { flex: 1; min-width: 0; }
+.topic-words b { display: block; font-size: 17px; color: var(--accent); }
+.topic-words small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5B6478; }
+.topic-go { flex: none; font-size: 22px; color: var(--accent); font-weight: 700; }
+.topic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 6px; }
+.topic-nav a { padding: 10px 16px; border-radius: 999px; background: #EEF4FF; color: var(--blue); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { .topic-groups { padding: 14px 10px; margin-left: -6px; margin-right: -6px; } .topic-thumb { width: 56px; height: 56px; } }
+</style>
   <!-- VidyaPlay app (PWA) -->
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#2C3550">
@@ -127,7 +145,6 @@
       First numbers for ages 2.5 to 4: one number at a time. Trace the big number with a finger, then with a pencil, count the pictures, find the number in a row, and colour big pictures made for crayons. Mixed and revision sheets check what the child knows. Older child? <a href="../../lkg/maths/numbers-1-to-10/">See LKG Numbers 1 to 10</a>.
     </p>
     <p class="facts">Free · A4 PDF · Print in colour · 19 worksheets · Ages 2.5 to 4</p>
-    <ul class="topic-jump" aria-label="Jump to a group"><li><a href="#1-to-5">Numbers 1 to 5</a></li><li><a href="#6-to-10">Numbers 6 to 10</a></li><li><a href="#revision">Revision 1 to 10</a></li></ul>
 
     <section class="pack">
       <div>
@@ -136,167 +153,17 @@
       </div>
       <div class="pack-buttons">
         <a class="button btn-download" href="../../downloads/VidyaPlay_Preschool_Numbers_Pack.pdf" download>Download the pack (PDF)</a>
-        <a class="button play-btn" href="../../play/#maths">Play: Maths games</a>
+        <a class="button play-btn" href="../../play/#maths">Play the maths games</a>
       </div>
     </section>
 
-    <section class="topic-section" id="1-to-5">
-      <h2>Numbers 1 to 5</h2>
-      <p>One number at a time: trace it, count it, find it, then colour (2 pages each). Then three mixed sheets.</p>
-      <details class="fold"><summary>See the 8 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-01.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: My Number 1">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">My Number 1</h3>
-          <p class="sheet-text">2 pages: Trace 1, find every 1, colour 1 apple.</p>
-          <a class="button btn-download" href="../../downloads/PN-01_My_Number_1.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-02.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: My Number 2">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">My Number 2</h3>
-          <p class="sheet-text">2 pages: Trace 2, find every 2, colour 2 stars.</p>
-          <a class="button btn-download" href="../../downloads/PN-02_My_Number_2.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-03.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: My Number 3">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">My Number 3</h3>
-          <p class="sheet-text">2 pages: Trace 3, find every 3, colour 3 boats.</p>
-          <a class="button btn-download" href="../../downloads/PN-03_My_Number_3.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-04.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: My Number 4">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">My Number 4</h3>
-          <p class="sheet-text">2 pages: Trace 4, find every 4, colour 4 drums.</p>
-          <a class="button btn-download" href="../../downloads/PN-04_My_Number_4.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-05.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: My Number 5">
-          <span class="sheet-code">Worksheet 5</span>
-          <h3 class="sheet-title">My Number 5</h3>
-          <p class="sheet-text">2 pages: Trace 5, find every 5, colour 5 butterflies.</p>
-          <a class="button btn-download" href="../../downloads/PN-05_My_Number_5.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-06.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: Match the Number">
-          <span class="sheet-code">Worksheet 6</span>
-          <h3 class="sheet-title">Match the Number</h3>
-          <p class="sheet-text">Count each group and join it to its number.</p>
-          <a class="button btn-download" href="../../downloads/PN-06_Match_the_Number.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-07.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: Colour by Number">
-          <span class="sheet-code">Worksheet 7</span>
-          <h3 class="sheet-title">Colour by Number</h3>
-          <p class="sheet-text">Colour each part by its number.</p>
-          <a class="button btn-download" href="../../downloads/PN-07_Colour_by_Number.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-08.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 1 to 5: How Many?">
-          <span class="sheet-code">Worksheet 8</span>
-          <h3 class="sheet-title">How Many?</h3>
-          <p class="sheet-text">Count and circle the right number.</p>
-          <a class="button btn-download" href="../../downloads/PN-08_How_Many.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="6-to-10">
-      <h2>Numbers 6 to 10</h2>
-      <p>Bigger numbers with a ten frame: trace, count, find, then colour (2 pages each). Then two mixed sheets.</p>
-      <details class="fold"><summary>See the 7 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-09.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: My Number 6">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">My Number 6</h3>
-          <p class="sheet-text">2 pages: Trace 6, find every 6, colour 6 tomatoes.</p>
-          <a class="button btn-download" href="../../downloads/PN-09_My_Number_6.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-10.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: My Number 7">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">My Number 7</h3>
-          <p class="sheet-text">2 pages: Trace 7, find every 7, colour 7 balls.</p>
-          <a class="button btn-download" href="../../downloads/PN-10_My_Number_7.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-11.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: My Number 8">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">My Number 8</h3>
-          <p class="sheet-text">2 pages: Trace 8, find every 8, colour 8 hearts.</p>
-          <a class="button btn-download" href="../../downloads/PN-11_My_Number_8.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-12.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: My Number 9">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">My Number 9</h3>
-          <p class="sheet-text">2 pages: Trace 9, find every 9, colour 9 eggs.</p>
-          <a class="button btn-download" href="../../downloads/PN-12_My_Number_9.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-13.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: My Number 10">
-          <span class="sheet-code">Worksheet 5</span>
-          <h3 class="sheet-title">My Number 10</h3>
-          <p class="sheet-text">2 pages: Trace 10, find every 10, colour 10 suns.</p>
-          <a class="button btn-download" href="../../downloads/PN-13_My_Number_10.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-14.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: Match the Number 6 to 10">
-          <span class="sheet-code">Worksheet 6</span>
-          <h3 class="sheet-title">Match the Number 6 to 10</h3>
-          <p class="sheet-text">Count each group and join it to its number.</p>
-          <a class="button btn-download" href="../../downloads/PN-14_Match_the_Number_6_to_10.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-15.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, numbers 6 to 10: How Many? 6 to 10">
-          <span class="sheet-code">Worksheet 7</span>
-          <h3 class="sheet-title">How Many? 6 to 10</h3>
-          <p class="sheet-text">Count and circle the right number.</p>
-          <a class="button btn-download" href="../../downloads/PN-15_How_Many_6_to_10.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
-    <section class="topic-section" id="revision">
-      <h2>Revision 1 to 10</h2>
-      <p>Four sheets to check all the numbers 1 to 10.</p>
-      <details class="fold"><summary>See the 4 worksheets</summary>
-    <ul class="sheet-grid">
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-16.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, revision 1 to 10: Count and Match 1 to 10">
-          <span class="sheet-code">Worksheet 1</span>
-          <h3 class="sheet-title">Count and Match 1 to 10</h3>
-          <p class="sheet-text">Count each group and join it to its number.</p>
-          <a class="button btn-download" href="../../downloads/PN-16_Count_and_Match_1_to_10.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-17.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, revision 1 to 10: What Comes Next?">
-          <span class="sheet-code">Worksheet 2</span>
-          <h3 class="sheet-title">What Comes Next?</h3>
-          <p class="sheet-text">Say the numbers in order and fill the gap.</p>
-          <a class="button btn-download" href="../../downloads/PN-17_What_Comes_Next.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-18.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, revision 1 to 10: Join the Dots 1 to 10">
-          <span class="sheet-code">Worksheet 3</span>
-          <h3 class="sheet-title">Join the Dots 1 to 10</h3>
-          <p class="sheet-text">Join 1 to 10 to make a star, then colour it.</p>
-          <a class="button btn-download" href="../../downloads/PN-18_Join_the_Dots_1_to_10.pdf" download>Download PDF</a>
-        </li>
-        <li class="sheet-card">
-          <img src="../../images/worksheets/PN-19.webp" width="480" height="679" loading="lazy" alt="Preschool numbers worksheet, revision 1 to 10: Ten-Frame Count">
-          <span class="sheet-code">Worksheet 4</span>
-          <h3 class="sheet-title">Ten-Frame Count</h3>
-          <p class="sheet-text">Count the dots in the ten frame.</p>
-          <a class="button btn-download" href="../../downloads/PN-19_Ten-Frame_Count.pdf" download>Download PDF</a>
-        </li>
-    </ul>
-      </details>
-    </section>
+    <div class="topic-groups" style="--tint:#E8F1FD;--accent:#2A62C9">
+      <ul class="topic-list">
+          <li id="1-to-5" class="topic-anchor"><a href="numbers-1-to-5/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PN-01.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Numbers 1 to 5</b><small>8 worksheets. One number at a time: trace it, count it, find it, then colour (2 pages each). Then three mixed sheets.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="6-to-10" class="topic-anchor"><a href="numbers-6-to-10/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PN-09.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Numbers 6 to 10</b><small>7 worksheets. Bigger numbers with a ten frame: trace, count, find, then colour (2 pages each). Then two mixed sheets.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+          <li id="revision" class="topic-anchor"><a href="revision-1-to-10/"><span class="topic-thumb" aria-hidden="true"><img src="../../images/worksheets/PN-16.webp" alt="" loading="lazy"></span><span class="topic-words"><b>Revision 1 to 10</b><small>4 worksheets. Four sheets to check all the numbers 1 to 10.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
 
     <section class="tips">
       <h2 class="tips-title">Tips for parents</h2>
@@ -340,12 +207,8 @@
     })();
   </script>
 <script>
-// Pre-maths page: open the concept the link or jump button points to (sections are folded).
-(function () {
-  function openHash() { var id = location.hash.slice(1); if (!id) return; var s = document.getElementById(id);
-    var d = s && s.querySelector("details.fold"); if (d) { d.open = true; s.scrollIntoView(); } }
-  window.addEventListener("hashchange", openHash); openHash();
-})();
+// old links like #big-small open the concept's own page (pages split 19 Dec)
+(function () { var m = {"1-to-5":"numbers-1-to-5","6-to-10":"numbers-6-to-10","revision":"revision-1-to-10"}; var h = location.hash.slice(1); if (m[h]) location.replace(m[h] + "/"); })();
 </script>
   <!-- VidyaPlay app: offline + stickers -->
   <script>
