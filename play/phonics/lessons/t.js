@@ -4,7 +4,7 @@ VP.lesson({
   id: "t", letter: "t", bigLetter: "Tt", center: true, soundText: "t", soundClip: "t_sound", synth: "voice",
   base: "t/", audioV: 1,
   character: { name: "Tara the Tiger", img: "tara.webp", alt: "Tara the Tiger, smiling and waving" },
-  parentNote: '<b>For parents:</b> Sit with your child. This is the <b>t</b> sound, a short quiet puff like the start of tent and tiger (not the letter name "tee"). Progress is saved only on this device, nothing is sent to us. No sign-up needed.',
+  parentNote: '<b>For parents:</b> Sit with your child. This is the <b>t</b> sound, a short quiet puff like the start of tent and tiger (not the letter name "tee"). Progress is saved only on this device. We only count how many lessons are started and finished, with no names or personal details. No sign-up needed.',
   vocab: {
     tent:       { img: "tent.webp", first: "t", yes: "y_tent",       yesText: "Yes! t, tent!" },
     teddy:      { img: "teddy.webp", first: "t", yes: "y_teddy",      yesText: "Yes! t, teddy!" },

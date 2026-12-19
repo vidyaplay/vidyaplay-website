@@ -5,7 +5,7 @@ VP.lesson({
   id: "i", letter: "i", bigLetter: "Ii", center: true, soundText: "i", soundClip: "i_sound", synth: "voice",
   base: "i/", audioV: 1,
   character: { name: "Izzy the Iguana", img: "izzy.webp", alt: "Izzy the Iguana, smiling and waving" },
-  parentNote: '<b>For parents:</b> Sit with your child. This is the short <b>i</b> sound, like the start of ink and insect (not the letter name "eye"). Progress is saved only on this device, nothing is sent to us. No sign-up needed.',
+  parentNote: '<b>For parents:</b> Sit with your child. This is the short <b>i</b> sound, like the start of ink and insect (not the letter name "eye"). Progress is saved only on this device. We only count how many lessons are started and finished, with no names or personal details. No sign-up needed.',
   vocab: {
     insect: { img: "insect.webp", first: "i", yes: "y_insect", yesText: "Yes! i, insect!" },
     ink:    { img: "ink.webp",    first: "i", yes: "y_ink",    yesText: "Yes! i, ink!" },

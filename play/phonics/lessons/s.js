@@ -4,7 +4,7 @@ VP.lesson({
   id: "s", letter: "s", soundText: "sss", soundClip: "sss", synth: "hiss",
   base: "",                                                // s keeps its files in play/phonics/ (audio/, *.webp)
   character: { name: "Sunny the Sun", img: "sunny.webp", alt: "Sunny the Sun, smiling" },
-  parentNote: '<b>For parents:</b> Sit with your child. Say the sound "sss" (a long hiss, not "suh"). Progress is saved only on this device, nothing is sent to us. No sign-up needed.',
+  parentNote: '<b>For parents:</b> Sit with your child. Say the sound "sss" (a long hiss, not "suh"). Progress is saved only on this device. We only count how many lessons are started and finished, with no names or personal details. No sign-up needed.',
   vocab: {
     star:  { img: "star.webp",  first: "s", yes: "y_star",  yesText: "Yes! Sss, star!" },
     sock:  { img: "sock.webp",  first: "s", yes: "y_sock",  yesText: "Yes! Sss, sock!" },
