@@ -1,0 +1,102 @@
+/* Sunny's Sound Island (prototype 20 Dec 2026) */
+:root { --navy:#13234A; --pink:#E8456B; --orange:#F39A1E; --green:#2E9E4F; --blue:#1E5BB8; --purple:#7B4CC9; --cream:#FFF8EC; --sea:#7FD3E8; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Baloo 2", system-ui, sans-serif; color: var(--navy); background: var(--cream); overflow-x: hidden; }
+#app { max-width: 560px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: 10px 12px 18px; }
+.top { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.top .btn-round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(19,35,74,.15); font-size: 22px; cursor: pointer; }
+.dots { flex: 1; display: flex; gap: 5px; justify-content: center; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #E3D9C6; }
+.dots i.on { background: var(--orange); transform: scale(1.25); }
+.dots i.done { background: var(--green); }
+h1 { font-size: 28px; line-height: 1.05; margin: 6px 0 2px; text-align: center; }
+h2 { font-size: 24px; line-height: 1.1; margin: 6px 0; text-align: center; }
+.say { font-size: 19px; line-height: 1.3; text-align: center; margin: 4px 6px 8px; min-height: 50px; }
+.stage { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.next { display: none; margin: 10px auto 0; font: 800 22px "Baloo 2", sans-serif; color: #fff; background: var(--green); border: 0; border-radius: 40px; padding: 10px 38px; box-shadow: 0 4px 0 #1f7a3a; cursor: pointer; animation: pulse 1.4s infinite; }
+.next.show { display: block; }
+.big-btn { font: 800 20px "Baloo 2", sans-serif; color: #fff; background: var(--blue); border: 0; border-radius: 30px; padding: 8px 22px; box-shadow: 0 4px 0 #123d80; cursor: pointer; margin: 6px; }
+.big-btn.orange { background: var(--orange); box-shadow: 0 4px 0 #b86f0c; }
+.tip { background: #fff; border: 2px dashed var(--purple); border-radius: 14px; padding: 8px 12px; font-size: 15.5px; margin: 8px 4px 0; }
+.tip b { color: var(--purple); }
+.note { font-size: 13px; text-align: center; color: #6b7280; margin-top: 8px; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+@keyframes waddle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes wobble { 20% { transform: rotate(-10deg); } 40% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
+@keyframes bounce { 30% { transform: translateY(-22px) scale(1.12); } 60% { transform: translateY(0) scale(.96); } }
+@keyframes pop1 { 0% { transform: translate(0,0) scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); opacity: 1; } }
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--h))); } }
+@keyframes burst { to { transform: scale(1.8); opacity: 0; } }
+@keyframes puff { 0% { opacity: 0; transform: translateX(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(60px); } }
+@keyframes shine { 50% { filter: drop-shadow(0 0 10px gold); } }
+.waddle { animation: waddle .9s ease-in-out infinite; transform-origin: 50% 90%; }
+.bob { animation: bob 2.2s ease-in-out infinite; }
+.wobble { animation: wobble .6s; }
+.bounce { animation: bounce .6s; }
+.shine { animation: shine 1s 2; }
+
+/* map */
+.map { width: 100%; }
+.map svg { width: 100%; height: auto; display: block; }
+.isle { cursor: pointer; }
+.isle text { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+.legend { text-align: center; font-size: 16px; margin-top: 4px; }
+
+/* story */
+.popfield { position: relative; width: 300px; height: 300px; }
+.popfield .pip { position: absolute; left: 0; bottom: 0; width: 150px; }
+.popfield .pan { position: absolute; right: 0; bottom: 10px; width: 160px; cursor: pointer; }
+.corn { position: absolute; width: 34px; right: 70px; bottom: 70px; animation: pop1 .7s ease-out forwards; }
+.pword { position: absolute; font: 800 30px "Baloo 2"; color: var(--pink); right: 80px; bottom: 110px; animation: pop1 .8s ease-out forwards; }
+.count { font: 800 18px "Baloo 2"; text-align: center; }
+
+/* mouth */
+.mouthbox { width: 230px; height: 190px; position: relative; }
+.mouthbox svg { width: 100%; height: 100%; }
+.air { opacity: 0; }
+.air.go { animation: puff .9s ease-out; }
+
+/* hunt */
+.scene { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; background: linear-gradient(#BDE9FF 0 55%, #9BD86F 55% 100%); border-radius: 22px; overflow: hidden; box-shadow: inset 0 -6px 0 rgba(0,0,0,.06); }
+.thing { position: absolute; width: 22%; cursor: pointer; }
+.thing img, .thing svg { width: 100%; height: auto; display: block; }
+.thing.found::after { content: "⭐"; position: absolute; top: -10px; right: -6px; font-size: 26px; }
+.thing.found { animation: bounce .6s; }
+
+/* trace */
+.tracewrap { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; background: #fff; border-radius: 22px; box-shadow: 0 2px 10px rgba(19,35,74,.12); touch-action: none; }
+.tracewrap canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* balloons */
+.sky { position: relative; width: 100%; max-width: 520px; height: 430px; background: linear-gradient(#CFEFFF, #FFF8EC); border-radius: 22px; overflow: hidden; }
+.balloon { position: absolute; bottom: -120px; width: 74px; cursor: pointer; animation: rise linear forwards; }
+.balloon svg { width: 100%; display: block; }
+.boom { position: absolute; width: 70px; height: 70px; border-radius: 50%; border: 6px dotted var(--orange); animation: burst .4s forwards; pointer-events: none; }
+
+/* review + read */
+.pic { width: 170px; height: 170px; display: flex; align-items: center; justify-content: center; }
+.pic img, .pic svg { max-width: 100%; max-height: 100%; }
+.choices { display: flex; gap: 12px; justify-content: center; margin-top: 10px; }
+.choice { width: 78px; height: 78px; border-radius: 18px; border: 0; background: #fff; box-shadow: 0 4px 0 #d9cdb5; font: 800 44px "Baloo 2"; color: var(--navy); cursor: pointer; }
+.choice.ok { background: #C9F2D3; }
+.choice.no { animation: wobble .5s; background: #FFD9DF; }
+.tiles { display: flex; gap: 8px; justify-content: center; margin: 8px 0; }
+.tile { width: 76px; height: 86px; border-radius: 16px; border: 0; color: #fff; font: 800 54px/1 "Baloo 2"; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.2); transition: transform .5s; }
+.tile.lit { transform: translateY(-8px) scale(1.06); }
+.slide { position: relative; width: 260px; height: 54px; margin: 8px auto; background: #fff; border-radius: 30px; box-shadow: inset 0 2px 6px rgba(0,0,0,.12); touch-action: none; }
+.slide .knob { position: absolute; left: 4px; top: 4px; width: 46px; height: 46px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+.slide .lbl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #8a8a8a; pointer-events: none; }
+.word { font: 800 52px "Baloo 2"; text-align: center; color: var(--green); min-height: 64px; }
+
+/* reward */
+.sticker { width: 180px; animation: bounce .8s 2; }
+.stars { font-size: 46px; text-align: center; }
+.links a { display: block; text-align: center; font-size: 18px; font-weight: 700; color: var(--blue); margin: 6px; }
+
+/* parent panel */
+.panel { position: fixed; inset: 0; background: rgba(19,35,74,.45); display: none; align-items: flex-end; justify-content: center; z-index: 9; }
+.panel.show { display: flex; }
+.panel .inner { background: #fff; width: 100%; max-width: 560px; border-radius: 22px 22px 0 0; padding: 16px 18px 24px; font-size: 16.5px; max-height: 85%; overflow: auto; }
+.panel h3 { margin: 4px 0 8px; font-size: 22px; }
