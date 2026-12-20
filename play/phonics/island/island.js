@@ -52,7 +52,7 @@
     if (done) { var fired = false; u.onend = function () { if (!fired) { fired = true; done(); } }; setTimeout(function () { if (!fired) { fired = true; done(); } }, 7000); }
     speechSynthesis.speak(u);
   }
-  var VO = ["b1", "b_full", "b_no", "b_pear", "b_peas", "b_pizza", "b_popcorn", "bl_pa", "bl_pi", "bl_sa", "bl_ta", "c1", "c_done", "c_more", "c_nomic", "pp1", "pp_done", "r1", "r_done", "r_no", "s1", "s2", "s3", "w1", "w2"], cur = null;
+  var VO = ["a1", "b1", "b_full", "b_no", "b_pear", "b_peas", "b_pizza", "b_popcorn", "bl_pa", "bl_pi", "bl_sa", "bl_ta", "c1", "c_done", "c_more", "c_nomic", "m1", "m_pen", "m_pillow", "m_pot", "pp1", "pp_done", "r1", "r_done", "r_no", "s1", "s2", "s3", "w1", "w2"], cur = null;
   function say(id, text, done) {
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
