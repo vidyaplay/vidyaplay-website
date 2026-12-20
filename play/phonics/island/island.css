@@ -100,3 +100,66 @@ h2 { font-size: 24px; line-height: 1.1; margin: 6px 0; text-align: center; }
 .panel.show { display: flex; }
 .panel .inner { background: #fff; width: 100%; max-width: 560px; border-radius: 22px 22px 0 0; padding: 16px 18px 24px; font-size: 16.5px; max-height: 85%; overflow: auto; }
 .panel h3 { margin: 4px 0 8px; font-size: 22px; }
+
+/* v2 look: brand confetti background, softer cards, picture shadows */
+body { background: radial-gradient(circle at 12% 18%, #FFD2DC 0 5px, transparent 6px) 0 0/90px 90px, radial-gradient(circle at 70% 60%, #CFE6FF 0 5px, transparent 6px) 0 0/110px 110px, radial-gradient(circle at 40% 80%, #FFE6B3 0 4px, transparent 5px) 0 0/70px 70px, var(--cream); }
+.stage img { filter: drop-shadow(0 6px 6px rgba(19,35,74,.18)); user-select: none; }
+.popfield { width: 320px; height: 330px; display: flex; align-items: flex-end; justify-content: center; }
+.popfield .pan { position: relative; right: auto; bottom: auto; width: 270px; cursor: pointer; }
+.popfield .pan img { width: 100%; }
+.corn { right: 40px; bottom: 170px; }
+.pword { right: 60px; bottom: 210px; }
+.scene { border-radius: 26px; box-shadow: 0 6px 18px rgba(19,35,74,.15); }
+.thing { width: 21%; transition: transform .2s; }
+.pic { width: 190px; height: 190px; background: #fff; border-radius: 28px; box-shadow: 0 6px 16px rgba(19,35,74,.12); padding: 12px; }
+.sticker { width: 210px; }
+.sticker img { width: 100%; }
+.sky { box-shadow: 0 6px 18px rgba(19,35,74,.12); }
+.map svg { border-radius: 26px; box-shadow: 0 8px 22px rgba(19,35,74,.18); }
+.mouthbox { background: #fff; border-radius: 28px; box-shadow: 0 6px 16px rgba(19,35,74,.12); padding: 8px; }
+.conf { position: fixed; top: -12px; width: 10px; height: 16px; border-radius: 3px; z-index: 8; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+h1, h2 { color: var(--navy); text-shadow: 0 2px 0 #fff; }
+
+/* v3: Pip's Picnic Day */
+.bubble { background: #fff; border: 3px solid var(--navy); border-radius: 22px; padding: 8px 16px; font: 800 22px/1.15 "Baloo 2"; text-align: center; position: relative; margin-bottom: 8px; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; border: 12px solid transparent; border-top-color: var(--navy); border-bottom: 0; transform: translateX(-50%); }
+.hero { width: 230px; } .hero img { width: 100%; }
+.foodgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 460px; }
+.food { background: #fff; border-radius: 18px; box-shadow: 0 4px 0 #e6dcc6; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 8px; cursor: pointer; }
+.food img { max-width: 100%; max-height: 100%; }
+.basket { position: relative; width: 230px; margin-top: 10px; }
+.basket svg { width: 100%; display: block; }
+.inbk { position: absolute; left: 14%; right: 14%; top: 0; height: 46%; display: flex; justify-content: center; align-items: flex-end; }
+.inbk span { width: 22%; margin: 0 -2%; } .inbk img { width: 100%; }
+.river { position: relative; width: 100%; max-width: 460px; height: 500px; border-radius: 26px; overflow: hidden; background: linear-gradient(#9BD86F 0 9%, #5EC3E0 9% 91%, #9BD86F 91%); box-shadow: 0 6px 18px rgba(19,35,74,.15); }
+.bank { height: 46px; display: flex; align-items: center; justify-content: center; font: 800 16px "Baloo 2"; color: #2a5a1e; }
+.bank.top { position: absolute; top: 0; left: 0; right: 0; }
+.bank:not(.top) { position: absolute; bottom: 0; left: 0; right: 0; }
+#rows { position: absolute; top: 60px; bottom: 60px; left: 0; right: 0; display: flex; flex-direction: column; justify-content: space-around; }
+.srow { display: flex; justify-content: space-around; }
+.stone { width: 92px; height: 62px; border-radius: 50% 50% 46% 54%; border: 4px solid #5d6b7d; background: radial-gradient(circle at 35% 30%, #d9dee6, #9aa6b8); font: 800 36px/1 "Baloo 2"; color: var(--navy); cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.18); }
+.stone.ok { background: radial-gradient(circle at 35% 30%, #d4f7d9, #6cc983); border-color: var(--green); }
+.hopper { position: absolute; width: 80px; transition: left .5s ease, top .5s cubic-bezier(.3,-0.6,.6,1); pointer-events: none; z-index: 3; }
+.hopper img { width: 100%; }
+.cakebox { width: 260px; background: #fff; border-radius: 28px; box-shadow: 0 6px 16px rgba(19,35,74,.12); padding: 10px; }
+.cakebox svg { width: 100%; display: block; }
+.flame { transition: opacity .4s; animation: flick .5s infinite alternate; transform-origin: center bottom; transform-box: fill-box; }
+@keyframes flick { to { transform: scaleY(1.12) rotate(3deg); } }
+.smoke { transition: opacity .4s; }
+.signpost { position: relative; width: 100%; max-width: 400px; }
+.tracewrap.sand { background: radial-gradient(circle at 20% 30%, #f3d9a4 0 2px, transparent 3px) 0 0/22px 22px, #EFCB86; border: 8px solid #A8743A; }
+.post { width: 26px; height: 50px; background: #A8743A; margin: 0 auto; border-radius: 0 0 6px 6px; }
+.note-card { background: #FFF6C9; border: 3px dashed var(--orange); border-radius: 18px; padding: 8px 10px; text-align: center; font: 700 18px "Baloo 2"; transform: rotate(-1.5deg); }
+.pics { gap: 10px; }
+.pchoice { width: 100px; height: 100px; border: 0; background: #fff; border-radius: 20px; box-shadow: 0 4px 0 #e6dcc6; padding: 8px; cursor: pointer; }
+.pchoice img { max-width: 100%; max-height: 100%; }
+.pchoice.ok { background: #C9F2D3; }
+.mission { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+.mitem { display: flex; align-items: center; gap: 12px; background: #fff; border: 0; border-radius: 20px; padding: 8px 14px; box-shadow: 0 4px 0 #e6dcc6; font: 800 26px "Baloo 2"; color: var(--navy); cursor: pointer; }
+.mitem.on { background: #E6F8EA; }
+.mpic { width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; font-size: 46px; } .mpic img { max-width: 100%; max-height: 100%; }
+.mname { flex: 1; text-align: left; } .mtick { font-size: 34px; }
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 360px; }
+.photo { background: #fff; padding: 10px 10px 26px; box-shadow: 0 6px 14px rgba(19,35,74,.18); transform: rotate(var(--r)); border-radius: 6px; }
+.photo img { width: 100%; height: 130px; object-fit: contain; background: #EAF6FF; border-radius: 4px; }

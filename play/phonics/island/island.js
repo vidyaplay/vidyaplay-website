@@ -97,14 +97,19 @@
     sip: '<svg viewBox="0 0 200 200"><path d="M60 70 h80 l-10 110 h-60z" fill="#FFC93C" ' + S + '/><path d="M62 92 h76" ' + S + '/>' +
       '<path d="M108 70 l20 -58 h26" fill="none" stroke="#E8456B" stroke-width="9" stroke-linecap="round"/><path d="M66 110 h68 l-6 64 h-56z" fill="#F39A1E" opacity=".55"/></svg>'
   };
-  function art(name, cls) { return '<div class="' + (cls || "") + '">' + ART[name] + "</div>"; }
+  var PICS = { pip: "pip_wave", pipcorn: "pip_popcorn", pig: "pig", pen: "pen", pot: "pot", panda: "panda", parrot: "parrot", tap: "tap", sip: "pip_sip", pat: "pip_pat", sat: "pip_sit", jump: "pip_jump" };
+  function pic(name) { return PICS[name] ? '<img src="img/' + PICS[name] + '.webp" alt="' + name + '" draggable="false">' : ART[name]; }
+  function art(name, cls) { return '<div class="' + (cls || "") + '">' + pic(name) + "</div>"; }
   function img(src) { return '<img src="' + src + '" alt="">'; }
 
-  /* ---------------- the lesson ---------------- */
-  var STEPS = ["story", "mouth", "hunt", "trace", "balloons", "review", "read", "reward"];
+  var SHAPES = {"P": {"w": 0.56, "s": [[[0.0, 1.0], [0.0, 0.917], [0.0, 0.833], [0.0, 0.75], [0.0, 0.667], [0.0, 0.583], [0.0, 0.5], [0.0, 0.417], [0.0, 0.333], [0.0, 0.25], [0.0, 0.167], [0.0, 0.083], [0.0, 0.0], [0.0, 0.0]], [[0.0, 1.0], [0.025, 1.0], [0.05, 1.0], [0.075, 1.0], [0.1, 1.0], [0.125, 1.0], [0.15, 1.0], [0.175, 1.0], [0.2, 1.0], [0.225, 1.0], [0.25, 1.0], [0.275, 1.0], [0.3, 1.0], [0.326, 0.999], [0.377, 0.988], [0.425, 0.967], [0.467, 0.936], [0.502, 0.897], [0.528, 0.852], [0.545, 0.802], [0.55, 0.75], [0.545, 0.698], [0.528, 0.648], [0.502, 0.603], [0.467, 0.564], [0.425, 0.533], [0.377, 0.512], [0.326, 0.501], [0.3, 0.5], [0.275, 0.5], [0.25, 0.5], [0.225, 0.5], [0.2, 0.5], [0.175, 0.5], [0.15, 0.5], [0.125, 0.5], [0.1, 0.5], [0.075, 0.5], [0.05, 0.5], [0.025, 0.5], [0.0, 0.5], [0.0, 0.5]]]}, "p": {"w": 0.48, "s": [[[0.0, 0.5], [0.0, 0.417], [0.0, 0.333], [0.0, 0.25], [0.0, 0.167], [0.0, 0.083], [0.0, 0.0], [0.0, -0.083], [0.0, -0.167], [0.0, -0.25], [0.0, -0.333], [0.0, -0.417], [0.0, -0.5], [0.0, -0.5]], [[0.014, 0.336], [0.036, 0.382], [0.067, 0.424], [0.106, 0.457], [0.15, 0.482], [0.198, 0.496], [0.248, 0.5], [0.298, 0.493], [0.345, 0.475], [0.388, 0.447], [0.424, 0.411], [0.452, 0.367], [0.471, 0.319], [0.479, 0.267], [0.478, 0.215], [0.466, 0.164], [0.444, 0.118], [0.413, 0.076], [0.374, 0.043], [0.33, 0.018], [0.282, 0.004], [0.232, 0.0], [0.182, 0.007], [0.135, 0.025], [0.092, 0.053], [0.056, 0.089], [0.028, 0.133], [0.009, 0.181], [0.001, 0.233], [0.002, 0.285], [0.014, 0.336], [0.014, 0.336]]]}};
+
+  /* ---------------- lesson p: Pip's Picnic Day (one story, the child helps Pip) ---------------- */
+  var STEPS = ["wake", "basket", "river", "candles", "sign", "read", "mission", "album"];
   var step = 0, timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function clear() { timers.forEach(clearTimeout); timers = []; if (window.speechSynthesis) speechSynthesis.cancel(); }
+  function clear() { timers.forEach(clearTimeout); timers = []; if (window.speechSynthesis) speechSynthesis.cancel(); stopMic(); }
+  function I(n) { return '<img src="img/' + n + '.webp" alt="" draggable="false">'; }
 
   function frame(title, sayText, body) {
     var dots = STEPS.map(function (s, i) { return '<i class="' + (i < step ? "done" : i === step ? "on" : "") + '"></i>'; }).join("");
@@ -117,223 +122,231 @@
     document.getElementById("next").onclick = function () { step++; run(); };
     speak(sayText);
   }
-  function showNext() { var n = document.getElementById("next"); if (n) n.classList.add("show"); }
-  function run() { clear(); window.scrollTo(0, 0); ({ story: story, mouth: mouth, hunt: hunt, trace: trace, balloons: balloons, review: review, read: read, reward: reward })[STEPS[step]](); }
+  function showNext(label) { var n = document.getElementById("next"); if (n) { if (label) n.textContent = label; n.classList.add("show"); } }
+  function run() { clear(); window.scrollTo(0, 0); ({ wake: wake, basket: basket, river: river, candles: candles, sign: sign, read: read, mission: mission, album: album })[STEPS[step]](); }
+  function shake(el) { el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble"); }
 
-  // 1. story: Pip pops popcorn, p p p
-  function story() {
-    frame("Pip's Popcorn", "This is Pip the Penguin. Pip loves popcorn! Pop, pop, pop! Tap the pan to pop the popcorn. Say p, p, p!",
-      '<div class="popfield">' + art("pip", "pip waddle") + art("pan", "pan") + '</div><p class="count" id="cnt">Tap the pan! 0 / 6</p>');
-    var n = 0, field = document.querySelector(".popfield");
-    document.querySelector(".pan").onclick = function () {
-      ac(); sound("p"); n++;
-      var k = document.createElement("div"); k.className = "corn"; k.innerHTML = ART.corn;
-      k.style.setProperty("--dx", (Math.random() * 160 - 120) + "px"); k.style.setProperty("--dy", (-90 - Math.random() * 130) + "px"); k.style.setProperty("--r", (Math.random() * 360) + "deg");
-      field.appendChild(k);
-      var w = document.createElement("div"); w.className = "pword"; w.textContent = "p!";
-      w.style.setProperty("--dx", (Math.random() * 60 - 30) + "px"); w.style.setProperty("--dy", "-120px"); w.style.setProperty("--r", "0deg");
-      field.appendChild(w); later(function () { w.remove(); }, 800);
-      document.getElementById("cnt").textContent = n < 6 ? "Pop! " + n + " / 6" : "Yummy! Pip says: p, p, p!";
-      if (n === 6) { cheer(); showNext(); }
+  // 1. Pip wakes up hungry
+  function wake() {
+    frame("Pip's Picnic Day", "Good morning! This is Pip the Penguin. Pip starts with p. p, p, Pip! Pip is hungry. Let's go on a picnic! But Pip only eats food that starts with p. Will you help Pip?",
+      '<div class="bubble">I\'m hungry!<br>Picnic time! 🧺</div><div class="hero bob">' + I("pip_wave") + '</div><button class="big-btn orange" id="hi">🔊 Say p with Pip</button>');
+    document.getElementById("hi").onclick = function () { ac(); sound("p"); later(function () { sound("p"); }, 500); later(function () { speak("Pip!"); }, 1000); showNext("Yes! Let's go ➜"); };
+    later(function () { showNext("Yes! Let's go ➜"); }, 9000);
+  }
+
+  // 2. pack the picnic basket: only p food goes in
+  function basket() {
+    var food = [{ k: "popcorn", p: 1 }, { k: "apple", src: "../a/apple.webp", w: "a" }, { k: "pizza", p: 1 }, { k: "tomato", src: "../t/tomato.webp", w: "t" },
+                { k: "peas", p: 1 }, { k: "sock", src: "../sock.webp", w: "s" }, { k: "pear", p: 1 }, { k: "spoon", src: "../spoon.webp", w: "s" }];
+    var basketSvg = '<svg viewBox="0 0 220 150"><path d="M30 60 q80 -70 160 0" fill="none" stroke="#8B5A2B" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M18 62 h184 l-20 80 h-144z" fill="#D9A15B" stroke="#13234A" stroke-width="5" stroke-linejoin="round"/>' +
+      '<g stroke="#B57A35" stroke-width="4"><path d="M30 82 h160 M36 104 h148 M42 126 h136"/><path d="M60 64 l8 76 M100 64 l2 76 M140 64 l-4 76 M176 64 l-10 76"/></g>' +
+      '<path d="M14 54 h192 v14 h-192z" fill="#E8456B" stroke="#13234A" stroke-width="5"/><g fill="#fff"><rect x="30" y="56" width="14" height="10"/><rect x="72" y="56" width="14" height="10"/><rect x="114" y="56" width="14" height="10"/><rect x="156" y="56" width="14" height="10"/></g></svg>';
+    var html = '<div class="foodgrid">' + food.map(function (f, i) { return '<div class="food" data-i="' + i + '">' + (f.src ? '<img src="' + f.src + '" alt="">' : I(f.k)) + "</div>"; }).join("") +
+      '</div><div class="basket" id="bk">' + basketSvg + '<div class="inbk" id="inbk"></div></div><p class="count" id="cnt">🧺 0 / 4</p>';
+    frame("Pack Pip's basket", "Tap the food that starts with p. It will jump into Pip's basket! Remember: only p food!", html);
+    var got = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".food"), function (el) {
+      el.onclick = function () {
+        ac(); var f = food[+el.dataset.i]; if (el.classList.contains("gone")) return;
+        if (f.p) {
+          var a = el.getBoundingClientRect(), b = document.getElementById("bk").getBoundingClientRect();
+          el.style.transition = "transform .7s cubic-bezier(.5,-0.4,.6,1), opacity .7s"; el.style.zIndex = 5;
+          el.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + 20 - a.top - a.height / 2) + "px) scale(.5)";
+          el.classList.add("gone"); sound("p"); later(function () { speak(f.k + "! p, " + f.k + "!"); }, 300);
+          later(function () { el.style.opacity = 0; var m = document.createElement("span"); m.innerHTML = I(f.k); document.getElementById("inbk").appendChild(m); }, 700);
+          got++; document.getElementById("cnt").textContent = "🧺 " + got + " / 4";
+          if (got === 4) later(function () { cheer(); speak("The basket is full! Yummy!"); showNext(); }, 1500);
+        } else { shake(el); speak("No! " + f.k + " starts with " + f.w + ". Pip wants p food!"); }
+      };
+    });
+  }
+
+  // 3. stepping-stone river: hop only on p stones
+  function river() {
+    var rows = [["p", "s"], ["a", "p"], ["p", "t"], ["i", "P"], ["p", "s"]], r = 0;
+    frame("Cross the river", "Oh no, a river! Pip can only hop on the p stones. Tap the p stone to help Pip hop across!",
+      '<div class="river" id="rv"><div class="bank top">🌳 Picnic park 🌼</div><div id="rows"></div><div class="bank">start</div><div class="hopper" id="hp">' + I("pip_jump") + "</div></div>");
+    var box = document.getElementById("rows");
+    box.innerHTML = rows.map(function (row, i) {
+      return '<div class="srow" data-r="' + i + '">' + row.map(function (c, j) { return '<button class="stone" data-r="' + i + '" data-c="' + c + '">' + c + "</button>"; }).join("") + "</div>";
+    }).reverse().join("");
+    var hp = document.getElementById("hp"), rv = document.getElementById("rv");
+    function place(el) {
+      var a = el ? el.getBoundingClientRect() : null, R = rv.getBoundingClientRect();
+      if (!a) { hp.style.left = (R.width / 2 - 40) + "px"; hp.style.top = (R.height - 90) + "px"; return; }
+      hp.style.left = (a.left - R.left + a.width / 2 - 40) + "px"; hp.style.top = (a.top - R.top - 50) + "px";
+    }
+    place(null);
+    Array.prototype.forEach.call(document.querySelectorAll(".stone"), function (b) {
+      b.onclick = function () {
+        ac(); if (+b.dataset.r !== r) return;
+        if (b.dataset.c.toLowerCase() === "p") {
+          sound("p"); b.classList.add("ok"); place(b); r++;
+          if (r === rows.length) later(function () { hp.style.top = "4px"; cheer(); speak("Hooray! Pip crossed the river!"); showNext(); }, 700);
+        } else { sound(b.dataset.c); shake(b); speak("That's " + b.dataset.c + ". Find p!"); }
+      };
+    });
+  }
+
+  // 4. WOW: blow out the candles with a p puff (microphone), tap as a fallback
+  var mic = null;
+  function stopMic() { if (mic) { try { mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.on = false; mic = null; } }
+  function candles() {
+    var cake = '<svg viewBox="0 0 240 230" id="cake"><ellipse cx="120" cy="212" rx="100" ry="12" fill="#000" opacity=".08"/>' +
+      '<path d="M30 130 h180 v60 q0 20 -20 20 h-140 q-20 0 -20 -20z" fill="#FFB3C7" stroke="#13234A" stroke-width="5"/>' +
+      '<path d="M30 130 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0" fill="#fff" stroke="#13234A" stroke-width="4"/>' +
+      '<rect x="22" y="118" width="196" height="16" rx="8" fill="#FF8FB0" stroke="#13234A" stroke-width="5"/>' +
+      '<g fill="#E8456B"><circle cx="60" cy="170" r="6"/><circle cx="120" cy="178" r="6"/><circle cx="180" cy="170" r="6"/></g>' +
+      [70, 120, 170].map(function (x, i) {
+        return '<rect x="' + (x - 7) + '" y="62" width="14" height="56" rx="4" fill="' + ["#1E5BB8", "#2E9E4F", "#F39A1E"][i] + '" stroke="#13234A" stroke-width="4"/>' +
+          '<g class="flame" id="fl' + i + '"><path d="M' + x + ' 26 q16 18 0 34 q-16 -16 0 -34z" fill="#FFC93C" stroke="#E8456B" stroke-width="3"/><path d="M' + x + ' 40 q6 8 0 16 q-6 -8 0 -16z" fill="#fff"/></g>' +
+          '<g class="smoke" id="sm' + i + '" opacity="0"><path d="M' + x + ' 56 q-8 -10 0 -18 q8 -8 0 -18" stroke="#9AA6B8" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+      }).join("") + "</svg>";
+    frame("Blow out the candles!", "It's Pip's birthday picnic! Say p, p, p into the phone. Your p puff will blow out the candles!",
+      '<div class="cakebox">' + cake + '</div><button class="big-btn orange" id="micbtn">🎤 Start: say p!</button><button class="big-btn" id="tapbtn" style="display:none">💨 Tap to puff</button><p class="count" id="cnt">🕯️ 3 candles</p>' +
+      '<p class="tip"><b>For parents:</b> the phone listens only on this screen, nothing is recorded or sent. No microphone? Use the puff button.</p>');
+    var out = 0;
+    function blow() {
+      if (out >= 3) return;
+      var f = document.getElementById("fl" + out), sm = document.getElementById("sm" + out);
+      if (!f) return; f.style.opacity = 0; sm.style.opacity = 1; sound("p"); out++;
+      document.getElementById("cnt").textContent = out < 3 ? "🕯️ " + (3 - out) + " left. Say p again!" : "🎉 All out! Happy birthday, Pip!";
+      if (out === 3) { stopMic(); cheer(); confetti(); later(function () { speak("Happy birthday, Pip! What a strong p puff!"); }, 400); showNext(); }
+    }
+    var tapb = document.getElementById("tapbtn");
+    tapb.onclick = function () { ac(); blow(); };
+    later(function () { tapb.style.display = ""; }, 8000);
+    document.getElementById("micbtn").onclick = function () {
+      ac(); var btn = this;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { btn.style.display = "none"; tapb.style.display = ""; return; }
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
+        btn.textContent = "👂 Listening... say p!"; btn.disabled = true;
+        var c = ac(), src = c.createMediaStreamSource(stream), an = c.createAnalyser(); an.fftSize = 1024; src.connect(an);
+        var buf = new Float32Array(an.fftSize), noise = 0.01, n = 0, last = 0;
+        mic = { stream: stream, on: true };
+        (function listen() {
+          if (!mic || !mic.on) return;
+          an.getFloatTimeDomainData(buf); var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+          var rms = Math.sqrt(sum / buf.length), now = Date.now();
+          if (n < 30) { noise = Math.max(noise, rms); n++; }                       // first half second = room noise
+          else if (rms > Math.max(0.06, noise * 4) && now - last > 700) { last = now; blow(); }
+          else noise = noise * 0.995 + rms * 0.005;
+          requestAnimationFrame(listen);
+        })();
+      }).catch(function () { btn.style.display = "none"; tapb.style.display = ""; speak("That's OK! Tap the puff button and say p."); });
     };
   }
 
-  // 2. mouth moment
-  function mouth() {
-    var lips = '<svg viewBox="0 0 230 190"><circle cx="100" cy="95" r="88" fill="#F9D2B0" stroke="#13234A" stroke-width="5"/>' +
-      '<circle cx="70" cy="52" r="9" fill="#13234A"/><circle cx="130" cy="52" r="9" fill="#13234A"/><path d="M100 62 q-8 14 0 18" fill="none" stroke="#13234A" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="82" r="10" fill="#F7A1B5"/><circle cx="148" cy="82" r="10" fill="#F7A1B5"/>' +
-      '<g id="closed"><path d="M50 112 q50 -18 100 0 q-50 22 -100 0z" fill="#E8456B" stroke="#13234A" stroke-width="5"/><path d="M50 112 h100" stroke="#13234A" stroke-width="4"/></g>' +
-      '<g id="open" style="display:none"><path d="M54 108 q46 -26 92 0 q-46 40 -92 0z" fill="#E8456B" stroke="#13234A" stroke-width="5"/><ellipse cx="100" cy="114" rx="26" ry="12" fill="#7A1730"/></g>' +
-      '<g class="air" id="air" stroke="#1E5BB8" stroke-width="5" stroke-linecap="round" fill="none"><path d="M160 98 h30"/><path d="M164 112 h44"/><path d="M160 126 h30"/></g></svg>';
-    frame("How do we say p?", "Press your lips together. Then pop them open! p! Put your hand in front of your mouth and say p. Can you feel a little puff of air?",
-      '<div class="mouthbox">' + lips + '</div><button class="big-btn orange" id="hear">🔊 Say p with me</button>' +
-      '<p class="tip"><b>For parents:</b> say a short <b>p</b>, just a puff of air, no voice. Not "puh" and not "pee". Hold a tissue in front of the mouth: it moves when p is right!</p>');
-    var times = 0;
-    function show() {
-      var c = document.getElementById("closed"), o = document.getElementById("open"), a = document.getElementById("air"); if (!c) return;
-      c.style.display = ""; o.style.display = "none";
-      later(function () { if (!o.isConnected) return; c.style.display = "none"; o.style.display = ""; sound("p"); a.classList.remove("go"); void a.getBoundingClientRect(); a.classList.add("go"); }, 600);
-      later(function () { if (!c.isConnected) return; c.style.display = ""; o.style.display = "none"; }, 1500);
-    }
-    document.getElementById("hear").onclick = function () { ac(); show(); times++; if (times >= 2) showNext(); };
-    later(show, 2600);
-  }
-
-  // 3. sound hunt in Pip's park
-  function hunt() {
-    var items = [
-      { k: "pig", p: 1, x: 6, y: 58 }, { k: "pen", p: 1, x: 40, y: 72 }, { k: "pot", p: 1, x: 72, y: 60 },
-      { k: "panda", p: 1, x: 70, y: 22 }, { k: "parrot", p: 1, x: 8, y: 14 },
-      { k: "sock", img: "../sock.webp", w: "s", x: 40, y: 38 }, { k: "apple", img: "../a/apple.webp", w: "a", x: 72, y: 84, sm: 1 }, { k: "tent", img: "../t/tent.webp", w: "t", x: 8, y: 82, sm: 1 }];
-    var html = '<div class="scene"><svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="88" cy="10" r="7" fill="#FFC93C"/><path d="M0 58 q25 -8 50 0 t50 0 v42 h-100z" fill="#8CCB60"/></svg>';
-    items.forEach(function (t, i) {
-      html += '<div class="thing" data-i="' + i + '" style="left:' + t.x + "%;top:" + (t.y - 14) + "%;" + (t.sm ? "width:18%" : "") + '">' + (t.img ? img(t.img) : ART[t.k]) + "</div>";
-    });
-    frame("Find the p things!", "Pip is at the park. Find five things that start with p. Tap them!", html + '</div><p class="count" id="cnt">⭐ 0 / 5</p>');
-    var found = 0;
-    Array.prototype.forEach.call(document.querySelectorAll(".thing"), function (el) {
-      el.onclick = function () {
-        var t = items[+el.dataset.i]; ac();
-        if (t.p) {
-          if (el.classList.contains("found")) return;
-          el.classList.add("found"); found++; sound("p"); later(function () { speak(t.k + "! p, " + t.k + "!"); }, 250);
-          document.getElementById("cnt").textContent = "⭐ " + found + " / 5";
-          if (found === 5) later(function () { cheer(); showNext(); }, 1600);
-        } else {
-          el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble");
-          speak(t.k + " starts with " + t.w + ". Pip wants p!");
-        }
-      };
-    });
-  }
-
-  // 4. trace P and p in the school book shapes, then write in the air
-  var SHAPES = {"P": {"w": 0.56, "s": [[[0.0, 1.0], [0.0, 0.917], [0.0, 0.833], [0.0, 0.75], [0.0, 0.667], [0.0, 0.583], [0.0, 0.5], [0.0, 0.417], [0.0, 0.333], [0.0, 0.25], [0.0, 0.167], [0.0, 0.083], [0.0, 0.0], [0.0, 0.0]], [[0.0, 1.0], [0.025, 1.0], [0.05, 1.0], [0.075, 1.0], [0.1, 1.0], [0.125, 1.0], [0.15, 1.0], [0.175, 1.0], [0.2, 1.0], [0.225, 1.0], [0.25, 1.0], [0.275, 1.0], [0.3, 1.0], [0.326, 0.999], [0.377, 0.988], [0.425, 0.967], [0.467, 0.936], [0.502, 0.897], [0.528, 0.852], [0.545, 0.802], [0.55, 0.75], [0.545, 0.698], [0.528, 0.648], [0.502, 0.603], [0.467, 0.564], [0.425, 0.533], [0.377, 0.512], [0.326, 0.501], [0.3, 0.5], [0.275, 0.5], [0.25, 0.5], [0.225, 0.5], [0.2, 0.5], [0.175, 0.5], [0.15, 0.5], [0.125, 0.5], [0.1, 0.5], [0.075, 0.5], [0.05, 0.5], [0.025, 0.5], [0.0, 0.5], [0.0, 0.5]]]}, "p": {"w": 0.48, "s": [[[0.0, 0.5], [0.0, 0.417], [0.0, 0.333], [0.0, 0.25], [0.0, 0.167], [0.0, 0.083], [0.0, 0.0], [0.0, -0.083], [0.0, -0.167], [0.0, -0.25], [0.0, -0.333], [0.0, -0.417], [0.0, -0.5], [0.0, -0.5]], [[0.014, 0.336], [0.036, 0.382], [0.067, 0.424], [0.106, 0.457], [0.15, 0.482], [0.198, 0.496], [0.248, 0.5], [0.298, 0.493], [0.345, 0.475], [0.388, 0.447], [0.424, 0.411], [0.452, 0.367], [0.471, 0.319], [0.479, 0.267], [0.478, 0.215], [0.466, 0.164], [0.444, 0.118], [0.413, 0.076], [0.374, 0.043], [0.33, 0.018], [0.282, 0.004], [0.232, 0.0], [0.182, 0.007], [0.135, 0.025], [0.092, 0.053], [0.056, 0.089], [0.028, 0.133], [0.009, 0.181], [0.001, 0.233], [0.002, 0.285], [0.014, 0.336], [0.014, 0.336]]]}};
-  function trace() {
-    frame("Draw P and p", "Put your finger on the green dot. Follow the dots to draw big P.",
-      '<div class="tracewrap"><canvas id="cv" width="600" height="600"></canvas></div>');
-    var cv = document.getElementById("cv"), g = cv.getContext("2d"), order = ["P", "p"], li = 0;
-    var strokes, si, pi, U = 330, ox, base, drawing = false;
+  // 5. trace Pip's picnic sign in the sand (school-book shapes)
+  var SHAPES_LINE;
+  function sign() {
+    frame("Write Pip's sign", "Let's make a sign for Pip's picnic. Put your finger on the green dot and follow the dots. First big P!",
+      '<div class="signpost"><div class="tracewrap sand"><canvas id="cv" width="600" height="600"></canvas></div><div class="post"></div></div>');
+    var cv = document.getElementById("cv"), g = cv.getContext("2d"), order = ["P", "p"], li = 0, strokes, si, pi, U, ox, base, drawing = false;
     function setup() {
-      var sh = SHAPES[order[li]]; U = order[li] === "P" ? 380 : 360;
-      ox = 300 - sh.w * U / 2; base = order[li] === "P" ? 490 : 400;
-      strokes = sh.s.map(function (st) { return st.map(function (p) { return [ox + p[0] * U, base - p[1] * U]; }); });
-      si = 0; pi = 0; draw();
+      var sh = SHAPES[order[li]]; U = order[li] === "P" ? 380 : 360; ox = 300 - sh.w * U / 2; base = order[li] === "P" ? 490 : 400;
+      strokes = sh.s.map(function (st) { return st.map(function (p) { return [ox + p[0] * U, base - p[1] * U]; }); }); si = 0; pi = 0; draw();
     }
     function draw() {
-      g.clearRect(0, 0, 600, 600);
-      g.strokeStyle = "#E3D9C6"; g.lineWidth = 2; [base - U, base - U / 2, base, base + U / 2].forEach(function (y, k) { if (y > 10 && y < 590) { g.setLineDash(k === 1 ? [8, 8] : []); g.beginPath(); g.moveTo(20, y); g.lineTo(580, y); g.stroke(); } });
-      g.setLineDash([]); g.lineCap = "round"; g.lineJoin = "round";
+      g.clearRect(0, 0, 600, 600); g.lineCap = "round"; g.lineJoin = "round";
       strokes.forEach(function (st, k) {
-        g.strokeStyle = "#D7E6F7"; g.lineWidth = 46; g.beginPath(); st.forEach(function (p, j) { j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke();
+        g.strokeStyle = "rgba(160,110,50,.22)"; g.lineWidth = 50; g.beginPath(); st.forEach(function (p, j) { j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke();
         var upto = k < si ? st.length : k === si ? pi + 1 : 0;
-        if (upto > 0) { g.strokeStyle = ["#E8456B", "#F39A1E", "#7B4CC9"][k % 3]; g.lineWidth = 34; g.beginPath(); st.slice(0, upto).forEach(function (p, j) { j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); }
-        if (k >= si) { g.fillStyle = "#13234A"; for (var j = (k === si ? pi + 1 : 0); j < st.length; j += 2) { g.beginPath(); g.arc(st[j][0], st[j][1], 4, 0, 7); g.fill(); } }
+        if (upto > 0) { g.strokeStyle = "#8B5A2B"; g.lineWidth = 30; g.beginPath(); st.slice(0, upto).forEach(function (p, j) { j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); }
+        if (k >= si) { g.fillStyle = "#fff"; for (var j = (k === si ? pi + 1 : 0); j < st.length; j += 2) { g.beginPath(); g.arc(st[j][0], st[j][1], 5, 0, 7); g.fill(); } }
       });
-      if (si < strokes.length) { var s0 = strokes[si][pi]; g.fillStyle = "#2E9E4F"; g.beginPath(); g.arc(s0[0], s0[1], 20, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "800 22px Baloo 2"; g.textAlign = "center"; g.fillText(si + 1, s0[0], s0[1] + 8); }
+      if (si < strokes.length) { var s0 = strokes[si][pi]; g.fillStyle = "#2E9E4F"; g.beginPath(); g.arc(s0[0], s0[1], 22, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "800 24px Baloo 2"; g.textAlign = "center"; g.fillText(si + 1, s0[0], s0[1] + 8); }
     }
-    function pos(e) { var r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [(t.clientX - r.left) * 600 / r.width, (t.clientY - r.top) * 600 / r.height]; }
-    function move(e) {
-      if (!drawing || si >= strokes.length) return; e.preventDefault();
-      var p = pos(e), st = strokes[si];
+    function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 600 / r.height]; }
+    cv.addEventListener("pointerdown", function (e) { ac(); if (si >= strokes.length) return; var p = pos(e), s0 = strokes[si][pi]; if (Math.hypot(s0[0] - p[0], s0[1] - p[1]) < 60) { drawing = true; e.preventDefault(); } });
+    cv.addEventListener("pointermove", function (e) {
+      if (!drawing || si >= strokes.length) return; e.preventDefault(); var p = pos(e), st = strokes[si];
       while (pi < st.length - 1) { var q = st[pi + 1]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 48) pi++; else break; }
-      if (pi >= st.length - 1) { si++; pi = 0; drawing = false; if (si >= strokes.length) { draw(); finish(); return; } }
+      if (pi >= st.length - 1) { si++; pi = 0; drawing = false; if (si >= strokes.length) { draw(); done(); return; } }
       draw();
-    }
-    function startT(e) { ac(); if (si >= strokes.length) return; var p = pos(e), s0 = strokes[si][pi]; if (Math.hypot(s0[0] - p[0], s0[1] - p[1]) < 60) { drawing = true; e.preventDefault(); } }
-    function finish() {
-      sound("p"); cheer();
-      if (li === 0) { li = 1; later(function () { document.querySelector(".say").textContent = "Super! Now small p. Start at the green dot."; speak("Super! Now draw small p. Start at the green dot."); setup(); }, 1300); }
-      else later(air, 1200);
-    }
-    function air() {   // the dot draws p in the air, the child copies with a finger
-      document.querySelector(".say").textContent = "Now write p in the air with your finger! Follow the star.";
-      speak("Now write p in the air with your finger! Follow the star.");
-      var pts = [].concat.apply([], strokes), k = 0, rounds = 0;
-      (function tick() {
-        if (!cv.isConnected) return;
-        draw(); var p = pts[k]; g.font = "60px serif"; g.textAlign = "center"; g.fillText("⭐", p[0], p[1] + 20);
-        k++; if (k >= pts.length) { k = 0; rounds++; sound("p"); }
-        if (rounds < 3) later(tick, 45); else showNext();
-      })();
-    }
-    cv.addEventListener("pointerdown", startT); cv.addEventListener("pointermove", move);
+    });
     window.addEventListener("pointerup", function () { drawing = false; });
+    function done() {
+      sound("p"); cheer();
+      if (li === 0) { li = 1; later(function () { document.querySelector(".say").textContent = "Lovely! Now small p."; speak("Lovely! Now small p. Start at the green dot."); setup(); }, 1200); }
+      else later(function () { document.querySelector(".say").textContent = "Pip's sign says P p! Now everyone knows it's Pip's picnic."; speak("Pip's sign is ready!"); showNext(); }, 1000);
+    }
     setup();
   }
 
-  // 5. pop the p balloons
-  function balloons() {
-    frame("Pop the p balloons!", "Balloons are flying! Pop only the balloons with p. Pop, pop!", '<div class="sky" id="sky"></div><p class="count" id="cnt">🎈 0 / 8</p>');
-    var sky = document.getElementById("sky"), got = 0, cols = ["#E8456B", "#F39A1E", "#2E9E4F", "#1E5BB8", "#7B4CC9"];
-    var pool = ["p", "p", "p", "P", "s", "a", "t", "i"];
-    function one() {
-      if (!sky.isConnected || got >= 8) return;
-      var ch = pool[Math.floor(Math.random() * pool.length)], b = document.createElement("div");
-      b.className = "balloon"; b.style.left = (5 + Math.random() * 75) + "%";
-      var dur = 6 + Math.random() * 2; b.style.animationDuration = dur + "s"; b.style.setProperty("--h", "580px");
-      b.innerHTML = '<svg viewBox="0 0 80 120"><path d="M40 92 q4 12 -2 26" stroke="#13234A" stroke-width="2" fill="none"/><ellipse cx="40" cy="46" rx="34" ry="42" fill="' + cols[Math.floor(Math.random() * 5)] +
-        '" stroke="#13234A" stroke-width="3"/><path d="M34 88 h12 l-6 6z" fill="#13234A"/><text x="40" y="62" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="44" fill="#fff">' + ch + "</text></svg>";
-      b.onpointerdown = function () {
-        ac();
-        if (ch.toLowerCase() === "p") {
-          sound("p"); got++; var r = b.getBoundingClientRect(), sr = sky.getBoundingClientRect(), o = document.createElement("div");
-          o.className = "boom"; o.style.left = (r.left - sr.left) + "px"; o.style.top = (r.top - sr.top + 10) + "px"; sky.appendChild(o);
-          later(function () { o.remove(); }, 450); b.remove();
-          document.getElementById("cnt").textContent = "🎈 " + got + " / 8";
-          if (got === 8) { cheer(); showNext(); }
-        } else { sound(ch); b.classList.remove("wobble"); void b.offsetWidth; b.classList.add("wobble"); }
-      };
-      sky.appendChild(b); later(function () { b.remove(); }, dur * 1000);
-      later(one, 900 + Math.random() * 500);
-    }
-    one();
-  }
-
-  // 6. quick review of earlier sounds
-  function review() {
-    var rounds = [{ k: "sock", img: "../sock.webp", a: "s", opts: ["s", "t", "p"] }, { k: "apple", img: "../a/apple.webp", a: "a", opts: ["i", "a", "s"] },
-                  { k: "tent", img: "../t/tent.webp", a: "t", opts: ["p", "a", "t"] }, { k: "igloo", img: "../i/igloo.webp", a: "i", opts: ["i", "s", "t"] },
-                  { k: "pig", art: "pig", a: "p", opts: ["t", "p", "a"] }];
-    var r = 0;
-    frame("Remember these?", "Look at the picture. What sound does it start with? Tap the letter.", '<div class="pic" id="pic"></div><div class="choices" id="ch"></div><p class="count" id="cnt"></p>');
+  // 6. read to help Pip: blend the word, then give Pip the right thing
+  function read() {
+    var words = [{ w: "sip", pic: "pip_sip", say: "Pip wants to" }, { w: "tap", pic: "tap", say: "Pip needs water. Find the" }, { w: "pat", pic: "pip_pat", say: "Pip wants to" }];
+    var all = ["pip_sip", "tap", "pip_pat", "pip_sit"], cols = { p: "#E8456B", a: "#F39A1E", t: "#2E9E4F", s: "#1E5BB8", i: "#7B4CC9" }, n = 0;
+    frame("Read for Pip", "Pip has a note! Tap each letter, then slide the star to read the word. Then give Pip what the note says.",
+      '<div class="note-card"><span id="ask"></span><div class="tiles" id="tiles"></div></div><div class="slide" id="slide"><div class="lbl">slide to read ➜</div><div class="knob">⭐</div></div><div class="word" id="word"></div><div class="choices pics" id="ch"></div><p class="count" id="cnt"></p>');
     function show() {
-      var R = rounds[r]; document.getElementById("pic").innerHTML = R.art ? ART[R.art] : img(R.img);
-      document.getElementById("cnt").textContent = "Picture " + (r + 1) + " of " + rounds.length;
-      document.getElementById("ch").innerHTML = R.opts.map(function (o) { return '<button class="choice" data-o="' + o + '">' + o + "</button>"; }).join("");
-      later(function () { speak(R.k); }, 400);
-      Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (b) {
+      var W = words[n]; document.getElementById("word").textContent = ""; document.getElementById("ch").innerHTML = "";
+      document.getElementById("ask").textContent = W.say + " ...";
+      document.getElementById("cnt").textContent = "Note " + (n + 1) + " of " + words.length;
+      document.getElementById("tiles").innerHTML = W.w.split("").map(function (c) { return '<button class="tile" style="background:' + cols[c] + '">' + c + "</button>"; }).join("");
+      var tiles = document.querySelectorAll(".tile");
+      Array.prototype.forEach.call(tiles, function (b) { b.onclick = function () { ac(); sound(b.textContent); b.classList.add("lit"); }; });
+      var sl = document.getElementById("slide"), kn = sl.querySelector(".knob"), dragging = false, done = false, lastLit = -1; kn.style.left = "4px";
+      sl.onpointerdown = function (e) { ac(); dragging = true; sl.setPointerCapture(e.pointerId); };
+      sl.onpointerup = function () { dragging = false; if (!done) { kn.style.left = "4px"; lastLit = -1; } };
+      sl.onpointermove = function (e) {
+        if (!dragging || done) return;
+        var r = sl.getBoundingClientRect(), x = Math.max(4, Math.min(r.width - 50, e.clientX - r.left - 23)); kn.style.left = x + "px";
+        var frac = x / (r.width - 54), idx = Math.min(tiles.length - 1, Math.floor(frac * tiles.length));
+        if (idx > lastLit) { lastLit = idx; tiles[idx].classList.add("lit"); sound(W.w[idx]); }
+        if (frac > 0.96) { done = true; dragging = false; later(function () { speak(W.w + "! " + W.say + " " + W.w + "."); document.getElementById("word").textContent = W.w; choose(W); }, 350); }
+      };
+    }
+    function choose(W) {
+      var opts = ["pip_sip", "tap", "pip_pat"];
+      opts.sort(function () { return Math.random() - 0.5; });
+      var ch = document.getElementById("ch");
+      ch.innerHTML = opts.map(function (o) { return '<button class="pchoice" data-o="' + o + '">' + I(o) + "</button>"; }).join("");
+      Array.prototype.forEach.call(ch.querySelectorAll(".pchoice"), function (b) {
         b.onclick = function () {
-          ac(); sound(b.dataset.o);
-          if (b.dataset.o === R.a) { b.classList.add("ok"); later(function () { speak("Yes! " + R.k + "!"); }, 500); r++; later(function () { if (r < rounds.length) show(); else { cheer(); showNext(); } }, 1700); }
-          else { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); }
+          if (b.dataset.o === W.pic) { b.classList.add("ok"); cheer(); n++; later(function () { if (n < words.length) show(); else { speak("You read three words! You are a reader!"); showNext(); } }, 1500); }
+          else { shake(b); speak("Look again. The note says " + W.w + "."); }
         };
       });
     }
     show();
   }
 
-  // 7. first reading: blend sounds into words
-  function read() {
-    var words = [{ w: "tap", art: "tap" }, { w: "sip", art: "sip" }, { w: "pat", art: "pip" }, { w: "sat", art: "pip" }];
-    var cols = { p: "#E8456B", a: "#F39A1E", t: "#2E9E4F", s: "#1E5BB8", i: "#7B4CC9" }, n = 0;
-    frame("You can read!", "Now you know s, a, t, i and p. You can read words! Tap each letter and say its sound. Then slide the star to read the word.",
-      '<div class="tiles" id="tiles"></div><div class="slide" id="slide"><div class="lbl">slide to read ➜</div><div class="knob">⭐</div></div><div class="word" id="word"></div><div class="pic" id="pic" style="height:140px"></div><p class="count" id="cnt"></p>');
-    function show() {
-      var W = words[n]; document.getElementById("word").textContent = ""; document.getElementById("pic").innerHTML = "";
-      document.getElementById("cnt").textContent = "Word " + (n + 1) + " of " + words.length;
-      document.getElementById("tiles").innerHTML = W.w.split("").map(function (c) { return '<button class="tile" style="background:' + cols[c] + '">' + c + "</button>"; }).join("");
-      var tiles = document.querySelectorAll(".tile"), tapped = 0;
-      Array.prototype.forEach.call(tiles, function (b) { b.onclick = function () { ac(); sound(b.textContent); b.classList.add("lit"); tapped++; }; });
-      var sl = document.getElementById("slide"), kn = sl.querySelector(".knob"), dragging = false, done = false, lastLit = -1;
-      kn.style.left = "4px";
-      sl.onpointerdown = function (e) { ac(); dragging = true; sl.setPointerCapture(e.pointerId); };
-      sl.onpointermove = function (e) {
-        if (!dragging || done) return;
-        var r = sl.getBoundingClientRect(), x = Math.max(4, Math.min(r.width - 50, e.clientX - r.left - 23)); kn.style.left = x + "px";
-        var frac = x / (r.width - 54), idx = Math.min(tiles.length - 1, Math.floor(frac * tiles.length));
-        if (idx > lastLit) { lastLit = idx; tiles[idx].classList.add("lit"); sound(W.w[idx]); }
-        if (frac > 0.96) {
-          done = true; dragging = false;
-          later(function () { speak(W.w); document.getElementById("word").textContent = W.w; document.getElementById("pic").innerHTML = ART[W.art]; }, 350);
-          n++; later(function () { if (n < words.length) show(); else { cheer(); showNext(); } }, 2600);
-        }
-      };
-      sl.onpointerup = function () { dragging = false; if (!done) { kn.style.left = "4px"; lastLit = -1; } };
-    }
-    show();
+  // 7. real-world mission (off screen, with a grown-up)
+  function mission() {
+    var things = [["pot", "img/pot.webp"], ["pen", "img/pen.webp"], ["pillow", ""]];
+    frame("Pip's home mission", "Now put the phone down! With a grown-up, find these p things in your home. Tick each one when you find it.",
+      '<div class="mission">' + things.map(function (t, i) {
+        return '<button class="mitem" data-i="' + i + '"><span class="mpic">' + (t[1] ? '<img src="' + t[1] + '" alt="">' : "🛏️") + '</span><span class="mname">' + t[0] + '</span><span class="mtick">☐</span></button>';
+      }).join("") + '</div><p class="tip"><b>For parents:</b> say the word slowly, "p...ot", and let your child hear the p first. Find more: plate, paper, potato, phone.</p>');
+    var got = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".mitem"), function (b) {
+      b.onclick = function () { if (b.classList.contains("on")) return; ac(); b.classList.add("on"); b.querySelector(".mtick").textContent = "✅"; sound("p"); speak(things[+b.dataset.i][0]); got++; if (got === 3) { cheer(); showNext(); } };
+    });
+    later(function () { showNext("Do it later ➜"); }, 15000);
   }
 
-  // 8. reward
-  function reward() {
-    prog.done.p = 3; prog.history = prog.history || {}; save();
-    frame("Hooray! You did p!", "Well done! You found p things, drew P and p, popped p balloons, and read your first words! Pip's sticker is on your island map.",
-      art("pip", "sticker") + '<div class="stars">⭐⭐⭐</div><div class="links">' +
-      '<a href="../../../lkg/english/letter-p/">🖨️ Letter P worksheets</a><a href="../">📚 All phonics lessons</a><a href="#" id="tomap">🏝️ Back to the island map</a></div>');
-    cheer(); later(showNext, 100);
-    document.getElementById("next").textContent = "Play again ↻";
+  // 8. picnic photo album = reward + progress
+  function album() {
+    prog.done.p = 3; save();
+    frame("Pip's picnic album", "What a day! You packed the basket, crossed the river, blew out the candles, wrote Pip's sign and read three words. Pip's sticker is on your island!",
+      '<div class="album">' + ["pip_popcorn", "pip_jump", "pip_sip", "pip_pat"].map(function (n, i) { return '<div class="photo" style="--r:' + [-6, 4, -3, 6][i] + 'deg">' + I(n) + "</div>"; }).join("") +
+      '</div><div class="stars">⭐⭐⭐</div><div class="links"><a href="../../../lkg/english/letter-p/">🖨️ Letter P worksheets</a><a href="#" id="tomap">🏝️ Island map (next: n)</a></div>');
+    cheer(); confetti(); showNext("Play again ↻");
     document.getElementById("next").onclick = function () { step = 0; run(); };
     document.getElementById("tomap").onclick = function (e) { e.preventDefault(); map(); };
+  }
+
+  function confetti() {
+    var cols = ["#E8456B", "#F39A1E", "#2E9E4F", "#1E5BB8", "#7B4CC9", "#FFC93C"];
+    for (var i = 0; i < 40; i++) {
+      var d = document.createElement("div"); d.className = "conf";
+      d.style.left = Math.random() * 100 + "vw"; d.style.background = cols[i % 6];
+      d.style.animationDelay = Math.random() * 0.6 + "s"; d.style.animationDuration = 1.8 + Math.random() * 1.4 + "s";
+      document.body.appendChild(d); (function (e) { setTimeout(function () { e.remove(); }, 3600); })(d);
+    }
   }
 
   /* ---------------- parents panel ---------------- */
@@ -343,7 +356,7 @@
       "<p><b>How to say it:</b> close your lips, then let a small puff of air out: <b>p</b>. No voice. Not \"puh\", not \"pee\" (that is the letter name).</p>" +
       "<p><b>Tissue test:</b> hold a tissue in front of the mouth. It moves when p is right.</p>" +
       "<p><b>At home (10 minutes):</b> find p things (pen, pot, plate, pillow), pop popcorn together and say p, p, p, play \"I spy something that starts with p\".</p>" +
-      "<p><b>First reading:</b> with s, a, t, i, p your child can read sat, pat, tap, tip, pit, sip. Say the sounds slowly, then faster until it becomes the word.</p>" +
+      "<p><b>Candle game:</b> the phone listens for the puff of air only on that screen. Nothing is recorded or sent. No microphone? Use the puff button.</p><p><b>First reading:</b> with s, a, t, i, p your child can read sat, pat, tap, tip, pit, sip. Say the sounds slowly, then faster until it becomes the word.</p>" +
       '<p class="note">Progress is saved only on this phone. No sign-up. Sample voice: Vidya Teacher\'s recorded voice is coming soon.</p>' +
       '<button class="big-btn" id="cl">Close</button></div>';
     document.body.appendChild(p);
@@ -355,19 +368,19 @@
     clear();
     var isl = [{ c: "s", x: 70, y: 330, col: "#1E5BB8" }, { c: "a", x: 190, y: 250, col: "#F39A1E" }, { c: "t", x: 90, y: 160, col: "#2E9E4F" },
                { c: "i", x: 220, y: 90, col: "#7B4CC9" }, { c: "p", x: 330, y: 190, col: "#E8456B", isNew: 1 }, { c: "n", x: 320, y: 320, col: "#9AA6B8", soon: 1 }];
-    var svg = '<svg viewBox="0 0 400 400"><rect width="400" height="400" rx="26" fill="#7FD3E8"/>' +
+    var svg = '<svg viewBox="0 0 400 400"><defs><radialGradient id="sea" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#9BE3F2"/><stop offset="1" stop-color="#4FB6D6"/></radialGradient></defs><rect width="400" height="400" rx="26" fill="url(#sea)"/>' +
       '<path d="M20 60 q20 -8 40 0 M300 40 q20 -8 40 0 M40 240 q20 -8 40 0 M250 360 q20 -8 40 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>' +
       '<path d="M70 330 Q130 300 190 250 Q140 200 90 160 Q150 110 220 90 Q300 120 330 190 Q340 260 320 320" stroke="#FFF3C4" stroke-width="9" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/>';
     isl.forEach(function (I) {
       var st = prog.done[I.c] || 0;
-      svg += '<g class="isle" data-c="' + I.c + '"><ellipse cx="' + I.x + '" cy="' + (I.y + 18) + '" rx="48" ry="20" fill="#F7D98B"/><ellipse cx="' + I.x + '" cy="' + (I.y + 8) + '" rx="40" ry="22" fill="#8CCB60"/>' +
+      svg += '<g class="isle" data-c="' + I.c + '"><ellipse cx="' + I.x + '" cy="' + (I.y + 22) + '" rx="54" ry="22" fill="#fff" opacity=".35"/><ellipse cx="' + I.x + '" cy="' + (I.y + 18) + '" rx="48" ry="20" fill="#F7D98B"/>' + (I.soon ? "" : '<path d="M' + (I.x + 30) + ' ' + (I.y + 10) + ' q2 -24 -4 -34" stroke="#8B5A2B" stroke-width="4" fill="none"/><path d="M' + (I.x + 26) + ' ' + (I.y - 24) + ' q-16 -6 -22 6 q12 -4 22 -6 q2 -16 16 -14 q-14 4 -16 14 q16 -2 20 10 q-12 -10 -20 -10z" fill="#3FAE5A"/>') + '<ellipse cx="' + I.x + '" cy="' + (I.y + 8) + '" rx="40" ry="22" fill="#8CCB60"/>' +
         '<circle cx="' + I.x + '" cy="' + (I.y - 10) + '" r="28" fill="' + I.col + '" stroke="#13234A" stroke-width="4"/>' +
         '<text x="' + I.x + '" y="' + (I.y + 3) + '" text-anchor="middle" font-size="36" fill="#fff">' + I.c + "</text>" +
         '<text x="' + I.x + '" y="' + (I.y + 52) + '" text-anchor="middle" font-size="17" fill="#13234A">' + (I.soon ? "soon" : st ? "⭐".repeat(Math.min(3, st)) : I.isNew ? "NEW!" : "") + "</text></g>";
     });
-    svg += '<g class="bob"><text x="345" y="140" font-size="34">🐧</text></g></svg>';
+    svg += '<image href="img/pip_wave.webp" x="345" y="110" width="52" height="64" class="bob"/></svg>';
     app.innerHTML = '<div class="top"><a class="btn-round" href="../" aria-label="Back" style="display:flex;align-items:center;justify-content:center;text-decoration:none">⬅</a><div class="dots"></div><button class="btn-round" id="par" aria-label="For parents">👪</button></div>' +
-      "<h1>Sunny's Sound Island</h1><p class=\"say\">Tap an island to play. Pip the Penguin is waiting on island <b>p</b>!</p>" +
+      "<h1>Sunny's Sound Island</h1><p class=\"say\">Tap an island to play. Pip the Penguin is having a picnic on island <b>p</b>!</p>" +
       '<div class="map">' + svg + '</div><p class="legend">Each island = one sound. Finish it to win ⭐⭐⭐</p>' +
       '<p class="note">Sample version for VidyaPlay review. Sample voice.</p>';
     document.getElementById("par").onclick = parents;
