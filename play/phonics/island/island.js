@@ -52,7 +52,7 @@
     if (done) { var fired = false; u.onend = function () { if (!fired) { fired = true; done(); } }; setTimeout(function () { if (!fired) { fired = true; done(); } }, 7000); }
     speechSynthesis.speak(u);
   }
-  var VO = ["b1", "b_full", "b_no", "b_pear", "b_peas", "b_pizza", "b_popcorn", "w1", "w2"], cur = null;
+  var VO = ["b1", "b_full", "b_no", "b_pear", "b_peas", "b_pizza", "b_popcorn", "c1", "c_done", "c_more", "c_nomic", "r1", "r_done", "r_no", "s1", "s2", "s3", "w1", "w2"], cur = null;
   function say(id, text, done) {
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
@@ -222,6 +222,7 @@
       var f = document.getElementById("fl" + out), sm = document.getElementById("sm" + out);
       if (!f) return; f.style.opacity = 0; sm.style.opacity = 1; sound("p"); out++;
       document.getElementById("cnt").textContent = out < 3 ? "🕯️ " + (3 - out) + " left. Say p again!" : "🎉 All out! Happy birthday, Pip!";
+      if (out < 3) later(function () { say("c_more", "Say p again!"); }, 500);
       if (out === 3) { stopMic(); cheer(); confetti(); later(function () { say("c_done", "Happy birthday, Pip! What a strong p puff!"); }, 400); showNext(); }
     }
     var tapb = document.getElementById("tapbtn");
