@@ -163,3 +163,13 @@ h1, h2 { color: var(--navy); text-shadow: 0 2px 0 #fff; }
 .album { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 360px; }
 .photo { background: #fff; padding: 10px 10px 26px; box-shadow: 0 6px 14px rgba(19,35,74,.18); transform: rotate(var(--r)); border-radius: 6px; }
 .photo img { width: 100%; height: 130px; object-fit: contain; background: #EAF6FF; border-radius: 4px; }
+/* popcorn pairs */
+.pairbox { position: relative; width: 100%; max-width: 420px; height: 170px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: #fff; border-radius: 26px; box-shadow: 0 6px 16px rgba(19,35,74,.12); }
+.kern { position: relative; flex: 0 0 auto; width: 110px; height: 110px; border-radius: 50%; color: #fff; font: 800 64px/110px "Baloo 2"; text-align: center; box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 5px 0 rgba(19,35,74,.2); cursor: grab; touch-action: none; transition: width .4s, transform .3s; user-select: none; z-index: 2; }
+.kern.lit { box-shadow: 0 0 0 6px #FFC93C, inset 0 -8px 0 rgba(0,0,0,.15); }
+.kern.big { width: 170px; border-radius: 55px; background: #F39A1E !important; animation: bounce .6s; }
+.arrowhint { font: 800 18px "Baloo 2"; color: #9aa6b8; animation: pulse 1.2s infinite; }
+.pairbox.merged .arrowhint { display: none; }
+.bowl { position: relative; width: 130px; margin-top: 14px; } .bowl img { width: 100%; }
+#bowlin { position: absolute; top: -26px; left: 0; right: 0; display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.bk { background: #FFF3C4; border: 2px solid var(--navy); border-radius: 12px; padding: 0 8px; font: 800 18px "Baloo 2"; animation: bounce .6s; }

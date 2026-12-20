@@ -115,7 +115,7 @@
   var SHAPES = {"P": {"w": 0.56, "s": [[[0.0, 1.0], [0.0, 0.917], [0.0, 0.833], [0.0, 0.75], [0.0, 0.667], [0.0, 0.583], [0.0, 0.5], [0.0, 0.417], [0.0, 0.333], [0.0, 0.25], [0.0, 0.167], [0.0, 0.083], [0.0, 0.0], [0.0, 0.0]], [[0.0, 1.0], [0.025, 1.0], [0.05, 1.0], [0.075, 1.0], [0.1, 1.0], [0.125, 1.0], [0.15, 1.0], [0.175, 1.0], [0.2, 1.0], [0.225, 1.0], [0.25, 1.0], [0.275, 1.0], [0.3, 1.0], [0.326, 0.999], [0.377, 0.988], [0.425, 0.967], [0.467, 0.936], [0.502, 0.897], [0.528, 0.852], [0.545, 0.802], [0.55, 0.75], [0.545, 0.698], [0.528, 0.648], [0.502, 0.603], [0.467, 0.564], [0.425, 0.533], [0.377, 0.512], [0.326, 0.501], [0.3, 0.5], [0.275, 0.5], [0.25, 0.5], [0.225, 0.5], [0.2, 0.5], [0.175, 0.5], [0.15, 0.5], [0.125, 0.5], [0.1, 0.5], [0.075, 0.5], [0.05, 0.5], [0.025, 0.5], [0.0, 0.5], [0.0, 0.5]]]}, "p": {"w": 0.48, "s": [[[0.0, 0.5], [0.0, 0.417], [0.0, 0.333], [0.0, 0.25], [0.0, 0.167], [0.0, 0.083], [0.0, 0.0], [0.0, -0.083], [0.0, -0.167], [0.0, -0.25], [0.0, -0.333], [0.0, -0.417], [0.0, -0.5], [0.0, -0.5]], [[0.014, 0.336], [0.036, 0.382], [0.067, 0.424], [0.106, 0.457], [0.15, 0.482], [0.198, 0.496], [0.248, 0.5], [0.298, 0.493], [0.345, 0.475], [0.388, 0.447], [0.424, 0.411], [0.452, 0.367], [0.471, 0.319], [0.479, 0.267], [0.478, 0.215], [0.466, 0.164], [0.444, 0.118], [0.413, 0.076], [0.374, 0.043], [0.33, 0.018], [0.282, 0.004], [0.232, 0.0], [0.182, 0.007], [0.135, 0.025], [0.092, 0.053], [0.056, 0.089], [0.028, 0.133], [0.009, 0.181], [0.001, 0.233], [0.002, 0.285], [0.014, 0.336], [0.014, 0.336]]]}};
 
   /* ---------------- lesson p: Pip's Picnic Day (one story, the child helps Pip) ---------------- */
-  var STEPS = ["wake", "basket", "river", "candles", "sign", "read", "mission", "album"];
+  var STEPS = ["wake", "basket", "river", "candles", "sign", "pairs", "read", "mission", "album"];
   var step = 0, timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function clear() { timers.forEach(clearTimeout); timers = []; if (window.speechSynthesis) speechSynthesis.cancel(); stopMic(); }
@@ -133,7 +133,7 @@
     say(vid, sayText);
   }
   function showNext(label) { var n = document.getElementById("next"); if (n) { if (label) n.textContent = label; n.classList.add("show"); } }
-  function run() { clear(); window.scrollTo(0, 0); ({ wake: wake, basket: basket, river: river, candles: candles, sign: sign, read: read, mission: mission, album: album })[STEPS[step]](); }
+  function run() { clear(); window.scrollTo(0, 0); ({ wake: wake, basket: basket, river: river, candles: candles, sign: sign, pairs: pairs, read: read, mission: mission, album: album })[STEPS[step]](); }
   function shake(el) { el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble"); }
 
   // 1. Pip wakes up hungry
@@ -284,6 +284,41 @@
       else later(function () { document.querySelector(".say").textContent = "Pip's sign says P p! Now everyone knows it's Pip's picnic."; say("s3", "Pip's sign is ready!"); showNext(); }, 1000);
     }
     setup();
+  }
+
+
+  // 6a. Popcorn Pairs: blend two sounds (pa, pi, ta, sa) before 3-letter words
+  function pairs() {
+    var list = [["p", "a"], ["p", "i"], ["t", "a"], ["s", "a"]], n = 0, cols = { p: "#E8456B", a: "#F39A1E", t: "#2E9E4F", s: "#1E5BB8", i: "#7B4CC9" };
+    frame("Popcorn Pairs", "Pip's popcorn has letters! Tap each one and say its sound. Then push them together to make a new sound!",
+      '<div class="pairbox" id="pb"><div class="kern" id="k1"></div><div class="arrowhint">⟵ push</div><div class="kern" id="k2"></div></div><div class="bowl" id="bowl"><span id="bowlin"></span>' + I("popcorn") + '</div><p class="count" id="cnt"></p>', "pp1");
+    var pb = document.getElementById("pb"), k1 = document.getElementById("k1"), k2 = document.getElementById("k2");
+    function show() {
+      var P = list[n]; document.getElementById("cnt").textContent = "Pair " + (n + 1) + " of " + list.length;
+      [k1, k2].forEach(function (k, j) { k.textContent = P[j]; k.style.background = cols[P[j]]; k.className = "kern"; k.style.transform = ""; k.style.left = ""; });
+      pb.classList.remove("merged"); k2.style.left = "";
+    }
+    k1.onclick = function () { ac(); sound(list[n][0]); k1.classList.add("lit"); };
+    var drag = false, startX = 0, base = 0, done = false;
+    k2.onpointerdown = function (e) { ac(); drag = true; done = false; startX = e.clientX; k2.setPointerCapture(e.pointerId); sound(list[n][1]); k2.classList.add("lit"); };
+    k2.onpointermove = function (e) {
+      if (!drag || done) return;
+      var dx = Math.min(0, e.clientX - startX), gap = k2.offsetLeft - (k1.offsetLeft + k1.offsetWidth);
+      k2.style.transform = "translateX(" + Math.max(dx, -gap) + "px)";
+      if (-dx >= gap - 6) { done = true; drag = false; merge(); }
+    };
+    k2.onpointerup = function () { drag = false; if (!done) k2.style.transform = ""; };
+    function merge() {
+      var P = list[n], w = P.join("");
+      pb.classList.add("merged"); k1.textContent = w; k1.classList.add("big"); k2.style.opacity = 0;
+      say("bl_" + w, w);
+      later(function () {
+        var m = document.createElement("span"); m.className = "bk"; m.textContent = w; document.getElementById("bowlin").appendChild(m); sound("p");
+        n++;
+        if (n < list.length) { k2.style.opacity = 1; show(); } else { cheer(); later(function () { say("pp_done", "Wow! You blended sounds! Now let's read words."); }, 600); showNext(); }
+      }, 1700);
+    }
+    show();
   }
 
   // 6. read to help Pip: blend the word, then give Pip the right thing
