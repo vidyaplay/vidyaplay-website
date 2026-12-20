@@ -52,6 +52,16 @@
     if (done) { var fired = false; u.onend = function () { if (!fired) { fired = true; done(); } }; setTimeout(function () { if (!fired) { fired = true; done(); } }, 7000); }
     speechSynthesis.speak(u);
   }
+  var VO = ["b1", "b_full", "b_no", "b_pear", "b_peas", "b_pizza", "b_popcorn", "w1", "w2"], cur = null;
+  function say(id, text, done) {
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
+    if (VO.indexOf(id) < 0) { speak(text, done); return; }
+    var a = new Audio("audio/" + id + ".mp3"); cur = a;
+    var fired = false; function fin() { if (!fired) { fired = true; if (done) done(); } }
+    a.onended = fin; a.onerror = function () { speak(text, done); };
+    a.play().catch(function () { speak(text, done); });
+  }
   function cheer() { clip(CLIPS[Math.random() < 0.5 ? "great" : "hooray"]).play().catch(function () {}); }
 
   /* ---------------- pictures (drawn here, flat outline style) ---------------- */
@@ -111,16 +121,16 @@
   function clear() { timers.forEach(clearTimeout); timers = []; if (window.speechSynthesis) speechSynthesis.cancel(); stopMic(); }
   function I(n) { return '<img src="img/' + n + '.webp" alt="" draggable="false">'; }
 
-  function frame(title, sayText, body) {
+  function frame(title, sayText, body, vid) {
     var dots = STEPS.map(function (s, i) { return '<i class="' + (i < step ? "done" : i === step ? "on" : "") + '"></i>'; }).join("");
     app.innerHTML = '<div class="top"><button class="btn-round" id="home" aria-label="Map">🏝️</button><div class="dots">' + dots +
       '</div><button class="btn-round" id="again" aria-label="Hear again">🔊</button><button class="btn-round" id="par" aria-label="For parents">👪</button></div>' +
       "<h2>" + title + '</h2><p class="say">' + sayText + '</p><div class="stage" id="stage">' + body + '</div><button class="next" id="next">Next ➜</button>';
     document.getElementById("home").onclick = map;
-    document.getElementById("again").onclick = function () { speak(sayText); };
+    document.getElementById("again").onclick = function () { say(vid, sayText); };
     document.getElementById("par").onclick = parents;
     document.getElementById("next").onclick = function () { step++; run(); };
-    speak(sayText);
+    say(vid, sayText);
   }
   function showNext(label) { var n = document.getElementById("next"); if (n) { if (label) n.textContent = label; n.classList.add("show"); } }
   function run() { clear(); window.scrollTo(0, 0); ({ wake: wake, basket: basket, river: river, candles: candles, sign: sign, read: read, mission: mission, album: album })[STEPS[step]](); }
@@ -129,8 +139,8 @@
   // 1. Pip wakes up hungry
   function wake() {
     frame("Pip's Picnic Day", "Good morning! This is Pip the Penguin. Pip starts with p. p, p, Pip! Pip is hungry. Let's go on a picnic! But Pip only eats food that starts with p. Will you help Pip?",
-      '<div class="bubble">I\'m hungry!<br>Picnic time! 🧺</div><div class="hero bob">' + I("pip_wave") + '</div><button class="big-btn orange" id="hi">🔊 Say p with Pip</button>');
-    document.getElementById("hi").onclick = function () { ac(); sound("p"); later(function () { sound("p"); }, 500); later(function () { speak("Pip!"); }, 1000); showNext("Yes! Let's go ➜"); };
+      '<div class="bubble">I\'m hungry!<br>Picnic time! 🧺</div><div class="hero bob">' + I("pip_wave") + '</div><button class="big-btn orange" id="hi">🔊 Say p with Pip</button>', "w1");
+    document.getElementById("hi").onclick = function () { ac(); say("w2", "p, p, Pip!"); showNext("Yes! Let's go ➜"); };
     later(function () { showNext("Yes! Let's go ➜"); }, 9000);
   }
 
@@ -144,7 +154,7 @@
       '<path d="M14 54 h192 v14 h-192z" fill="#E8456B" stroke="#13234A" stroke-width="5"/><g fill="#fff"><rect x="30" y="56" width="14" height="10"/><rect x="72" y="56" width="14" height="10"/><rect x="114" y="56" width="14" height="10"/><rect x="156" y="56" width="14" height="10"/></g></svg>';
     var html = '<div class="foodgrid">' + food.map(function (f, i) { return '<div class="food" data-i="' + i + '">' + (f.src ? '<img src="' + f.src + '" alt="">' : I(f.k)) + "</div>"; }).join("") +
       '</div><div class="basket" id="bk">' + basketSvg + '<div class="inbk" id="inbk"></div></div><p class="count" id="cnt">🧺 0 / 4</p>';
-    frame("Pack Pip's basket", "Tap the food that starts with p. It will jump into Pip's basket! Remember: only p food!", html);
+    frame("Pack Pip's basket", "Tap the food that starts with p. It will jump into Pip's basket!", html, "b1");
     var got = 0;
     Array.prototype.forEach.call(document.querySelectorAll(".food"), function (el) {
       el.onclick = function () {
@@ -153,11 +163,11 @@
           var a = el.getBoundingClientRect(), b = document.getElementById("bk").getBoundingClientRect();
           el.style.transition = "transform .7s cubic-bezier(.5,-0.4,.6,1), opacity .7s"; el.style.zIndex = 5;
           el.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + 20 - a.top - a.height / 2) + "px) scale(.5)";
-          el.classList.add("gone"); sound("p"); later(function () { speak(f.k + "! p, " + f.k + "!"); }, 300);
+          el.classList.add("gone"); say("b_" + f.k, f.k + "! p, " + f.k + "!");
           later(function () { el.style.opacity = 0; var m = document.createElement("span"); m.innerHTML = I(f.k); document.getElementById("inbk").appendChild(m); }, 700);
           got++; document.getElementById("cnt").textContent = "🧺 " + got + " / 4";
-          if (got === 4) later(function () { cheer(); speak("The basket is full! Yummy!"); showNext(); }, 1500);
-        } else { shake(el); speak("No! " + f.k + " starts with " + f.w + ". Pip wants p food!"); }
+          if (got === 4) later(function () { say("b_full", "The basket is full. Yummy!"); showNext(); }, 2600);
+        } else { shake(el); say("b_no", "Oh no! That doesn't start with p. Try again!"); }
       };
     });
   }
@@ -166,7 +176,7 @@
   function river() {
     var rows = [["p", "s"], ["a", "p"], ["p", "t"], ["i", "P"], ["p", "s"]], r = 0;
     frame("Cross the river", "Oh no, a river! Pip can only hop on the p stones. Tap the p stone to help Pip hop across!",
-      '<div class="river" id="rv"><div class="bank top">🌳 Picnic park 🌼</div><div id="rows"></div><div class="bank">start</div><div class="hopper" id="hp">' + I("pip_jump") + "</div></div>");
+      '<div class="river" id="rv"><div class="bank top">🌳 Picnic park 🌼</div><div id="rows"></div><div class="bank">start</div><div class="hopper" id="hp">' + I("pip_jump") + "</div></div>", "r1");
     var box = document.getElementById("rows");
     box.innerHTML = rows.map(function (row, i) {
       return '<div class="srow" data-r="' + i + '">' + row.map(function (c, j) { return '<button class="stone" data-r="' + i + '" data-c="' + c + '">' + c + "</button>"; }).join("") + "</div>";
@@ -183,15 +193,15 @@
         ac(); if (+b.dataset.r !== r) return;
         if (b.dataset.c.toLowerCase() === "p") {
           sound("p"); b.classList.add("ok"); place(b); r++;
-          if (r === rows.length) later(function () { hp.style.top = "4px"; cheer(); speak("Hooray! Pip crossed the river!"); showNext(); }, 700);
-        } else { sound(b.dataset.c); shake(b); speak("That's " + b.dataset.c + ". Find p!"); }
+          if (r === rows.length) later(function () { hp.style.top = "4px"; say("r_done", "Hooray! Pip crossed the river!"); showNext(); }, 700);
+        } else { sound(b.dataset.c); shake(b); later(function () { say("r_no", "Not that one. Find p!"); }, 400); }
       };
     });
   }
 
   // 4. WOW: blow out the candles with a p puff (microphone), tap as a fallback
   var mic = null;
-  function stopMic() { if (mic) { try { mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.on = false; mic = null; } }
+  function stopMic() { if (cur) { try { cur.pause(); } catch (e) {} cur = null; } if (mic) { try { mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.on = false; mic = null; } }
   function candles() {
     var cake = '<svg viewBox="0 0 240 230" id="cake"><ellipse cx="120" cy="212" rx="100" ry="12" fill="#000" opacity=".08"/>' +
       '<path d="M30 130 h180 v60 q0 20 -20 20 h-140 q-20 0 -20 -20z" fill="#FFB3C7" stroke="#13234A" stroke-width="5"/>' +
@@ -205,14 +215,14 @@
       }).join("") + "</svg>";
     frame("Blow out the candles!", "It's Pip's birthday picnic! Say p, p, p into the phone. Your p puff will blow out the candles!",
       '<div class="cakebox">' + cake + '</div><button class="big-btn orange" id="micbtn">🎤 Start: say p!</button><button class="big-btn" id="tapbtn" style="display:none">💨 Tap to puff</button><p class="count" id="cnt">🕯️ 3 candles</p>' +
-      '<p class="tip"><b>For parents:</b> the phone listens only on this screen, nothing is recorded or sent. No microphone? Use the puff button.</p>');
+      '<p class="tip"><b>For parents:</b> the phone listens only on this screen, nothing is recorded or sent. No microphone? Use the puff button.</p>', "c1");
     var out = 0;
     function blow() {
       if (out >= 3) return;
       var f = document.getElementById("fl" + out), sm = document.getElementById("sm" + out);
       if (!f) return; f.style.opacity = 0; sm.style.opacity = 1; sound("p"); out++;
       document.getElementById("cnt").textContent = out < 3 ? "🕯️ " + (3 - out) + " left. Say p again!" : "🎉 All out! Happy birthday, Pip!";
-      if (out === 3) { stopMic(); cheer(); confetti(); later(function () { speak("Happy birthday, Pip! What a strong p puff!"); }, 400); showNext(); }
+      if (out === 3) { stopMic(); cheer(); confetti(); later(function () { say("c_done", "Happy birthday, Pip! What a strong p puff!"); }, 400); showNext(); }
     }
     var tapb = document.getElementById("tapbtn");
     tapb.onclick = function () { ac(); blow(); };
@@ -234,7 +244,7 @@
           else noise = noise * 0.995 + rms * 0.005;
           requestAnimationFrame(listen);
         })();
-      }).catch(function () { btn.style.display = "none"; tapb.style.display = ""; speak("That's OK! Tap the puff button and say p."); });
+      }).catch(function () { btn.style.display = "none"; tapb.style.display = ""; say("c_nomic", "That's OK! Tap the puff button and say p with me."); });
     };
   }
 
@@ -242,7 +252,7 @@
   var SHAPES_LINE;
   function sign() {
     frame("Write Pip's sign", "Let's make a sign for Pip's picnic. Put your finger on the green dot and follow the dots. First big P!",
-      '<div class="signpost"><div class="tracewrap sand"><canvas id="cv" width="600" height="600"></canvas></div><div class="post"></div></div>');
+      '<div class="signpost"><div class="tracewrap sand"><canvas id="cv" width="600" height="600"></canvas></div><div class="post"></div></div>', "s1");
     var cv = document.getElementById("cv"), g = cv.getContext("2d"), order = ["P", "p"], li = 0, strokes, si, pi, U, ox, base, drawing = false;
     function setup() {
       var sh = SHAPES[order[li]]; U = order[li] === "P" ? 380 : 360; ox = 300 - sh.w * U / 2; base = order[li] === "P" ? 490 : 400;
@@ -269,8 +279,8 @@
     window.addEventListener("pointerup", function () { drawing = false; });
     function done() {
       sound("p"); cheer();
-      if (li === 0) { li = 1; later(function () { document.querySelector(".say").textContent = "Lovely! Now small p."; speak("Lovely! Now small p. Start at the green dot."); setup(); }, 1200); }
-      else later(function () { document.querySelector(".say").textContent = "Pip's sign says P p! Now everyone knows it's Pip's picnic."; speak("Pip's sign is ready!"); showNext(); }, 1000);
+      if (li === 0) { li = 1; later(function () { document.querySelector(".say").textContent = "Lovely! Now small p."; say("s2", "Lovely! Now small p. Start at the green dot."); setup(); }, 1200); }
+      else later(function () { document.querySelector(".say").textContent = "Pip's sign says P p! Now everyone knows it's Pip's picnic."; say("s3", "Pip's sign is ready!"); showNext(); }, 1000);
     }
     setup();
   }
@@ -280,7 +290,7 @@
     var words = [{ w: "sip", pic: "pip_sip", say: "Pip wants to" }, { w: "tap", pic: "tap", say: "Pip needs water. Find the" }, { w: "pat", pic: "pip_pat", say: "Pip wants to" }];
     var all = ["pip_sip", "tap", "pip_pat", "pip_sit"], cols = { p: "#E8456B", a: "#F39A1E", t: "#2E9E4F", s: "#1E5BB8", i: "#7B4CC9" }, n = 0;
     frame("Read for Pip", "Pip has a note! Tap each letter, then slide the star to read the word. Then give Pip what the note says.",
-      '<div class="note-card"><span id="ask"></span><div class="tiles" id="tiles"></div></div><div class="slide" id="slide"><div class="lbl">slide to read ➜</div><div class="knob">⭐</div></div><div class="word" id="word"></div><div class="choices pics" id="ch"></div><p class="count" id="cnt"></p>');
+      '<div class="note-card"><span id="ask"></span><div class="tiles" id="tiles"></div></div><div class="slide" id="slide"><div class="lbl">slide to read ➜</div><div class="knob">⭐</div></div><div class="word" id="word"></div><div class="choices pics" id="ch"></div><p class="count" id="cnt"></p>', "d1");
     function show() {
       var W = words[n]; document.getElementById("word").textContent = ""; document.getElementById("ch").innerHTML = "";
       document.getElementById("ask").textContent = W.say + " ...";
@@ -296,7 +306,7 @@
         var r = sl.getBoundingClientRect(), x = Math.max(4, Math.min(r.width - 50, e.clientX - r.left - 23)); kn.style.left = x + "px";
         var frac = x / (r.width - 54), idx = Math.min(tiles.length - 1, Math.floor(frac * tiles.length));
         if (idx > lastLit) { lastLit = idx; tiles[idx].classList.add("lit"); sound(W.w[idx]); }
-        if (frac > 0.96) { done = true; dragging = false; later(function () { speak(W.w + "! " + W.say + " " + W.w + "."); document.getElementById("word").textContent = W.w; choose(W); }, 350); }
+        if (frac > 0.96) { done = true; dragging = false; later(function () { say("d_" + W.w, W.w + "! " + W.say + " " + W.w + "."); document.getElementById("word").textContent = W.w; choose(W); }, 350); }
       };
     }
     function choose(W) {
@@ -306,8 +316,8 @@
       ch.innerHTML = opts.map(function (o) { return '<button class="pchoice" data-o="' + o + '">' + I(o) + "</button>"; }).join("");
       Array.prototype.forEach.call(ch.querySelectorAll(".pchoice"), function (b) {
         b.onclick = function () {
-          if (b.dataset.o === W.pic) { b.classList.add("ok"); cheer(); n++; later(function () { if (n < words.length) show(); else { speak("You read three words! You are a reader!"); showNext(); } }, 1500); }
-          else { shake(b); speak("Look again. The note says " + W.w + "."); }
+          if (b.dataset.o === W.pic) { b.classList.add("ok"); cheer(); n++; later(function () { if (n < words.length) show(); else { say("d_done", "You read three words! You are a reader!"); showNext(); } }, 1500); }
+          else { shake(b); say("d_no", "Look again. Read the note!"); }
         };
       });
     }
@@ -320,10 +330,10 @@
     frame("Pip's home mission", "Now put the phone down! With a grown-up, find these p things in your home. Tick each one when you find it.",
       '<div class="mission">' + things.map(function (t, i) {
         return '<button class="mitem" data-i="' + i + '"><span class="mpic">' + (t[1] ? '<img src="' + t[1] + '" alt="">' : "🛏️") + '</span><span class="mname">' + t[0] + '</span><span class="mtick">☐</span></button>';
-      }).join("") + '</div><p class="tip"><b>For parents:</b> say the word slowly, "p...ot", and let your child hear the p first. Find more: plate, paper, potato, phone.</p>');
+      }).join("") + '</div><p class="tip"><b>For parents:</b> say the word slowly, "p...ot", and let your child hear the p first. Find more: plate, paper, potato, phone.</p>', "m1");
     var got = 0;
     Array.prototype.forEach.call(document.querySelectorAll(".mitem"), function (b) {
-      b.onclick = function () { if (b.classList.contains("on")) return; ac(); b.classList.add("on"); b.querySelector(".mtick").textContent = "✅"; sound("p"); speak(things[+b.dataset.i][0]); got++; if (got === 3) { cheer(); showNext(); } };
+      b.onclick = function () { if (b.classList.contains("on")) return; ac(); b.classList.add("on"); b.querySelector(".mtick").textContent = "✅"; say("m_" + things[+b.dataset.i][0], "p, " + things[+b.dataset.i][0] + "!"); got++; if (got === 3) { cheer(); showNext(); } };
     });
     later(function () { showNext("Do it later ➜"); }, 15000);
   }
@@ -333,7 +343,7 @@
     prog.done.p = 3; save();
     frame("Pip's picnic album", "What a day! You packed the basket, crossed the river, blew out the candles, wrote Pip's sign and read three words. Pip's sticker is on your island!",
       '<div class="album">' + ["pip_popcorn", "pip_jump", "pip_sip", "pip_pat"].map(function (n, i) { return '<div class="photo" style="--r:' + [-6, 4, -3, 6][i] + 'deg">' + I(n) + "</div>"; }).join("") +
-      '</div><div class="stars">⭐⭐⭐</div><div class="links"><a href="../../../lkg/english/letter-p/">🖨️ Letter P worksheets</a><a href="#" id="tomap">🏝️ Island map (next: n)</a></div>');
+      '</div><div class="stars">⭐⭐⭐</div><div class="links"><a href="../../../lkg/english/letter-p/">🖨️ Letter P worksheets</a><a href="#" id="tomap">🏝️ Island map (next: n)</a></div>', "a1");
     cheer(); confetti(); showNext("Play again ↻");
     document.getElementById("next").onclick = function () { step = 0; run(); };
     document.getElementById("tomap").onclick = function (e) { e.preventDefault(); map(); };
