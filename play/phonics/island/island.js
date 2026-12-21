@@ -14,8 +14,13 @@
   function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
   var CLIPS = { s: "../audio/sss.mp3", a: "../a/audio/a_sound.mp3", t: "../t/audio/t_sound.mp3", i: "../i/audio/i_sound.mp3",
                 great: "../audio/great.mp3", hooray: "../audio/hooray.mp3" };
-  var cache = {};
+  var cache = {}, snd = null, quietUntil = 0;
   function clip(src) { if (!cache[src]) { cache[src] = new Audio(src); cache[src].preload = "auto"; } var a = cache[src]; try { a.currentTime = 0; } catch (e) {} return a; }
+  function hush(a) { if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} } }
+  // ONE sound at a time (her test 21 Dec): any new voice or letter sound stops the one before
+  function stopAll() { if (window.speechSynthesis) speechSynthesis.cancel(); if (cur) { hush(cur); cur.onended = null; cur = null; } hush(snd); snd = null; }
+  function playing(a) { return a && !a.paused && !a.ended; }
+  function busy() { return playing(cur) || playing(snd) || Date.now() < quietUntil; }
   function pSynth() {            // stand-in for her recorded "p": a short puff of air
     var c = ac(); if (!c) return;
     var n = c.sampleRate * 0.09, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
@@ -27,13 +32,13 @@
   }
   var pHave = null;
   function sound(ch) {
-    ch = ch.toLowerCase();
+    ch = ch.toLowerCase(); stopAll();
     if (ch === "p") {
       if (pHave === null) { var t = new Audio("audio/p_sound.mp3"); t.oncanplaythrough = function () { pHave = t; }; t.onerror = function () { pHave = false; }; t.load(); }
-      if (pHave) { pHave.currentTime = 0; pHave.play(); } else pSynth();
+      if (pHave) { snd = pHave; pHave.currentTime = 0; pHave.play().catch(function () {}); } else { pSynth(); quietUntil = Date.now() + 400; }
       return;
     }
-    if (CLIPS[ch]) clip(CLIPS[ch]).play().catch(function () {});
+    if (CLIPS[ch]) { snd = clip(CLIPS[ch]); snd.play().catch(function () {}); }
   }
   var VOICE = null;
   function pickVoice() {
@@ -54,15 +59,21 @@
   }
   var VO = ["a1", "b1", "b_full", "b_no", "b_pear", "b_peas", "b_pizza", "b_popcorn", "bl_pa", "bl_pi", "bl_sa", "bl_ta", "c1", "c_done", "c_more", "c_nomic", "m1", "m_pen", "m_pillow", "m_pot", "pp1", "pp_done", "r1", "r_done", "r_no", "s1", "s2", "s3", "w1", "w2"], cur = null;
   function say(id, text, done) {
-    if (window.speechSynthesis) speechSynthesis.cancel();
-    if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
+    stopAll();
     if (VO.indexOf(id) < 0) { speak(text, done); return; }
     var a = new Audio("audio/" + id + ".mp3"); cur = a;
     var fired = false; function fin() { if (!fired) { fired = true; if (done) done(); } }
-    a.onended = fin; a.onerror = function () { speak(text, done); };
+    a.onended = function () { if (cur === a) cur = null; fin(); }; a.onerror = function () { speak(text, done); };
     a.play().catch(function () { speak(text, done); });
   }
-  function cheer() { clip(CLIPS[Math.random() < 0.5 ? "great" : "hooray"]).play().catch(function () {}); }
+  function cheer() {             // soft chime (no old recorded voice, her test 21 Dec)
+    var c = ac(); if (!c) return; var t0 = c.currentTime;
+    [784, 988, 1319].forEach(function (f, i) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + i * 0.09); g.gain.linearRampToValueAtTime(0.18, t0 + i * 0.09 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.09 + 0.5);
+      o.connect(g); g.connect(c.destination); o.start(t0 + i * 0.09); o.stop(t0 + i * 0.09 + 0.55);
+    });
+  }
 
   /* ---------------- pictures (drawn here, flat outline style) ---------------- */
   var S = 'stroke="#13234A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
@@ -118,7 +129,7 @@
   var STEPS = ["wake", "basket", "river", "candles", "sign", "pairs", "mission", "album"];   // 3-letter reading (read) moves to Level 2
   var step = 0, timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function clear() { timers.forEach(clearTimeout); timers = []; if (window.speechSynthesis) speechSynthesis.cancel(); stopMic(); }
+  function clear() { timers.forEach(clearTimeout); timers = []; stopMic(); stopAll(); }
   function I(n) { return '<img src="img/' + n + '.webp" alt="" draggable="false">'; }
 
   function frame(title, sayText, body, vid) {
@@ -163,10 +174,10 @@
           var a = el.getBoundingClientRect(), b = document.getElementById("bk").getBoundingClientRect();
           el.style.transition = "transform .7s cubic-bezier(.5,-0.4,.6,1), opacity .7s"; el.style.zIndex = 5;
           el.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + 20 - a.top - a.height / 2) + "px) scale(.5)";
-          el.classList.add("gone"); say("b_" + f.k, f.k + "! p, " + f.k + "!");
+          el.classList.add("gone"); got++;
+          say("b_" + f.k, f.k + "! p, " + f.k + "!", got === 4 ? function () { later(function () { say("b_full", "The basket is full. Yummy!"); showNext(); }, 300); } : null);
           later(function () { el.style.opacity = 0; var m = document.createElement("span"); m.innerHTML = I(f.k); document.getElementById("inbk").appendChild(m); }, 700);
-          got++; document.getElementById("cnt").textContent = "🧺 " + got + " / 4";
-          if (got === 4) later(function () { say("b_full", "The basket is full. Yummy!"); showNext(); }, 2600);
+          document.getElementById("cnt").textContent = "🧺 " + got + " / 4";
         } else { shake(el); say("b_no", "Oh no! That doesn't start with p. Try again!"); }
       };
     });
@@ -201,7 +212,7 @@
 
   // 4. WOW: blow out the candles with a p puff (microphone), tap as a fallback
   var mic = null;
-  function stopMic() { if (cur) { try { cur.pause(); } catch (e) {} cur = null; } if (mic) { try { mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.on = false; mic = null; } }
+  function stopMic() { if (mic) { try { mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.on = false; mic = null; } }
   function candles() {
     var cake = '<svg viewBox="0 0 240 230" id="cake"><ellipse cx="120" cy="212" rx="100" ry="12" fill="#000" opacity=".08"/>' +
       '<path d="M30 130 h180 v60 q0 20 -20 20 h-140 q-20 0 -20 -20z" fill="#FFB3C7" stroke="#13234A" stroke-width="5"/>' +
@@ -222,14 +233,14 @@
       var f = document.getElementById("fl" + out), sm = document.getElementById("sm" + out);
       if (!f) return; f.style.opacity = 0; sm.style.opacity = 1; sound("p"); out++;
       document.getElementById("cnt").textContent = out < 3 ? "🕯️ " + (3 - out) + " left. Say p again!" : "🎉 All out! Happy birthday, Pip!";
-      if (out < 3) later(function () { say("c_more", "Say p again!"); }, 500);
+      if (out < 3) later(function () { say("c_more", "Say p again!"); }, 600);
       if (out === 3) { stopMic(); cheer(); confetti(); later(function () { say("c_done", "Happy birthday, Pip! What a strong p puff!"); }, 400); showNext(); }
     }
     var tapb = document.getElementById("tapbtn");
     tapb.onclick = function () { ac(); blow(); };
     later(function () { tapb.style.display = ""; }, 8000);
     document.getElementById("micbtn").onclick = function () {
-      ac(); var btn = this;
+      ac(); stopAll(); var btn = this;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { btn.style.display = "none"; tapb.style.display = ""; return; }
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
         btn.textContent = "👂 Listening... say p!"; btn.disabled = true;
@@ -240,6 +251,7 @@
           if (!mic || !mic.on) return;
           an.getFloatTimeDomainData(buf); var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
           var rms = Math.sqrt(sum / buf.length), now = Date.now();
+          if (busy()) { if (playing(cur) || playing(snd)) quietUntil = now + 700; requestAnimationFrame(listen); return; }   // phone is talking: do not listen to itself
           if (n < 30) { noise = Math.max(noise, rms); n++; }                       // first half second = room noise
           else if (rms > Math.max(0.06, noise * 4) && now - last > 700) { last = now; blow(); }
           else noise = noise * 0.995 + rms * 0.005;
@@ -292,31 +304,51 @@
     var list = [["p", "a"], ["p", "i"], ["t", "a"], ["s", "a"]], n = 0, cols = { p: "#E8456B", a: "#F39A1E", t: "#2E9E4F", s: "#1E5BB8", i: "#7B4CC9" };
     frame("Popcorn Pairs", "Pip's popcorn has letters! Tap each one and say its sound. Then push them together to make a new sound!",
       '<div class="pairbox" id="pb"><div class="kern" id="k1"></div><div class="arrowhint">⟵ push</div><div class="kern" id="k2"></div></div><div class="bowl" id="bowl"><span id="bowlin"></span>' + I("popcorn") + '</div><p class="count" id="cnt"></p>', "pp1");
-    var pb = document.getElementById("pb"), k1 = document.getElementById("k1"), k2 = document.getElementById("k2");
+    var pb = document.getElementById("pb"), k1 = document.getElementById("k1"), k2 = document.getElementById("k2"), lock = false;
     function show() {
       var P = list[n]; document.getElementById("cnt").textContent = "Pair " + (n + 1) + " of " + list.length;
-      [k1, k2].forEach(function (k, j) { k.textContent = P[j]; k.style.background = cols[P[j]]; k.className = "kern"; k.style.transform = ""; k.style.left = ""; });
-      pb.classList.remove("merged"); k2.style.left = "";
+      [k1, k2].forEach(function (k, j) {
+        k.textContent = P[j]; k.style.background = cols[P[j]]; k.className = "kern"; k.style.transition = "none"; k.style.transform = "scale(.3)"; k.style.opacity = 0;
+      });
+      pb.classList.remove("merged"); void k1.offsetWidth;
+      [k1, k2].forEach(function (k) { k.style.transition = ""; k.style.transform = ""; k.style.opacity = 1; });   // new pair pops in
+      later(function () { lock = false; }, 350);
     }
-    k1.onclick = function () { ac(); sound(list[n][0]); k1.classList.add("lit"); };
-    var drag = false, startX = 0, base = 0, done = false;
-    k2.onpointerdown = function (e) { ac(); drag = true; done = false; startX = e.clientX; k2.setPointerCapture(e.pointerId); sound(list[n][1]); k2.classList.add("lit"); };
+    // tap = its own sound; push = only the blended sound (her test 21 Dec)
+    k1.onclick = function () { if (lock) return; ac(); sound(list[n][0]); k1.classList.add("lit"); };
+    var down = false, moved = false, startX = 0;
+    k2.onpointerdown = function (e) { if (lock) return; ac(); down = true; moved = false; startX = e.clientX; k2.setPointerCapture(e.pointerId); };
     k2.onpointermove = function (e) {
-      if (!drag || done) return;
+      if (!down || lock) return;
       var dx = Math.min(0, e.clientX - startX), gap = k2.offsetLeft - (k1.offsetLeft + k1.offsetWidth);
+      if (dx < -10) moved = true;
+      if (!moved) return;
       k2.style.transform = "translateX(" + Math.max(dx, -gap) + "px)";
-      if (-dx >= gap - 6) { done = true; drag = false; merge(); }
+      if (-dx >= gap - 6) { down = false; merge(); }
     };
-    k2.onpointerup = function () { drag = false; if (!done) k2.style.transform = ""; };
+    k2.onpointerup = function () {
+      if (!down) return; down = false;
+      if (!moved) { sound(list[n][1]); k2.classList.add("lit"); } else k2.style.transform = "";
+    };
     function merge() {
-      var P = list[n], w = P.join("");
+      lock = true; stopAll();
+      var P = list[n], w = P.join(""), went = false;
       pb.classList.add("merged"); k1.textContent = w; k1.classList.add("big"); k2.style.opacity = 0;
-      say("bl_" + w, w);
-      later(function () {
-        var m = document.createElement("span"); m.className = "bk"; m.textContent = w; document.getElementById("bowlin").appendChild(m); sound("p");
-        n++;
-        if (n < list.length) { k2.style.opacity = 1; show(); } else { cheer(); later(function () { say("pp_done", "Wow! You blended sounds!"); }, 600); showNext(); }
-      }, 1700);
+      function toBowl() {
+        if (went) return; went = true;
+        var a = k1.getBoundingClientRect(), b = document.getElementById("bowl").getBoundingClientRect();
+        k1.style.transition = "transform .6s ease-in, opacity .6s";
+        k1.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + 20 - a.top - a.height / 2) + "px) scale(.3)";
+        k1.style.opacity = 0;
+        later(function () {
+          var m = document.createElement("span"); m.className = "bk"; m.textContent = w; document.getElementById("bowlin").appendChild(m);
+          n++;
+          if (n < list.length) later(show, 400);
+          else { cheer(); later(function () { say("pp_done", "Wow! You blended sounds!"); }, 400); showNext(); }
+        }, 650);
+      }
+      later(function () { say("bl_" + w, w, function () { later(toBowl, 300); }); }, 150);
+      later(toBowl, 4000);   // safety if the clip does not end
     }
     show();
   }
