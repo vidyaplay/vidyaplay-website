@@ -12,7 +12,7 @@
   /* ---------------- sound ---------------- */
   var AC = null;
   function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
-  var CLIPS = { s: "../audio/sss.mp3", a: "audio/a_sound.mp3", t: "../t/audio/t_sound.mp3", i: "../i/audio/i_sound.mp3",
+  var CLIPS = { s: "../audio/sss.mp3", a: "audio/a_sound.mp3", t: "../t/audio/t_sound.mp3", i: "audio/i_sound.mp3",
                 great: "../audio/great.mp3", hooray: "../audio/hooray.mp3" };
   var cache = {}, snd = null, quietUntil = 0;
   function clip(src) { if (!cache[src]) { cache[src] = new Audio(src); cache[src].preload = "auto"; } var a = cache[src]; try { a.currentTime = 0; } catch (e) {} return a; }
