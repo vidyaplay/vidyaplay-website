@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Lift: Counting Game for LKG Kids | VidyaPlay</title>
+  <meta name="description" content="Free counting game for LKG kids (ages 3.5 to 5): ride the lift up from 21 to 30 and down from 10 to 1. Tap the next floor and meet an animal friend.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <meta name="robots" content="noindex">  <!-- SAMPLE: remove at go live -->
+  <link rel="canonical" href="https://vidyaplay.in/play/animal-lift/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Animal Lift: Counting Game for LKG Kids | VidyaPlay">
+  <meta property="og:description" content="Free counting game for LKG kids (ages 3.5 to 5): ride the lift up from 21 to 30 and down from 10 to 1. Tap the next floor and meet an animal friend.">
+  <meta property="og:url" content="https://vidyaplay.in/play/animal-lift/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    /* ===== Game: Animal Lift (only used on this page) ===== */
+    .start-box { display: none; }
+    .game-card.pre > :not(.start-box) { visibility: hidden; }
+    .game-card.pre .start-box { display: flex; visibility: visible; position: absolute; inset: 0; align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 5; padding: 12px; background: linear-gradient(180deg, #CDE6FB 0%, #F1F8FF 75%, #DDF0D8 100%); }
+    .game-card { scroll-margin-top: 66px; position: relative; max-width: 560px; margin: 0 auto 20px; padding: 14px 12px 16px; border-radius: 24px; background: #E8F1FB; text-align: center; overflow: hidden; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 21px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .view { --f: 112px; position: relative; height: calc(var(--f) * 2.8); overflow: hidden; border-radius: 18px; background: linear-gradient(180deg, #8EC9F7, #DDF1FF); border: 3px solid #2C3550; }
+    .bld { position: absolute; left: 0; right: 0; top: 0; transition: transform 0.95s cubic-bezier(.45,.05,.4,1); will-change: transform; }
+    .floor { position: relative; height: var(--f); display: flex; border-top: 5px solid #2C3550; box-sizing: border-box; background: #FFF6E4; }
+    .sign { flex: none; width: 74px; display: flex; align-items: center; justify-content: center; }
+    .sign b { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 4px solid #2C3550; font-size: 32px; line-height: 1; font-weight: 800; color: var(--navy); box-sizing: border-box; }
+    .floor.hide .sign b { border: 4px dashed #E8456B; color: #E8456B; }
+    .floor.here .sign b { background: #FFD54F; }
+    .floor.pop .sign b { animation: pop 0.5s ease-out; }
+    .shaft { flex: none; width: 104px; background: repeating-linear-gradient(180deg, #56607A 0 10px, #4B546C 10px 20px); border-left: 4px solid #2C3550; border-right: 4px solid #2C3550; box-sizing: border-box; }
+    .room { position: relative; flex: 1; overflow: hidden; background: var(--wall); }
+    .room::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 13px; background: #C58B52; }
+    .room img { position: absolute; left: 50%; bottom: 5px; height: 88px; width: auto; max-width: 84%; object-fit: contain; object-position: bottom; transform: translateX(-50%) translateY(6px) scale(.8); transform-origin: bottom; z-index: 1; }
+    .door { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--door); border: 3px solid #2C3550; box-sizing: border-box; z-index: 2; transition: transform 0.55s ease-in-out; }
+    .door.l { left: 0; } .door.r { right: 0; }
+    .door::after { content: ""; position: absolute; top: 48%; width: 9px; height: 9px; border-radius: 50%; background: #FFD54F; border: 2px solid #2C3550; }
+    .door.l::after { right: 7px; } .door.r::after { left: 7px; }
+    .floor.open .door.l { transform: translateX(-88%); } .floor.open .door.r { transform: translateX(88%); }
+    .floor.open .room img { animation: hello 0.7s 0.2s ease-out forwards; }
+    .roof { height: 210px; position: relative; } .roof::after { content: "⭐ 🎉 ⭐"; position: absolute; left: 0; right: 0; bottom: 24px; font-size: 34px; }
+    .roof::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #E8456B; border-top: 4px solid #2C3550; }
+    .ground { height: 210px; background: linear-gradient(180deg, #2C3550 0 5px, #6DBE58 5px 40px, #58A646 40px); }
+    .lift { position: absolute; left: 78px; top: calc(var(--f) * .9); width: 96px; height: var(--f); z-index: 3; box-sizing: border-box; border: 4px solid #2C3550; border-radius: 10px; background: linear-gradient(180deg, #FFE9A8, #FFD166); pointer-events: none; }
+    .lift img { position: absolute; left: 50%; bottom: 0; height: 74px; width: auto; transform: translateX(-50%); }
+    .lift.move { animation: rattle 0.32s linear 3; }
+    .lift.happy img { animation: bounce 0.4s ease-out 2; }
+    .rope { position: absolute; left: 50%; bottom: 100%; width: 5px; height: 300px; margin-left: -2px; background: #2C3550; }
+    .disp { position: absolute; left: 6px; right: 6px; top: 4px; border-radius: 6px; background: #13234A; color: #FFD54F; font-size: 15px; font-weight: 800; line-height: 20px; }
+    @keyframes rattle { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-1.5px); } 70% { transform: translateX(1.5px); } }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-9px); } }
+    @keyframes pop { 0% { transform: scale(.4); } 65% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    @keyframes hello { 0% { transform: translateX(-50%) translateY(6px) scale(.8); } 55% { transform: translateX(-50%) translateY(-10px) scale(1.06); } 100% { transform: translateX(-50%) translateY(0) scale(1); } }
+    .say-word { margin: 8px 0 2px; min-height: 28px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .say-word .no { color: #C0392B; }
+    .choices { display: flex; justify-content: center; gap: 16px; min-height: 100px; align-items: center; }
+    .choice { position: relative; width: 92px; height: 92px; border-radius: 50%; border: 5px solid #B8860B; background: radial-gradient(circle at 35% 30%, #FFFFFF, #E9EDF4); box-shadow: 0 5px 0 #8A6508; cursor: pointer; font: inherit; font-size: 40px; font-weight: 800; line-height: 1; color: var(--navy); padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .choice:active { transform: translateY(4px); box-shadow: 0 1px 0 #8A6508; }
+    .choice:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+    .choice.nope { animation: wiggle 0.45s ease-in-out; }
+    .choice.nope::after { content: "✕"; position: absolute; right: -6px; top: -6px; width: 30px; height: 30px; border-radius: 50%; background: #E5533D; color: #FFFFFF; border: 3px solid #FFFFFF; font-size: 17px; font-weight: 800; line-height: 30px; }
+    .choice.good { background: radial-gradient(circle at 35% 30%, #FFFDE7, #FFD54F); box-shadow: 0 0 0 7px #FFF3B0, 0 5px 0 #8A6508; }
+    @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
+    .score { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+    .basket { display: flex; gap: 4px; }
+    .basket span { width: 22px; height: 22px; border-radius: 50%; border: 2.5px dashed #9AA3B2; background: #FFFFFF; box-sizing: border-box; }
+    .basket span.on { background: #FFD54F; border: 2.5px solid #8A6508; }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .win { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px 14px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(44,53,80,0.18); z-index: 4; }
+    .win[hidden] { display: none; }
+    .win-big { margin: 0; font-size: 28px; font-weight: 800; color: #E8456B; line-height: 1.15; }
+    .win-text { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+    .win-icons { font-size: 30px; letter-spacing: 6px; }
+    .win-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .win-btns .button { border: 0; cursor: pointer; font-family: inherit; }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .sb-title { margin: 0; font-family: "Baloo 2", inherit; font-size: 36px; font-weight: 800; color: #1E5BB8; line-height: 1.1; }
+    .sb-line { margin: 0 16px 4px; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .sb-go { font-size: 21px; padding: 14px 26px; border-radius: 40px; box-shadow: 0 6px 0 #C46F00; } .sb-go.down { background: #2E9E4F; box-shadow: 0 6px 0 #1D6B35; margin-top: 4px; }
+    .sb-lift { position: relative; width: 130px; height: 150px; border: 5px solid #2C3550; border-radius: 14px; background: linear-gradient(180deg, #FFE9A8, #FFD166); animation: updown 2.8s ease-in-out infinite; }
+    .sb-lift img { position: absolute; left: 50%; bottom: 0; height: 124px; width: auto; transform: translateX(-50%); } .sb-rope { position: absolute; left: 50%; bottom: 100%; width: 6px; height: 300px; margin-left: -3px; background: #2C3550; }
+    @keyframes updown { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(-12px); } }
+    .game-help { max-width: 560px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 560px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    @media (prefers-reduced-motion: reduce) { .choice, .lift, .lift img, .sb-lift, .floor .sign b { animation: none !important; } .bld, .door { transition-duration: 0.2s; } }
+  </style>
+
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+  <!-- VidyaPlay app (PWA) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2C3550">
+  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; min-height: 44px; box-sizing: border-box; }
+  .vp-earn { position: fixed; left: 50%; top: 42%; width: min(46vw, 200px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 11px #F4B400, 0 12px 30px rgba(0,0,0,.25); z-index: 9999; pointer-events: none; transform: translate(-50%, -50%) scale(0); }
+  .vp-spark { position: fixed; z-index: 9999; font-size: 22px; pointer-events: none; }
+  .vp-bump { animation: vpbump .5s ease-out 2; }
+  @keyframes vpbump { 50% { transform: scale(1.15); } }</style>
+
+  </head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/english/">English</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+          <li><a href="../../festivals/new-year/">New Year 🎆</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+          <li><a href="../../festivals/new-year/">New Year 🎆</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../shop/">Shop</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Animal Lift</span>
+    </nav>
+    <h1 class="page-title">Animal Lift</h1>
+    <p class="facts">LKG Maths · Forward and backward counting · Ages 3.5 to 5</p>
+    <section class="game-card pre" id="card" aria-label="Animal Lift game">
+      <div class="start-box">
+        <div class="sb-lift" aria-hidden="true"><span class="sb-rope"></span><img src="bear.webp" alt="" width="120" height="150"></div>
+        <p class="sb-title">Animal Lift</p>
+        <p class="sb-line">Bear is visiting his friends. Which floor comes next?</p>
+        <button class="button btn-play sb-go" data-trip="up" type="button">⬆️ Go up: 21 to 30</button>
+        <button class="button btn-play sb-go down" data-trip="down" type="button">⬇️ Come down: 10 to 1</button>
+      </div>
+      <div class="game-top">
+        <p class="game-ask" id="ask">Which floor comes next?</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="view" id="view">
+        <div class="bld" id="bld"></div>
+        <div class="lift" id="lift"><span class="rope"></span><span class="disp" id="disp">▲ 21</span><img src="bear.webp" alt="Bear in the lift" width="120" height="150"></div>
+      </div>
+      <p class="say-word" id="heard" aria-live="polite">&nbsp;</p>
+      <div class="choices" id="choices"></div>
+      <div class="score">
+        <div class="basket" id="basket" aria-hidden="true"></div>
+        <p class="score-text" id="score" aria-live="polite">0 of 5 done</p>
+      </div>
+      <div class="win" id="win" hidden>
+        <div class="win-icons" aria-hidden="true">🛗🎉⭐</div>
+        <p class="win-big" id="winBig">You reached the top!</p>
+        <p class="win-text" id="winText">You counted forward from 21 to 30.</p>
+        <div class="win-btns"><button class="button btn-play" id="other" type="button">⬇️ Now come down</button>
+        <button class="button btn-blue" id="again" type="button">Play again</button></div>
+      </div>
+    </section>
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-download" href="../../lkg/maths/">LKG maths worksheets</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+    <p class="parent-note">
+      <strong>For parents:</strong> count aloud together as the lift moves. Going up is counting forward, coming down is counting backward. In a real lift, let your child read the floor numbers.
+    </p>
+  </main>
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // Animal Lift: the lift counts floor by floor (up = forward, down = backward) and stops 5 times: the child taps the next floor number, the door opens and an animal says hello.
+    var TRIPS = {   // from, to, lowest and highest floor of the building; the lift counts by itself between the 5 questions
+      up:   { from: 21, to: 30, lo: 19, hi: 30, ask: "Going up! Which floor comes next?", big: "You reached the top!", text: "You counted forward from 21 to 30.", next: "down", nextText: "⬇️ Now come down: 10 to 1" },
+      down: { from: 10, to: 1, lo: 1, hi: 12, ask: "Going down! Which floor comes next?", big: "You came all the way down!", text: "You counted backward from 10 to 1.", next: "up", nextText: "⬆️ Now go up: 21 to 30" } };
+    var ANIMALS = ["dog", "cat", "rabbit", "monkey", "lion", "elephant", "giraffe", "zebra", "frog", "parrot", "penguin", "duck", "cow", "pig", "tiger", "horse", "goat", "owl", "hen", "fox", "kangaroo", "tortoise"];
+    var WALLS = ["#FDE3EC", "#DDEBFB", "#DFF3E2", "#FFF0D3", "#EBE2FA"], DOORS = ["#F48FB1", "#7FB3F0", "#7CC98A", "#F7B955", "#B79BE8"], ROUNDS = 5;
+    function $(id) { return document.getElementById(id); }
+    var bld = $("bld"), lift = $("lift"), disp = $("disp"), ask = $("ask"), choices = $("choices"), basket = $("basket"), scoreText = $("score"), heard = $("heard"), win = $("win"), card = $("card"), soundBtn = $("sound");
+    var trip, name = "up", at, dir, asks = [], done = 0, locked = true, soundOn = true, audio = null, voice = null, run = 0, floors = {}, who = {};
+
+    // ---- sounds: short tones + recorded clips (yes, try_again) + the device voice for numbers ----
+    function tone(f, e, s, l, v) { var t = audio.currentTime + s, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(e, t + l);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + l);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + l + 0.02); }
+    function play(kind) { if (!soundOn) return; try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume();
+      if (kind === "ding") { tone(1047, 1040, 0, 0.5, 0.2); tone(784, 780, 0.22, 0.6, 0.18); }
+      if (kind === "go") tone(dir > 0 ? 170 : 260, dir > 0 ? 260 : 170, 0, 0.8, 0.07);
+      if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+      if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); }
+    } catch (e) {} }
+    function pickVoice() { if (!window.speechSynthesis) return; var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return /^en[-_]IN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_](GB|US)/i.test(v.lang); })[0] || null; }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var clips = {}; ["yes", "try_again"].forEach(function (n) { var a = new Audio("../../audio/voice/" + n + ".mp3"); a.preload = "auto"; clips[n] = a; });
+    function hush() { Object.keys(clips).forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    function speak(t, then) { if (!soundOn || !window.speechSynthesis) { if (then) setTimeout(then, 500); return; }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(String(t)), fin = false; function end() { if (!fin) { fin = true; if (then) then(); } }
+        u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85; u.onend = end; u.onerror = end; window.speechSynthesis.speak(u); if (then) setTimeout(end, 700 + String(t).length * 110); } catch (e) { if (then) then(); } }
+    function clip(n, then) { hush(); if (!soundOn) { if (then) setTimeout(then, 400); return; } var a = clips[n], fin = false; function end() { if (!fin) { fin = true; if (then) then(); } }
+      try { a.currentTime = 0; } catch (e) {} a.onended = end; var p = a.play(); if (p && p.catch) p.catch(end); setTimeout(end, 1600); }
+    soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇";
+      soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn) hush(); });
+    $("hear").addEventListener("click", function () { if (!locked) { hush(); speak(trip.ask); } });
+
+    // ---- building ----
+    function shuffle(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function later(ms, fn) { var r = run; setTimeout(function () { if (r === run) fn(); }, ms); }       // a new game stops the old one's timers
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+    function build() {
+      bld.innerHTML = ""; floors = {}; who = {}; var pool = shuffle(ANIMALS), i = 0; bld.appendChild(el("div", "roof"));
+      for (var n = trip.hi; n >= trip.lo; n--) { var f = el("div", "floor"), s = el("div", "sign"), r = el("div", "room"), im = el("img"); who[n] = pool[i++ % pool.length];
+        s.appendChild(el("b", "", n)); r.style.setProperty("--wall", WALLS[n % 5]); r.style.setProperty("--door", DOORS[n % 5]);
+        im.src = who[n] + ".webp"; im.alt = ""; r.appendChild(im); r.appendChild(el("span", "door l")); r.appendChild(el("span", "door r")); f.appendChild(s); f.appendChild(el("div", "shaft")); f.appendChild(r); bld.appendChild(f); floors[n] = f; }
+      bld.appendChild(el("div", "ground")); }
+    function place(n, jump) { var H = floors[n].offsetHeight; if (jump) bld.style.transition = "none"; bld.style.transform = "translateY(" + (H * 0.9 - floors[n].offsetTop) + "px)"; if (jump) { void bld.offsetWidth; bld.style.transition = ""; } }
+    function label(n) { disp.textContent = (dir > 0 ? "▲ " : "▼ ") + n; }
+    function sign(n, t) { floors[n].querySelector("b").textContent = t; }
+    function mark(n) { Object.keys(floors).forEach(function (k) { floors[k].classList.toggle("here", +k === n); }); }
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function update() { for (var i = 0; i < basket.children.length; i++) basket.children[i].className = i < done ? "on" : ""; scoreText.textContent = done + " of " + ROUNDS + " done"; }
+
+    // ---- the ride ----
+    function ride(n, then) { play("go"); lift.classList.remove("move", "happy"); void lift.offsetWidth; lift.classList.add("move"); place(n);
+      later(980, function () { at = n; label(n); sign(n, n); floors[n].classList.remove("hide"); floors[n].classList.add("open", "pop"); mark(n); then(); }); }
+    function step() { var n = at + dir;                                              // next floor: ask it, or count it aloud and go on
+      if (asks.indexOf(n) > -1) question(n); else ride(n, function () { heard.textContent = n; var t = Date.now(); speak(n, function () { later(Math.max(250, 800 - (Date.now() - t)), step); }); }); }
+    function question(n) {
+      sign(n, "?"); floors[n].classList.add("hide"); ask.textContent = trip.ask; heard.innerHTML = "&nbsp;"; choices.innerHTML = "";
+      var lo = Math.min(trip.from, trip.to), hi = Math.max(trip.from, trip.to), wrong = [];
+      for (var k = lo; k <= hi; k++) if (k !== n && k !== at && k !== at - dir) wrong.push(k);          // never a number that is showing beside the lift
+      shuffle([n].concat(shuffle(wrong).slice(0, 2))).forEach(function (v) { var b = el("button", "choice", v); b.type = "button"; b.setAttribute("aria-label", "Floor " + v);
+        b.addEventListener("click", function () { answer(v, n, b); }); choices.appendChild(b); });
+      locked = false; speak(trip.ask); }
+    function answer(v, n, b) { if (locked) return;
+      if (v !== n) { heard.innerHTML = '<span class="no">Not ' + v + '.</span> ' + (n - 2 * dir >= trip.lo && n - 2 * dir <= trip.hi ? (n - 2 * dir) + ", " : "") + (n - dir) + ", ...?"; b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); play("nope");
+        clip("try_again"); later(1400, function () { b.classList.remove("nope"); }); return; }
+      locked = true; b.classList.add("good"); done++; update(); clip("yes");
+      later(650, function () { ride(n, function () { play("ding"); lift.classList.add("happy"); heard.textContent = n + "! Hello, " + cap(who[n]) + "!"; speak(n + ". Hello, " + who[n] + "!", function () { later(700, function () { choices.innerHTML = ""; if (n === trip.to) finish(); else step(); }); }); }); }); }
+    function finish() { play("win"); $("winBig").textContent = trip.big; $("winText").textContent = trip.text; $("other").textContent = trip.nextText; win.hidden = false; $("other").focus({ preventScroll: true }); speak(trip.big + " " + trip.text); }
+    function start(t) { run++; hush(); name = t; trip = TRIPS[t]; dir = trip.to > trip.from ? 1 : -1; at = trip.from; done = 0; locked = true; win.hidden = true; card.classList.remove("pre"); if (card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" });
+      var mid = []; for (var n = at + 2 * dir; n !== trip.to; n += dir) mid.push(n);             // first stop is never the very next floor; the last floor is always asked
+      asks = shuffle(mid).slice(0, ROUNDS - 1).concat([trip.to]); basket.innerHTML = ""; for (var k = 0; k < ROUNDS; k++) basket.appendChild(el("span"));
+      build(); asks.forEach(function (n) { sign(n, "?"); floors[n].classList.add("hide"); });      // asked numbers are hidden from the start, so the answer never peeks out
+      place(at, true); label(at); mark(at); floors[at].classList.add("open"); update(); choices.innerHTML = ""; ask.textContent = dir > 0 ? "Going up! Count with me." : "Going down! Count with me."; heard.textContent = at;
+      speak((dir > 0 ? "Going up! " : "Going down! ") + at, function () { later(500, step); }); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-trip]"), function (b) { b.addEventListener("click", function () { start(b.getAttribute("data-trip")); }); });
+    $("again").addEventListener("click", function () { start(name); });
+    $("other").addEventListener("click", function () { start(trip.next); });
+    trip = TRIPS.up; dir = 1; at = 21; build(); place(21, true);
+    window.addEventListener("resize", function () { place(at, true); });
+    window.__lift = function () { return { at: at, dir: dir, locked: locked, done: done, asks: asks.slice(), won: !win.hidden }; };   // used by playtest.py
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+  <!-- VidyaPlay app: offline + stickers -->
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+      }
+      if (!/^\/play\/[^/]+\//.test(location.pathname) || /\/play\/stickers\//.test(location.pathname)) return;
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box) return;
+      function today() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+      new MutationObserver(function () {
+        if (box.hidden) return;
+        try { var d = JSON.parse(localStorage.getItem("vp_days") || "[]"), k = today();
+          if (d.indexOf(k) < 0) { d.push(k); localStorage.setItem("vp_days", JSON.stringify(d.slice(-200))); } } catch (e) {}
+        var a = box.querySelector(".vp-sticker-link");
+        if (!a) { a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book"; box.appendChild(a); }
+        if (!box.dataset.vpEarned) { box.dataset.vpEarned = "1"; setTimeout(function () { earn(a); }, 600); }
+      }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function () { if (box.hidden) delete box.dataset.vpEarned; }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      // the game's sticker pops up big, spins, then flies into the sticker-book button (her pick 12 Dec)
+      function earn(link) {
+        if (!document.body.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { link.classList.add("vp-bump"); return; }
+        var slug = location.pathname.split("/").filter(Boolean)[1]; if (!slug) return;
+        var s = document.createElement("img"); s.className = "vp-earn"; s.alt = ""; s.src = "/images/games/" + slug + ".webp";
+        s.onerror = function () { s.remove(); link.classList.add("vp-bump"); };
+        s.onload = function () {
+          var c = "translate(-50%, -50%) ";
+          s.animate([{ transform: c + "scale(0) rotate(-200deg)" }, { transform: c + "scale(1.25) rotate(15deg)", offset: 0.65 }, { transform: c + "scale(1) rotate(0deg)" }],
+                    { duration: 750, easing: "ease-out", fill: "forwards" }).onfinish = function () {
+            setTimeout(function () {
+              var r = link.getBoundingClientRect(), dx = r.left + 26 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight * 0.42;
+              s.animate([{ transform: c + "scale(1)", opacity: 1 }, { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.15)", opacity: 0.7 }],
+                        { duration: 650, easing: "ease-in", fill: "forwards" }).onfinish = function () {
+                s.remove(); link.classList.add("vp-bump");
+                for (var i = 0; i < 6; i++) {
+                  var k = document.createElement("span"); k.className = "vp-spark"; k.textContent = i % 2 ? "✨" : "⭐";
+                  k.style.left = (r.left + 20) + "px"; k.style.top = (r.top + r.height / 2 - 12) + "px"; document.body.appendChild(k);
+                  var ang = i / 6 * Math.PI * 2;
+                  k.animate([{ transform: "translate(0,0) scale(.6)", opacity: 1 }, { transform: "translate(" + Math.cos(ang) * 50 + "px," + Math.sin(ang) * 50 + "px) scale(1.1)", opacity: 0 }], { duration: 700, easing: "ease-out", fill: "forwards" }).onfinish = (function (x) { return function () { x.remove(); }; })(k);
+                }
+              };
+            }, 700);
+          };
+        };
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
