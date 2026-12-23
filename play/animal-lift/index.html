@@ -238,15 +238,15 @@
   (function () {
     // Animal Lift: the lift counts floor by floor (up = forward, down = backward) and stops 5 times: the child taps the next floor number, the door opens and an animal says hello.
     var TRIPS = {   // from, to, lowest and highest floor of the building; the lift counts by itself between the 5 questions
-      up:   { from: 21, to: 30, lo: 19, hi: 30, ask: "Going up! Which floor comes next?", big: "You reached the top!", text: "You counted forward from 21 to 30.", next: "down", nextText: "⬇️ Now come down: 10 to 1" },
-      down: { from: 10, to: 1, lo: 1, hi: 12, ask: "Going down! Which floor comes next?", big: "You came all the way down!", text: "You counted backward from 10 to 1.", next: "up", nextText: "⬆️ Now go up: 21 to 30" } };
+      up:   { from: 21, to: 30, lo: 19, hi: 30, go: "go_up", win: "win_up", ask: "Going up! Which floor comes next?", big: "You reached the top!", text: "You counted forward from 21 to 30.", next: "down", nextText: "⬇️ Now come down: 10 to 1" },
+      down: { from: 10, to: 1, lo: 1, hi: 12, go: "go_down", win: "win_down", ask: "Going down! Which floor comes next?", big: "You came all the way down!", text: "You counted backward from 10 to 1.", next: "up", nextText: "⬆️ Now go up: 21 to 30" } };
     var ANIMALS = ["dog", "cat", "rabbit", "monkey", "lion", "elephant", "giraffe", "zebra", "frog", "parrot", "penguin", "duck", "cow", "pig", "tiger", "horse", "goat", "owl", "hen", "fox", "kangaroo", "tortoise"];
     var WALLS = ["#FDE3EC", "#DDEBFB", "#DFF3E2", "#FFF0D3", "#EBE2FA"], DOORS = ["#F48FB1", "#7FB3F0", "#7CC98A", "#F7B955", "#B79BE8"], ROUNDS = 5;
     function $(id) { return document.getElementById(id); }
     var bld = $("bld"), lift = $("lift"), disp = $("disp"), ask = $("ask"), choices = $("choices"), basket = $("basket"), scoreText = $("score"), heard = $("heard"), win = $("win"), card = $("card"), soundBtn = $("sound");
-    var trip, name = "up", at, dir, asks = [], done = 0, locked = true, soundOn = true, audio = null, voice = null, run = 0, floors = {}, who = {};
+    var trip, name = "up", at, dir, asks = [], done = 0, locked = true, soundOn = true, audio = null, run = 0, floors = {}, who = {};
 
-    // ---- sounds: short tones + recorded clips (yes, try_again) + the device voice for numbers ----
+    // ---- sounds: short tones + Lauren's clips (audio/n1 to n50, hi_dog ..., and the shared yes and try_again) ----
     function tone(f, e, s, l, v) { var t = audio.currentTime + s, o = audio.createOscillator(), g = audio.createGain();
       o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(e, t + l);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + l);
@@ -258,19 +258,18 @@
       if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
       if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); }
     } catch (e) {} }
-    function pickVoice() { if (!window.speechSynthesis) return; var vs = window.speechSynthesis.getVoices() || [];
-      voice = vs.filter(function (v) { return /^en[-_]IN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_](GB|US)/i.test(v.lang); })[0] || null; }
-    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
-    var clips = {}; ["yes", "try_again"].forEach(function (n) { var a = new Audio("../../audio/voice/" + n + ".mp3"); a.preload = "auto"; clips[n] = a; });
-    function hush() { Object.keys(clips).forEach(function (k) { clips[k].pause(); clips[k].onended = null; }); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
-    function speak(t, then) { if (!soundOn || !window.speechSynthesis) { if (then) setTimeout(then, 500); return; }
-      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(String(t)), fin = false; function end() { if (!fin) { fin = true; if (then) then(); } }
-        u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85; u.onend = end; u.onerror = end; window.speechSynthesis.speak(u); if (then) setTimeout(end, 700 + String(t).length * 110); } catch (e) { if (then) then(); } }
-    function clip(n, then) { hush(); if (!soundOn) { if (then) setTimeout(then, 400); return; } var a = clips[n], fin = false; function end() { if (!fin) { fin = true; if (then) then(); } }
-      try { a.currentTime = 0; } catch (e) {} a.onended = end; var p = a.play(); if (p && p.catch) p.catch(end); setTimeout(end, 1600); }
+    var bufs = {}, src = null, turn = 0, SHARED = { yes: 1, try_again: 1 };
+    function ctx() { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); return audio; }
+    function load(n) { if (!bufs[n]) bufs[n] = fetch((SHARED[n] ? "../../audio/voice/" : "audio/") + n + ".mp3").then(function (x) { if (!x.ok) throw new Error(n); return x.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { ctx().decodeAudioData(a, ok, no); }); }); return bufs[n]; }
+    function hush() { turn++; if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } }
+    function speak(list, then) { hush(); var me = turn, i = 0; if (!soundOn) { if (then) setTimeout(function () { if (me === turn) then(); }, 600); return; }      // plays the clips one after the other
+      (function one() { if (me !== turn) return; if (i === list.length || !soundOn) { if (then) then(); return; } var n = list[i++], gone = false; function on() { if (!gone) { gone = true; one(); } }
+        setTimeout(on, 6000);                                         // never stuck if the phone blocks the sound
+        load(n).then(function (b) { if (me !== turn || gone) return; if (!soundOn) { on(); return; } src = ctx().createBufferSource(); src.buffer = b; src.connect(audio.destination); src.onended = on; src.start(); window.__said = (window.__said || []).concat(n); }).catch(on); })(); }
+    function warm() { ["yes", "try_again", "ask", trip.go, trip.win].forEach(load); for (var n = Math.min(trip.from, trip.to); n <= Math.max(trip.from, trip.to); n++) { load("n" + n); load("hi_" + who[n]); } }
     soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇";
-      soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn) hush(); });
-    $("hear").addEventListener("click", function () { if (!locked) { hush(); speak(trip.ask); } });
+      soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn && src) src.stop(); });
+    $("hear").addEventListener("click", function () { if (!locked) { speak(["ask"]); } });
 
     // ---- building ----
     function shuffle(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
@@ -293,26 +292,26 @@
     function ride(n, then) { play("go"); lift.classList.remove("move", "happy"); void lift.offsetWidth; lift.classList.add("move"); place(n);
       later(980, function () { at = n; label(n); sign(n, n); floors[n].classList.remove("hide"); floors[n].classList.add("open", "pop"); mark(n); then(); }); }
     function step() { var n = at + dir;                                              // next floor: ask it, or count it aloud and go on
-      if (asks.indexOf(n) > -1) question(n); else ride(n, function () { heard.textContent = n; var t = Date.now(); speak(n, function () { later(Math.max(250, 800 - (Date.now() - t)), step); }); }); }
+      if (asks.indexOf(n) > -1) question(n); else ride(n, function () { heard.textContent = n; var t = Date.now(); speak(["n" + n], function () { later(Math.max(250, 800 - (Date.now() - t)), step); }); }); }
     function question(n) {
       sign(n, "?"); floors[n].classList.add("hide"); ask.textContent = trip.ask; heard.innerHTML = "&nbsp;"; choices.innerHTML = "";
       var lo = Math.min(trip.from, trip.to), hi = Math.max(trip.from, trip.to), wrong = [];
       for (var k = lo; k <= hi; k++) if (k !== n && k !== at && k !== at - dir) wrong.push(k);          // never a number that is showing beside the lift
       shuffle([n].concat(shuffle(wrong).slice(0, 2))).forEach(function (v) { var b = el("button", "choice", v); b.type = "button"; b.setAttribute("aria-label", "Floor " + v);
         b.addEventListener("click", function () { answer(v, n, b); }); choices.appendChild(b); });
-      locked = false; speak(trip.ask); }
+      locked = false; speak(["ask"]); }
     function answer(v, n, b) { if (locked) return;
       if (v !== n) { heard.innerHTML = '<span class="no">Not ' + v + '.</span> ' + (n - 2 * dir >= trip.lo && n - 2 * dir <= trip.hi ? (n - 2 * dir) + ", " : "") + (n - dir) + ", ...?"; b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); play("nope");
-        clip("try_again"); later(1400, function () { b.classList.remove("nope"); }); return; }
-      locked = true; b.classList.add("good"); done++; update(); clip("yes");
-      later(650, function () { ride(n, function () { play("ding"); lift.classList.add("happy"); heard.textContent = n + "! Hello, " + cap(who[n]) + "!"; speak(n + ". Hello, " + who[n] + "!", function () { later(700, function () { choices.innerHTML = ""; if (n === trip.to) finish(); else step(); }); }); }); }); }
-    function finish() { play("win"); $("winBig").textContent = trip.big; $("winText").textContent = trip.text; $("other").textContent = trip.nextText; win.hidden = false; $("other").focus({ preventScroll: true }); speak(trip.big + " " + trip.text); }
+        speak(["try_again"].concat(n - 2 * dir >= trip.lo && n - 2 * dir <= trip.hi ? ["n" + (n - 2 * dir)] : [], ["n" + (n - dir)])); later(1400, function () { b.classList.remove("nope"); }); return; }
+      locked = true; b.classList.add("good"); done++; update(); speak(["yes"]);
+      later(650, function () { ride(n, function () { play("ding"); lift.classList.add("happy"); heard.textContent = n + "! Hello, " + cap(who[n]) + "!"; speak(["n" + n, "hi_" + who[n]], function () { later(700, function () { choices.innerHTML = ""; if (n === trip.to) finish(); else step(); }); }); }); }); }
+    function finish() { play("win"); $("winBig").textContent = trip.big; $("winText").textContent = trip.text; $("other").textContent = trip.nextText; win.hidden = false; $("other").focus({ preventScroll: true }); speak([trip.win]); }
     function start(t) { run++; hush(); name = t; trip = TRIPS[t]; dir = trip.to > trip.from ? 1 : -1; at = trip.from; done = 0; locked = true; win.hidden = true; card.classList.remove("pre"); if (card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" });
       var mid = []; for (var n = at + 2 * dir; n !== trip.to; n += dir) mid.push(n);             // first stop is never the very next floor; the last floor is always asked
       asks = shuffle(mid).slice(0, ROUNDS - 1).concat([trip.to]); basket.innerHTML = ""; for (var k = 0; k < ROUNDS; k++) basket.appendChild(el("span"));
       build(); asks.forEach(function (n) { sign(n, "?"); floors[n].classList.add("hide"); });      // asked numbers are hidden from the start, so the answer never peeks out
       place(at, true); label(at); mark(at); floors[at].classList.add("open"); update(); choices.innerHTML = ""; ask.textContent = dir > 0 ? "Going up! Count with me." : "Going down! Count with me."; heard.textContent = at;
-      speak((dir > 0 ? "Going up! " : "Going down! ") + at, function () { later(500, step); }); }
+      ctx(); warm(); speak([trip.go, "n" + at], function () { later(500, step); }); }
     Array.prototype.forEach.call(document.querySelectorAll("[data-trip]"), function (b) { b.addEventListener("click", function () { start(b.getAttribute("data-trip")); }); });
     $("again").addEventListener("click", function () { start(name); });
     $("other").addEventListener("click", function () { start(trip.next); });
