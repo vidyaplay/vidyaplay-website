@@ -224,25 +224,25 @@
     var SIZE = { circle: [66, 66], oval: [48, 72], square: [62, 62], rectangle: [76, 40], triangle: [76, 66], diamond: [54, 74] }, NAMES = Object.keys(S);
     // shape, what it makes, x, y, width, height, colour, little details that appear with it
     var BUILDS = {
-      house: { say: "Let's build a house!", big: "You built a house!", next: "rocket", nextText: "🚀 Now build a rocket", parts: [
-        ["square", "the wall", 190, 194, 124, 124, "#FFD98A", ""],
-        ["triangle", "the roof", 190, 96, 158, 72, "#E5533D", ""],
-        ["rectangle", "the door", 162, 221, 38, 70, "#8A5A34", '<circle cx="12" cy="4" r="3.5" fill="#FFD54F" stroke-width="1.5"/>'],
-        ["circle", "the window", 219, 184, 44, 44, "#8EC9F7", '<path d="M-22 0H22M0 -22V22" fill="none"/>'],
-        ["oval", "the tree", 312, 172, 58, 92, "#5DBB63", ""],
-        ["diamond", "the kite", 58, 62, 44, 60, "#9B6FD6", '<path d="M0 30q-12 12 0 22t0 22" fill="none"/>']] },
-      rocket: { say: "Let's build a rocket!", big: "Blast off! You built a rocket!", next: "house", nextText: "🏠 Build a house", night: true, parts: [
-        ["rectangle", "the body", 180, 150, 68, 122, "#F4F7FB", '<path d="M-34 24-58 66V74H-34ZM34 24 58 66V74H34Z" fill="#2A62C9" transform="translate(0,-13)"/>'],
-        ["triangle", "the top", 180, 57, 82, 62, "#E5533D", ""],
-        ["circle", "the window", 180, 122, 46, 46, "#8EC9F7", "face"],
-        ["square", "the door", 180, 181, 40, 40, "#FFD54F", '<circle cx="12" r="3.5" fill="#17224D"/>'],
-        ["diamond", "a shining star", 66, 74, 40, 56, "#FFE27A", ""],
-        ["oval", "the fire", 180, 243, 34, 62, "#FF9F1C", '<ellipse cy="6" rx="8" ry="17" fill="#FFE27A" stroke="none"/>']] } };
+      house: { say: "Let's build a house!", go: "go_house", win: "win_house", big: "You built a house!", next: "rocket", nextText: "🚀 Now build a rocket", parts: [
+        ["square", "the wall", 190, 194, 124, 124, "#FFD98A", "", "wall"],
+        ["triangle", "the roof", 190, 96, 158, 72, "#E5533D", "", "roof"],
+        ["rectangle", "the door", 162, 221, 38, 70, "#8A5A34", '<circle cx="12" cy="4" r="3.5" fill="#FFD54F" stroke-width="1.5"/>', "door"],
+        ["circle", "the window", 219, 184, 44, 44, "#8EC9F7", '<path d="M-22 0H22M0 -22V22" fill="none"/>', "window"],
+        ["oval", "the tree", 312, 172, 58, 92, "#5DBB63", "", "tree"],
+        ["diamond", "the kite", 58, 62, 44, 60, "#9B6FD6", '<path d="M0 30q-12 12 0 22t0 22" fill="none"/>', "kite"]] },
+      rocket: { say: "Let's build a rocket!", go: "go_rocket", win: "win_rocket", big: "Blast off! You built a rocket!", next: "house", nextText: "🏠 Build a house", night: true, parts: [
+        ["rectangle", "the body", 180, 150, 68, 122, "#F4F7FB", '<path d="M-34 24-58 66V74H-34ZM34 24 58 66V74H34Z" fill="#2A62C9" transform="translate(0,-13)"/>', "body"],
+        ["triangle", "the top", 180, 57, 82, 62, "#E5533D", "", "top"],
+        ["circle", "the window", 180, 122, 46, 46, "#8EC9F7", "face", "window"],
+        ["square", "the door", 180, 181, 40, 40, "#FFD54F", '<circle cx="12" r="3.5" fill="#17224D"/>', "door"],
+        ["diamond", "a shining star", 66, 74, 40, 56, "#FFE27A", "", "star"],
+        ["oval", "the fire", 180, 243, 34, 62, "#FF9F1C", '<ellipse cy="6" rx="8" ry="17" fill="#FFE27A" stroke="none"/>', "fire"]] } };
     function $(id) { return document.getElementById(id); }
     var view = $("view"), ask = $("ask"), choices = $("choices"), basket = $("basket"), scoreText = $("score"), heard = $("heard"), win = $("win"), card = $("card"), soundBtn = $("sound");
-    var B, name = "house", at = 0, locked = true, soundOn = true, audio = null, voice = null, run = 0;
+    var B, name = "house", at = 0, locked = true, soundOn = true, audio = null, run = 0;
 
-    // ---- sounds: short tones + recorded clip (yes) + the device voice for shape names ----
+    // ---- sounds: short tones + Lauren's recorded clips (audio/*.mp3) ----
     function tone(f, e, s, l, v) { var t = audio.currentTime + s, o = audio.createOscillator(), g = audio.createGain();
       o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(e, t + l);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + l);
@@ -254,23 +254,24 @@
       if (kind === "blast") { tone(70, 240, 0, 2.4, 0.3); tone(110, 420, 0.2, 2.2, 0.12); }
       if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); }
     } catch (e) {} }
-    function pickVoice() { var vs = window.speechSynthesis.getVoices() || [];
-      voice = vs.filter(function (v) { return /^en[-_]IN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_](GB|US)/i.test(v.lang); })[0] || null; }
-    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
-    var yes = new Audio("../../audio/voice/yes.mp3"); yes.preload = "auto";
-    function hush() { yes.pause(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
-    function speak(t, then) { if (!soundOn || !window.speechSynthesis) { if (then) setTimeout(then, 700); return; }
-      var fin = false; function end() { if (!fin) { fin = true; if (then) then(); } }
-      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85; u.onend = end; u.onerror = end; window.speechSynthesis.speak(u); setTimeout(end, 900 + t.length * 110); } catch (e) { end(); } }
+    var bufs = {}, src = null, turn = 0;
+    function ctx() { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); return audio; }
+    function load(n) { if (!bufs[n]) bufs[n] = fetch("audio/" + n + ".mp3").then(function (x) { if (!x.ok) throw new Error(n); return x.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { ctx().decodeAudioData(a, ok, no); }); }); return bufs[n]; }
+    function hush() { turn++; if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } }
+    function speak(list, then) { hush(); var me = turn, i = 0; if (!soundOn) { if (then) setTimeout(function () { if (me === turn) then(); }, 900); return; }      // plays the clips one after the other
+      (function one() { if (me !== turn) return; if (i === list.length || !soundOn) { if (then) then(); return; } var n = list[i++], gone = false; function on() { if (!gone) { gone = true; one(); } }
+        setTimeout(on, 6000);                                         // never stuck if the phone blocks the sound
+        load(n).then(function (b) { if (me !== turn || gone) return; if (!soundOn) { on(); return; } src = ctx().createBufferSource(); src.buffer = b; src.connect(audio.destination); src.onended = on; src.start(); window.__said = (window.__said || []).concat(n); }).catch(on); })(); }
+    function warm() { [B.go, B.win].concat(B.night ? ["n3", "n2", "n1", "blast"] : []).forEach(load); B.parts.forEach(function (p) { load("make_" + p[8]); load("find_" + p[0]); load("yes_" + p[0]); load("that_" + p[0]); }); }
     soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇";
-      soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn) hush(); });
-    $("hear").addEventListener("click", function () { if (!locked) { hush(); speak(question()); } });
+      soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn && src) { src.stop(); } });
+    $("hear").addEventListener("click", function () { if (!locked) { speak(question()); } });
 
     // ---- picture ----
     function shuffle(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
     function later(ms, fn) { var r = run; setTimeout(function () { if (r === run) fn(); }, ms); }       // a new game stops the old one's timers
     function an(s) { return (s === "oval" ? "an " : "a ") + s; }
-    function question() { return "Let's make " + B.parts[at][1] + ". Find the " + B.parts[at][0] + "!"; }
+    function question() { return ["make_" + B.parts[at][8], "find_" + B.parts[at][0]]; }
     function pup(x, y, w) { return '<g class="pup" id="pup"><image href="dog.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w * 352 / 338 + '"/><g transform="translate(' + (x + w * 0.5) + "," + (y + w * 0.11) + ") rotate(-6) scale(" + w / 100 + ')" stroke="#17224D" stroke-width="3" stroke-linejoin="round"><path d="M-25 3C-25 -28 25 -28 25 3Z" fill="#FFC83D"/><path d="M-32 3H32V9H-32Z" fill="#FFB000"/></g></g>'; }
     function draw() {
       var slots = "", parts = "", sky = "";
@@ -303,22 +304,21 @@
       b.addEventListener("pointercancel", function () { b.onpointermove = null; drop(); });
       b.addEventListener("click", function () { if (!skip && !locked) answer(s, b, b.querySelector("svg").getBoundingClientRect()); }); }
     function answer(s, b, from) { var p = B.parts[at], n = p[0];
-      if (s !== n) { heard.innerHTML = '<span class="no">That is ' + an(s) + ".</span> Find the " + n + "!"; b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); play("nope"); hush();
-        speak("That is " + an(s) + ". Find the " + n + "!"); later(1600, function () { b.classList.remove("nope"); }); return; }
+      if (s !== n) { heard.innerHTML = '<span class="no">That is ' + an(s) + ".</span> Find the " + n + "!"; b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); play("nope");
+        speak(["that_" + s, "find_" + n]); later(1600, function () { b.classList.remove("nope"); }); return; }
       locked = true; hush(); var i = at, t = $("slot" + i).getBoundingClientRect(), f = document.createElement("div"); f.className = "fly"; f.innerHTML = b.innerHTML; f.style.left = from.left + "px"; f.style.top = from.top + "px"; document.body.appendChild(f); b.classList.add("away");
       void f.offsetWidth; f.classList.add("go"); f.style.left = t.left + t.width / 2 - 43 + "px"; f.style.top = t.top + t.height / 2 - 43 + "px";
       setTimeout(function () { f.remove(); }, 440);
       later(430, function () { play("put"); $("slot" + i).classList.add("in"); $("part" + i).classList.add("in"); at++; update(); heard.textContent = n.charAt(0).toUpperCase() + n.slice(1) + "! It is " + p[1] + "."; hop();
-        if (soundOn) { try { yes.currentTime = 0; } catch (e) {} var q = yes.play(); if (q && q.catch) q.catch(function () {}); }
-        later(800, function () { speak(n + "!", function () { later(450, function () { if (at < B.parts.length) next(); else finish(); }); }); }); }); }
+        later(250, function () { speak(["yes_" + n], function () { later(450, function () { if (at < B.parts.length) next(); else finish(); }); }); }); }); }
     function hop() { var d = $("pup"); if (!d) return; d.classList.remove("happy"); void d.getBoundingClientRect(); d.classList.add("happy"); }
     function finish() { choices.innerHTML = ""; heard.innerHTML = "&nbsp;"; ask.textContent = B.night ? "Count down with me!" : "It is ready!";
       if (!B.night) { view.classList.add("done"); hop(); end(); return; }
-      var c = 3; $("ship").classList.add("shake"); (function tick() { if (c === 0) { $("count").textContent = ""; play("blast"); speak("Blast off!"); $("ship").classList.remove("shake"); $("ship").classList.add("up"); later(2500, function () { var p = $("ship"); p.classList.remove("up"); p.classList.add("gone"); void p.getBoundingClientRect(); p.classList.add("space"); p.classList.remove("gone"); ask.textContent = "Puppy is in space!"; later(1000, end); }); return; }
-        $("count").textContent = c; var t = Date.now(); speak(String(c--), function () { later(Math.max(100, 950 - (Date.now() - t)), tick); }); })(); }
-    function end() { play("win"); $("winBig").textContent = B.big; $("winText").textContent = "You used 6 shapes: " + B.parts.map(function (p) { return p[0]; }).join(", ") + "."; $("other").textContent = B.nextText; win.hidden = false; card.classList.add("won"); $("other").focus({ preventScroll: true }); speak(B.night ? "You built a rocket! Well done!" : B.big + " Well done!"); }
+      var c = 3; $("ship").classList.add("shake"); (function tick() { if (c === 0) { $("count").textContent = ""; play("blast"); speak(["blast"]); $("ship").classList.remove("shake"); $("ship").classList.add("up"); later(2500, function () { var p = $("ship"); p.classList.remove("up"); p.classList.add("gone"); void p.getBoundingClientRect(); p.classList.add("space"); p.classList.remove("gone"); ask.textContent = "Puppy is in space!"; later(1000, end); }); return; }
+        $("count").textContent = c; var t = Date.now(); speak(["n" + c--], function () { later(Math.max(100, 950 - (Date.now() - t)), tick); }); })(); }
+    function end() { play("win"); $("winBig").textContent = B.big; $("winText").textContent = "You used 6 shapes: " + B.parts.map(function (p) { return p[0]; }).join(", ") + "."; $("other").textContent = B.nextText; win.hidden = false; card.classList.add("won"); $("other").focus({ preventScroll: true }); speak([B.win]); }
     function start(b) { run++; hush(); name = b; B = BUILDS[b]; at = 0; locked = true; win.hidden = true; card.classList.remove("pre", "won"); if (card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" });
-      basket.innerHTML = ""; B.parts.forEach(function () { basket.appendChild(document.createElement("span")); }); draw(); update(); choices.innerHTML = ""; heard.innerHTML = "&nbsp;"; ask.textContent = B.say; speak(B.say, function () { later(300, next); }); }
+      basket.innerHTML = ""; B.parts.forEach(function () { basket.appendChild(document.createElement("span")); }); draw(); update(); choices.innerHTML = ""; heard.innerHTML = "&nbsp;"; ask.textContent = B.say; ctx(); warm(); speak([B.go], function () { later(300, next); }); }
     Array.prototype.forEach.call(document.querySelectorAll("[data-build]"), function (b) { b.addEventListener("click", function () { start(b.getAttribute("data-build")); }); });
     $("again").addEventListener("click", function () { start(name); });
     $("other").addEventListener("click", function () { start(B.next); });
