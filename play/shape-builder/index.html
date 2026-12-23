@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shape Builder: Shapes Game for LKG Kids | VidyaPlay</title>
+  <meta name="description" content="Free shapes game for LKG kids (ages 3.5 to 5): find the circle, square, triangle, rectangle, oval and diamond to build a house and a rocket.">
+
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
+  <link rel="apple-touch-icon" href="../../vidyaplay-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=11">
+  <meta name="robots" content="noindex">  <!-- SAMPLE: remove at go live -->
+  <link rel="canonical" href="https://vidyaplay.in/play/shape-builder/">
+  <!-- Share preview (WhatsApp, Facebook and others) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidyaPlay">
+  <meta property="og:title" content="Shape Builder: Shapes Game for LKG Kids | VidyaPlay">
+  <meta property="og:description" content="Free shapes game for LKG kids (ages 3.5 to 5): find the circle, square, triangle, rectangle, oval and diamond to build a house and a rocket.">
+  <meta property="og:url" content="https://vidyaplay.in/play/shape-builder/">
+  <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VidyaPlay: free printable worksheets and learning games for Nursery and LKG">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    /* ===== Game: Shape Builder (only used on this page) ===== */
+    .start-box { display: none; }
+    .game-card.pre > :not(.start-box) { visibility: hidden; }
+    .game-card.pre .start-box { display: flex; visibility: visible; position: absolute; inset: 0; align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 5; padding: 12px; background: linear-gradient(180deg, #CDE6FB 0%, #F1F8FF 75%, #DDF0D8 100%); }
+    .game-card { scroll-margin-top: 66px; position: relative; max-width: 560px; margin: 0 auto 20px; padding: 14px 12px 16px; border-radius: 24px; background: #E8F1FB; text-align: center; overflow: hidden; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+    .game-ask { margin: 0; font-size: 21px; font-weight: 800; color: var(--navy); text-align: left; line-height: 1.2; }
+    .sound-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFFFFF; font-size: 22px; cursor: pointer; }
+    .btn-pair { display: flex; gap: 6px; flex: none; }
+    .say-word { margin: 8px 0 2px; min-height: 28px; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .say-word .no { color: #C0392B; }
+    @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
+    .score { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+    .basket { display: flex; gap: 4px; }
+    .basket span { width: 22px; height: 22px; border-radius: 50%; border: 2.5px dashed #9AA3B2; background: #FFFFFF; box-sizing: border-box; }
+    .basket span.on { background: #FFD54F; border: 2.5px solid #8A6508; }
+    .score-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .win[hidden] { display: none; }
+    .win-big { margin: 0; font-size: 28px; font-weight: 800; color: #E8456B; line-height: 1.15; }
+    .win-text { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+    .win-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .win-btns .button { border: 0; cursor: pointer; font-family: inherit; }
+    .btn-play { background: var(--orange); border: 0; cursor: pointer; font-family: inherit; }
+    .sb-title { margin: 0; font-family: "Baloo 2", inherit; font-size: 36px; font-weight: 800; color: #1E5BB8; line-height: 1.1; }
+    .sb-line { margin: 0 16px 4px; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .game-help { max-width: 560px; margin: 0 auto 24px; text-align: center; }
+    .game-help .buttons { margin-bottom: 14px; }
+    .parent-note { margin: 0 auto 28px; max-width: 560px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    .view { position: relative; border-radius: 18px; overflow: hidden; border: 3px solid #2C3550; line-height: 0; background: #CDE6FB; } .view svg { display: block; width: 100%; height: auto; }
+    .slot { fill: rgba(255,255,255,0.35); stroke: #6C7893; stroke-width: 2.5; stroke-dasharray: 7 6; }
+    .night .slot { fill: rgba(255,255,255,0.10); stroke: #B9C6E6; }
+    .slot.now { fill: #FFF3B0; stroke: #E8456B; stroke-width: 4; animation: glow 1s ease-in-out infinite; } .night .slot.now { fill: rgba(255,243,176,0.55); }
+    .slot.in { display: none; }
+    .part { opacity: 0; } .part.in { opacity: 1; } .part.in > g { transform-box: fill-box; transform-origin: center; animation: land 0.45s ease-out; }
+    .extra { opacity: 0; transition: opacity 0.4s 0.25s; } .part.in .extra { opacity: 1; }
+    .pup { transform-box: fill-box; transform-origin: bottom; } .pup.happy { animation: hop 0.45s ease-out 2; }
+    .fin { opacity: 0; transition: opacity 0.5s; } .done .fin { opacity: 1; }
+    .ship { transition: transform 2.6s cubic-bezier(.55,.05,.75,.4); } .ship.up { transform: translateY(-330px); } .ship.gone { transition: none; transform: translate(105px, 330px) scale(.5); } .ship.space { transition: transform 1.3s ease-out; transform: translate(105px, 74px) scale(.5); } .ship.shake { animation: shake 0.16s linear infinite; }
+    .count { font: 800 78px "Baloo 2", sans-serif; fill: #FFD54F; stroke: #17224D; stroke-width: 3; text-anchor: middle; }
+    @keyframes glow { 50% { stroke-opacity: 0.35; } } @keyframes land { 0% { transform: scale(1.35); } 60% { transform: scale(.94); } 100% { transform: scale(1); } }
+    @keyframes hop { 50% { transform: translateY(-14px); } } @keyframes shake { 50% { transform: translateX(2.5px); } }
+    .choices { display: flex; justify-content: center; align-items: center; min-height: 112px; gap: 14px; }
+    .choice { position: relative; flex: 0 1 98px; box-sizing: border-box; min-width: 0; height: 98px; border-radius: 22px; border: 4px solid #C9D3E4; background: #FFFFFF; box-shadow: 0 5px 0 #C9D3E4; cursor: grab; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: none; }
+    .choice svg { width: 78px; max-width: 100%; height: 78px; pointer-events: none; display: block; margin: auto; }
+    .choice:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+    .choice.away svg { opacity: 0.2; }
+    .choice.nope { animation: wiggle 0.45s ease-in-out; border-color: #E5533D; }
+    .choice.nope::after { content: "✕"; position: absolute; right: -8px; top: -8px; width: 30px; height: 30px; border-radius: 50%; background: #E5533D; color: #FFFFFF; font-size: 17px; font-weight: 800; line-height: 30px; }
+    .fly { position: fixed; z-index: 60; width: 86px; height: 86px; pointer-events: none; margin: 0; } .fly svg { width: 100%; height: 100%; display: block; } .fly.go { transition: left 0.42s ease-in-out, top 0.42s ease-in-out; }
+    .win { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 12px 12px; border-radius: 20px; background: #FFFFFF; } .win[hidden] { display: none; }
+    .game-card.won .choices, .game-card.won .say-word, .game-card.won .score { display: none; } .game-card.won .win { margin-top: 12px; }
+    .sb-go { font-size: 21px; padding: 14px 26px; border-radius: 40px; box-shadow: 0 6px 0 #C46F00; } .sb-go.two { background: #2A62C9; box-shadow: 0 6px 0 #1B418A; margin-top: 4px; }
+    .win > * { max-width: 100%; box-sizing: border-box; }
+    @media (prefers-reduced-motion: reduce) { .slot.now, .choice, .part.in > g, .pup, .ship.shake { animation: none !important; } }
+  </style>
+
+  <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
+  <script>
+    (function () {
+      var me = false;
+      try {
+        var q = location.search;
+        if (q.indexOf('vp_me=1') > -1) localStorage.setItem('vp_notrack', '1');
+        if (q.indexOf('vp_me=0') > -1) localStorage.removeItem('vp_notrack');
+        me = localStorage.getItem('vp_notrack') === '1';
+        if (q.indexOf('vp_me=') > -1) document.addEventListener('DOMContentLoaded', function () {
+          var n = document.createElement('div');
+          n.textContent = me ? 'This device is not counted in VidyaPlay visits any more.' : 'This device is counted again.';
+          n.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 16px;border-radius:12px;background:#13234A;color:#fff;font:16px sans-serif;text-align:center';
+          document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+        });
+      } catch (e) {}
+      if (me) return;
+      if (location.hostname !== 'vidyaplay.in' && location.hostname !== 'www.vidyaplay.in') return;
+      var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7E4JL762GG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+      gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-7E4JL762GG', {'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
+        gtag('event', 'worksheet_download', {'file_name': a.getAttribute('href').split('/').pop().split('?')[0], 'page_path': location.pathname});
+      }, true);
+    })();
+  </script>
+  <!-- VidyaPlay app (PWA) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2C3550">
+  <style>.vp-sticker-link { display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 999px; background: #FFF3C4; color: #8A4B00; font-weight: 800; text-decoration: none; min-height: 44px; box-sizing: border-box; }
+  .vp-earn { position: fixed; left: 50%; top: 42%; width: min(46vw, 200px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 11px #F4B400, 0 12px 30px rgba(0,0,0,.25); z-index: 9999; pointer-events: none; transform: translate(-50%, -50%) scale(0); }
+  .vp-spark { position: fixed; z-index: 9999; font-size: 22px; pointer-events: none; }
+  .vp-bump { animation: vpbump .5s ease-out 2; }
+  @keyframes vpbump { 50% { transform: scale(1.15); } }</style>
+
+  </head>
+<body>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <a class="topbar-logo" href="../../" aria-label="VidyaPlay home">
+      <span class="blue">Vidya</span><span class="pink">P</span><span class="orange">l</span><span class="green">a</span><span class="purple">y</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <div class="nav-item"><a href="../../nursery/">Nursery</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-nursery" aria-label="Open the Nursery menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-nursery">
+          <li><a href="../../nursery/pre-writing/">Writing readiness</a></li>
+          <li><a href="../../nursery/english/">English</a></li>
+          <li><a href="../../nursery/pre-maths/">Maths</a></li>
+          <li><a href="../../nursery/#art">Art and craft</a></li>
+          <li><a href="../../nursery/looking/">Thinking</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+          <li><a href="../../festivals/new-year/">New Year 🎆</a></li>
+        </ul></div>
+      <div class="nav-item"><a href="../../lkg/">LKG</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-lkg" aria-label="Open the LKG menu"><span aria-hidden="true">▾</span></button>
+        <ul class="nav-menu" id="menu-lkg">
+          <li><a href="../../lkg/english/">English</a></li>
+          <li><a href="../../play/phonics/">Phonics lessons</a></li>
+          <li><a href="../../lkg/maths/">Maths</a></li>
+          <li><a href="../../lkg/evs/">World around us (EVS)</a></li>
+          <li><a href="../../lkg/brain-games/">Thinking</a></li>
+          <li><a href="../../lkg/colouring/">Art and craft</a></li>
+          <li><a href="../../festivals/christmas/">Christmas 🎄</a></li>
+          <li><a href="../../festivals/new-year/">New Year 🎆</a></li>
+        </ul></div>
+      <a href="../../play/phonics/">Phonics</a>
+      <a href="../../play/" aria-current="page">Play</a>
+      <a href="../../shop/">Shop</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </header>
+
+  <main class="page page-wide">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> › <a href="../">Play</a> › <span>Shape Builder</span>
+    </nav>
+    <h1 class="page-title">Shape Builder</h1>
+    <p class="facts">LKG Maths · Shapes · Ages 3.5 to 5</p>
+    <section class="game-card pre" id="card" aria-label="Shape Builder game">
+      <div class="start-box">
+        <svg class="sb-art" viewBox="0 0 200 130" width="230" height="150" aria-hidden="true"><g stroke="#17224D" stroke-width="3.5" stroke-linejoin="round"><rect x="22" y="62" width="58" height="58" fill="#FFD98A"/><path d="M51 18 88 62H14Z" fill="#E5533D"/><rect x="42" y="86" width="18" height="34" fill="#8A5A34"/><rect x="128" y="48" width="36" height="62" fill="#F4F7FB"/><path d="M146 8 166 48H126Z" fill="#E5533D"/><circle cx="146" cy="68" r="10" fill="#8EC9F7"/><ellipse cx="146" cy="119" rx="8" ry="10" fill="#FF9F1C"/></g></svg>
+        <p class="sb-title">Shape Builder</p>
+        <p class="sb-line">Help Puppy build with shapes!</p>
+        <button class="button btn-play sb-go" data-build="house" type="button">🏠 Build a house</button>
+        <button class="button btn-play sb-go two" data-build="rocket" type="button">🚀 Build a rocket</button>
+      </div>
+      <div class="game-top">
+        <p class="game-ask" id="ask">Find the square!</p>
+        <span class="btn-pair"><button class="sound-btn" id="hear" type="button" aria-label="Hear the question">🗣️</button>
+        <button class="sound-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on">🔊</button></span>
+      </div>
+      <div class="view" id="view"></div>
+      <p class="say-word" id="heard" aria-live="polite">&nbsp;</p>
+      <div class="choices" id="choices"></div>
+      <div class="score">
+        <div class="basket" id="basket" aria-hidden="true"></div>
+        <p class="score-text" id="score" aria-live="polite">0 of 6 done</p>
+      </div>
+      <div class="win" id="win" hidden>
+        <p class="win-big" id="winBig">You built a house!</p>
+        <p class="win-text" id="winText">You used 6 shapes.</p>
+        <div class="win-btns"><button class="button btn-play" id="other" type="button">🚀 Now build a rocket</button>
+        <button class="button btn-blue" id="again" type="button">Build again</button></div>
+      </div>
+    </section>
+    <div class="game-help">
+      <div class="buttons">
+        <a class="button btn-download" href="../../lkg/maths/shapes/">Shapes worksheets</a>
+        <a class="button btn-blue" href="../">More games</a>
+      </div>
+    </div>
+    <p class="parent-note">
+      <strong>For parents:</strong> say the shape name together each time. Then look around your home: which shape is the door? Which shape is the clock?
+    </p>
+  </main>
+  <footer class="footer">
+    <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
+    <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    // Shape Builder: Puppy builds a house, then a rocket. Hear a shape name, tap or drag that shape into the glowing place. 6 shapes in each build.
+    var S = {                                                       // every shape drawn in a box around 0,0: w and h are the full size
+      circle: function (w) { return '<circle r="' + w / 2 + '"/>'; },
+      oval: function (w, h) { return '<ellipse rx="' + w / 2 + '" ry="' + h / 2 + '"/>'; },
+      square: function (w) { return '<rect x="' + -w / 2 + '" y="' + -w / 2 + '" width="' + w + '" height="' + w + '"/>'; },
+      rectangle: function (w, h) { return '<rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '"/>'; },
+      triangle: function (w, h) { return '<path d="M0 ' + -h / 2 + 'L' + w / 2 + " " + h / 2 + "H" + -w / 2 + 'Z"/>'; },
+      diamond: function (w, h) { return '<path d="M0 ' + -h / 2 + "L" + w / 2 + " 0L0 " + h / 2 + "L" + -w / 2 + ' 0Z"/>'; } };
+    var SIZE = { circle: [66, 66], oval: [48, 72], square: [62, 62], rectangle: [76, 40], triangle: [76, 66], diamond: [54, 74] }, NAMES = Object.keys(S);
+    // shape, what it makes, x, y, width, height, colour, little details that appear with it
+    var BUILDS = {
+      house: { say: "Let's build a house!", big: "You built a house!", next: "rocket", nextText: "🚀 Now build a rocket", parts: [
+        ["square", "the wall", 190, 194, 124, 124, "#FFD98A", ""],
+        ["triangle", "the roof", 190, 96, 158, 72, "#E5533D", ""],
+        ["rectangle", "the door", 162, 221, 38, 70, "#8A5A34", '<circle cx="12" cy="4" r="3.5" fill="#FFD54F" stroke-width="1.5"/>'],
+        ["circle", "the window", 219, 184, 44, 44, "#8EC9F7", '<path d="M-22 0H22M0 -22V22" fill="none"/>'],
+        ["oval", "the tree", 312, 172, 58, 92, "#5DBB63", ""],
+        ["diamond", "the kite", 58, 62, 44, 60, "#9B6FD6", '<path d="M0 30q-12 12 0 22t0 22" fill="none"/>']] },
+      rocket: { say: "Let's build a rocket!", big: "Blast off! You built a rocket!", next: "house", nextText: "🏠 Build a house", night: true, parts: [
+        ["rectangle", "the body", 180, 150, 68, 122, "#F4F7FB", '<path d="M-34 24-58 66V74H-34ZM34 24 58 66V74H34Z" fill="#2A62C9" transform="translate(0,-13)"/>'],
+        ["triangle", "the top", 180, 57, 82, 62, "#E5533D", ""],
+        ["circle", "the window", 180, 122, 46, 46, "#8EC9F7", "face"],
+        ["square", "the door", 180, 181, 40, 40, "#FFD54F", '<circle cx="12" r="3.5" fill="#17224D"/>'],
+        ["diamond", "a shining star", 66, 74, 40, 56, "#FFE27A", ""],
+        ["oval", "the fire", 180, 243, 34, 62, "#FF9F1C", '<ellipse cy="6" rx="8" ry="17" fill="#FFE27A" stroke="none"/>']] } };
+    function $(id) { return document.getElementById(id); }
+    var view = $("view"), ask = $("ask"), choices = $("choices"), basket = $("basket"), scoreText = $("score"), heard = $("heard"), win = $("win"), card = $("card"), soundBtn = $("sound");
+    var B, name = "house", at = 0, locked = true, soundOn = true, audio = null, voice = null, run = 0;
+
+    // ---- sounds: short tones + recorded clip (yes) + the device voice for shape names ----
+    function tone(f, e, s, l, v) { var t = audio.currentTime + s, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(e, t + l);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + l);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + l + 0.02); }
+    function play(kind) { if (!soundOn) return; try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume();
+      if (kind === "put") { tone(180, 120, 0, 0.1, 0.35); tone(700, 900, 0.1, 0.16, 0.18); }
+      if (kind === "nope") { tone(330, 260, 0, 0.14, 0.3); tone(260, 190, 0.14, 0.2, 0.3); }
+      if (kind === "blast") { tone(70, 240, 0, 2.4, 0.3); tone(110, 420, 0.2, 2.2, 0.12); }
+      if (kind === "win") { tone(523, 530, 0, 0.18, 0.25); tone(659, 665, 0.16, 0.18, 0.25); tone(784, 790, 0.32, 0.35, 0.25); }
+    } catch (e) {} }
+    function pickVoice() { var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function (v) { return /^en[-_]IN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_](GB|US)/i.test(v.lang); })[0] || null; }
+    if (window.speechSynthesis) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+    var yes = new Audio("../../audio/voice/yes.mp3"); yes.preload = "auto";
+    function hush() { yes.pause(); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    function speak(t, then) { if (!soundOn || !window.speechSynthesis) { if (then) setTimeout(then, 700); return; }
+      var fin = false; function end() { if (!fin) { fin = true; if (then) then(); } }
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "en-IN"; if (voice) u.voice = voice; u.rate = 0.85; u.onend = end; u.onerror = end; window.speechSynthesis.speak(u); setTimeout(end, 900 + t.length * 110); } catch (e) { end(); } }
+    soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇";
+      soundBtn.setAttribute("aria-pressed", soundOn); soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off"); if (!soundOn) hush(); });
+    $("hear").addEventListener("click", function () { if (!locked) { hush(); speak(question()); } });
+
+    // ---- picture ----
+    function shuffle(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    function later(ms, fn) { var r = run; setTimeout(function () { if (r === run) fn(); }, ms); }       // a new game stops the old one's timers
+    function an(s) { return (s === "oval" ? "an " : "a ") + s; }
+    function question() { return "Let's make " + B.parts[at][1] + ". Find the " + B.parts[at][0] + "!"; }
+    function pup(x, y, w) { return '<g class="pup" id="pup"><image href="dog.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w * 352 / 338 + '"/><g transform="translate(' + (x + w * 0.5) + "," + (y + w * 0.11) + ") rotate(-6) scale(" + w / 100 + ')" stroke="#17224D" stroke-width="3" stroke-linejoin="round"><path d="M-25 3C-25 -28 25 -28 25 3Z" fill="#FFC83D"/><path d="M-32 3H32V9H-32Z" fill="#FFB000"/></g></g>'; }
+    function draw() {
+      var slots = "", parts = "", sky = "";
+      B.parts.forEach(function (p, i) { var body = S[p[0]](p[4], p[5]), x = p[7];
+        if (x === "face") x = '<clipPath id="porthole"><circle r="21"/></clipPath><g clip-path="url(#porthole)"><image href="dog.webp" x="-41" y="-27" width="80" height="83"/></g><circle r="23" fill="none"/>';
+        var g = '<g transform="translate(' + p[2] + "," + p[3] + ')"', one = g + ' class="part" id="part' + i + '"><g fill="' + p[6] + '" stroke="#17224D" stroke-width="3" stroke-linejoin="round">' + body + '<g class="extra">' + x + "</g></g></g>";
+        slots += g + ' class="slot" id="slot' + i + '">' + body + "</g>"; if (B.night && p[0] === "diamond") sky += one; else parts += one; });
+      var back = B.night ? '<rect width="360" height="290" fill="#1D2B5E"/><g fill="#FFFFFF"><circle cx="30" cy="30" r="2"/><circle cx="110" cy="28" r="2.5"/><circle cx="258" cy="22" r="2"/><circle cx="335" cy="120" r="2.5"/><circle cx="28" cy="150" r="2"/><circle cx="110" cy="130" r="2"/><circle cx="262" cy="150" r="2"/></g><circle cx="304" cy="62" r="27" fill="#FFF3C4"/><circle cx="296" cy="55" r="5" fill="#EBD998"/><circle cx="312" cy="70" r="7" fill="#EBD998"/><path d="M0 268H360V290H0Z" fill="#6A7590"/><path d="M110 262H250V274H110Z" fill="#A9B4CC" stroke="#17224D" stroke-width="3"/>'
+        : '<rect width="360" height="290" fill="#BFE3FB"/><circle cx="322" cy="40" r="20" fill="#FFD54F"/><g fill="#FFFFFF"><ellipse cx="130" cy="34" rx="28" ry="10"/><ellipse cx="146" cy="26" rx="16" ry="10"/><ellipse cx="256" cy="52" rx="20" ry="8"/></g><path d="M0 256H360V290H0Z" fill="#7CC96B"/><path d="M306 206H318V258H306Z" fill="#8A5A34" stroke="#17224D" stroke-width="3"/>';
+      var fin = B.night ? '<text class="count" id="count" x="290" y="205"></text>' : '<g class="fin" font-size="24"><text x="96" y="282">🌼</text><text x="226" y="284">🌷</text><text x="262" y="280">🌼</text></g>';
+      view.className = "view" + (B.night ? " night" : "");
+      view.innerHTML = '<svg viewBox="0 0 360 290" role="img" aria-label="Puppy is building ' + (B.night ? "a rocket" : "a house") + '">' + back + slots + sky + '<g class="ship" id="ship">' + parts + "</g>" + (B.night ? "" : pup(14, 178, 84)) + fin + "</svg>"; }
+    function update() { for (var i = 0; i < basket.children.length; i++) basket.children[i].className = i < at ? "on" : ""; scoreText.textContent = at + " of " + B.parts.length + " done"; }
+
+    // ---- one shape at a time ----
+    function icon(n, col, size) { return '<svg viewBox="-43 -43 86 86"><g fill="' + col + '" stroke="#17224D" stroke-width="3" stroke-linejoin="round">' + S[n](size[0], size[1]) + "</g></svg>"; }
+    function next() { var p = B.parts[at], n = p[0]; $("slot" + at).classList.add("now"); ask.textContent = "Find the " + n + "!"; heard.textContent = "It makes " + p[1] + "."; choices.innerHTML = "";
+      var wrong = NAMES.filter(function (s) { return s !== n && !(n === "rectangle" && s === "square"); }), k = 72 / Math.max(p[4], p[5]);      // a square is a rectangle too, so it is never a wrong answer there
+      shuffle([n].concat(shuffle(wrong).slice(0, 2))).forEach(function (s) { var b = document.createElement("button"); b.type = "button"; b.className = "choice"; b.setAttribute("data-shape", s); b.setAttribute("aria-label", s);
+        b.innerHTML = icon(s, p[6], s === n ? [p[4] * k, p[5] * k] : SIZE[s]); grab(b, s); choices.appendChild(b); });
+      locked = false; speak(question()); }
+    function grab(b, s) { var f = null, x0, y0, moved = false, skip = false;                            // tap it, or drag it on to the picture
+      function put(e) { f.style.left = e.clientX - 43 + "px"; f.style.top = e.clientY - 43 + "px"; }
+      function drop() { if (f) f.remove(); f = null; b.classList.remove("away"); }
+      b.addEventListener("pointerdown", function (e) { if (locked) return; x0 = e.clientX; y0 = e.clientY; moved = false; skip = false; try { b.setPointerCapture(e.pointerId); } catch (x) {} b.onpointermove = move; });
+      function move(e) { if (locked) return; if (!moved && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) < 12) return;
+        if (!f) { moved = true; f = document.createElement("div"); f.className = "fly"; f.innerHTML = b.innerHTML; document.body.appendChild(f); b.classList.add("away"); } put(e); }
+      b.addEventListener("pointerup", function (e) { b.onpointermove = null; if (!moved) return; skip = true; var r = view.getBoundingClientRect(), box = f && f.getBoundingClientRect();
+        var over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom + 10; drop(); if (over && !locked) answer(s, b, box); setTimeout(function () { skip = false; }, 60); });
+      b.addEventListener("pointercancel", function () { b.onpointermove = null; drop(); });
+      b.addEventListener("click", function () { if (!skip && !locked) answer(s, b, b.querySelector("svg").getBoundingClientRect()); }); }
+    function answer(s, b, from) { var p = B.parts[at], n = p[0];
+      if (s !== n) { heard.innerHTML = '<span class="no">That is ' + an(s) + ".</span> Find the " + n + "!"; b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); play("nope"); hush();
+        speak("That is " + an(s) + ". Find the " + n + "!"); later(1600, function () { b.classList.remove("nope"); }); return; }
+      locked = true; hush(); var i = at, t = $("slot" + i).getBoundingClientRect(), f = document.createElement("div"); f.className = "fly"; f.innerHTML = b.innerHTML; f.style.left = from.left + "px"; f.style.top = from.top + "px"; document.body.appendChild(f); b.classList.add("away");
+      void f.offsetWidth; f.classList.add("go"); f.style.left = t.left + t.width / 2 - 43 + "px"; f.style.top = t.top + t.height / 2 - 43 + "px";
+      setTimeout(function () { f.remove(); }, 440);
+      later(430, function () { play("put"); $("slot" + i).classList.add("in"); $("part" + i).classList.add("in"); at++; update(); heard.textContent = n.charAt(0).toUpperCase() + n.slice(1) + "! It is " + p[1] + "."; hop();
+        if (soundOn) { try { yes.currentTime = 0; } catch (e) {} var q = yes.play(); if (q && q.catch) q.catch(function () {}); }
+        later(800, function () { speak(n + "!", function () { later(450, function () { if (at < B.parts.length) next(); else finish(); }); }); }); }); }
+    function hop() { var d = $("pup"); if (!d) return; d.classList.remove("happy"); void d.getBoundingClientRect(); d.classList.add("happy"); }
+    function finish() { choices.innerHTML = ""; heard.innerHTML = "&nbsp;"; ask.textContent = B.night ? "Count down with me!" : "It is ready!";
+      if (!B.night) { view.classList.add("done"); hop(); end(); return; }
+      var c = 3; $("ship").classList.add("shake"); (function tick() { if (c === 0) { $("count").textContent = ""; play("blast"); speak("Blast off!"); $("ship").classList.remove("shake"); $("ship").classList.add("up"); later(2500, function () { var p = $("ship"); p.classList.remove("up"); p.classList.add("gone"); void p.getBoundingClientRect(); p.classList.add("space"); p.classList.remove("gone"); ask.textContent = "Puppy is in space!"; later(1000, end); }); return; }
+        $("count").textContent = c; var t = Date.now(); speak(String(c--), function () { later(Math.max(100, 950 - (Date.now() - t)), tick); }); })(); }
+    function end() { play("win"); $("winBig").textContent = B.big; $("winText").textContent = "You used 6 shapes: " + B.parts.map(function (p) { return p[0]; }).join(", ") + "."; $("other").textContent = B.nextText; win.hidden = false; card.classList.add("won"); $("other").focus({ preventScroll: true }); speak(B.night ? "You built a rocket! Well done!" : B.big + " Well done!"); }
+    function start(b) { run++; hush(); name = b; B = BUILDS[b]; at = 0; locked = true; win.hidden = true; card.classList.remove("pre", "won"); if (card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" });
+      basket.innerHTML = ""; B.parts.forEach(function () { basket.appendChild(document.createElement("span")); }); draw(); update(); choices.innerHTML = ""; heard.innerHTML = "&nbsp;"; ask.textContent = B.say; speak(B.say, function () { later(300, next); }); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-build]"), function (b) { b.addEventListener("click", function () { start(b.getAttribute("data-build")); }); });
+    $("again").addEventListener("click", function () { start(name); });
+    $("other").addEventListener("click", function () { start(B.next); });
+    B = BUILDS.house; draw();
+    window.__shape = function () { return { at: at, locked: locked, want: B.parts[at] ? B.parts[at][0] : null, won: !win.hidden }; };   // used by playtest.py
+  })();
+  </script>
+<!-- nav-menu -->
+  <script>
+    // Dropdown menu: tap the arrow to open or close; Escape or a tap outside closes it
+    (function () {
+      var btns = document.querySelectorAll('.nav-toggle');
+      function closeAll(except) {
+        btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('open'); } });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          closeAll(b); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.parentNode.classList.toggle('open', open);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+<!-- vp-progress -->
+  <script>
+    // Progress (her ask 19 Nov): when the win box shows, remember this game on THIS device only (no data is sent)
+    (function () {
+      var slug = location.pathname.split("/").filter(Boolean).pop();
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box || !slug) return;
+      function mark() { try { var d = JSON.parse(localStorage.getItem("vp_played") || "{}"); d[slug] = (d[slug] || 0) + 1; localStorage.setItem("vp_played", JSON.stringify(d)); } catch (e) {} }
+      new MutationObserver(function () { if (!box.hidden) mark(); }).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+    })();
+  </script>
+  <!-- VidyaPlay app: offline + stickers -->
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+      }
+      if (!/^\/play\/[^/]+\//.test(location.pathname) || /\/play\/stickers\//.test(location.pathname)) return;
+      var box = document.getElementById("win") || document.getElementById("end");
+      if (!box) return;
+      function today() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+      new MutationObserver(function () {
+        if (box.hidden) return;
+        try { var d = JSON.parse(localStorage.getItem("vp_days") || "[]"), k = today();
+          if (d.indexOf(k) < 0) { d.push(k); localStorage.setItem("vp_days", JSON.stringify(d.slice(-200))); } } catch (e) {}
+        var a = box.querySelector(".vp-sticker-link");
+        if (!a) { a = document.createElement("a"); a.className = "vp-sticker-link"; a.href = "/play/stickers/"; a.textContent = "⭐ You won a sticker! See my sticker book"; box.appendChild(a); }
+        if (!box.dataset.vpEarned) { box.dataset.vpEarned = "1"; setTimeout(function () { earn(a); }, 600); }
+      }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function () { if (box.hidden) delete box.dataset.vpEarned; }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+      // the game's sticker pops up big, spins, then flies into the sticker-book button (her pick 12 Dec)
+      function earn(link) {
+        if (!document.body.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { link.classList.add("vp-bump"); return; }
+        var slug = location.pathname.split("/").filter(Boolean)[1]; if (!slug) return;
+        var s = document.createElement("img"); s.className = "vp-earn"; s.alt = ""; s.src = "/images/games/" + slug + ".webp";
+        s.onerror = function () { s.remove(); link.classList.add("vp-bump"); };
+        s.onload = function () {
+          var c = "translate(-50%, -50%) ";
+          s.animate([{ transform: c + "scale(0) rotate(-200deg)" }, { transform: c + "scale(1.25) rotate(15deg)", offset: 0.65 }, { transform: c + "scale(1) rotate(0deg)" }],
+                    { duration: 750, easing: "ease-out", fill: "forwards" }).onfinish = function () {
+            setTimeout(function () {
+              var r = link.getBoundingClientRect(), dx = r.left + 26 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight * 0.42;
+              s.animate([{ transform: c + "scale(1)", opacity: 1 }, { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.15)", opacity: 0.7 }],
+                        { duration: 650, easing: "ease-in", fill: "forwards" }).onfinish = function () {
+                s.remove(); link.classList.add("vp-bump");
+                for (var i = 0; i < 6; i++) {
+                  var k = document.createElement("span"); k.className = "vp-spark"; k.textContent = i % 2 ? "✨" : "⭐";
+                  k.style.left = (r.left + 20) + "px"; k.style.top = (r.top + r.height / 2 - 12) + "px"; document.body.appendChild(k);
+                  var ang = i / 6 * Math.PI * 2;
+                  k.animate([{ transform: "translate(0,0) scale(.6)", opacity: 1 }, { transform: "translate(" + Math.cos(ang) * 50 + "px," + Math.sin(ang) * 50 + "px) scale(1.1)", opacity: 0 }], { duration: 700, easing: "ease-out", fill: "forwards" }).onfinish = (function (x) { return function () { x.remove(); }; })(k);
+                }
+              };
+            }, 700);
+          };
+        };
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
