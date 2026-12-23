@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Animal Lift: Counting Game for LKG Kids | VidyaPlay</title>
-  <meta name="description" content="Free counting game for LKG kids (ages 3.5 to 5): ride the lift up from 21 to 30 and down from 10 to 1. Tap the next floor and meet an animal friend.">
+  <meta name="description" content="Free counting game for LKG kids (ages 3.5 to 5): ride the lift up from 1 to 50 and down from 10 to 1. Tap the next floor and meet an animal.">
 
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../../vidyaplay-icon-512.png">
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VidyaPlay">
   <meta property="og:title" content="Animal Lift: Counting Game for LKG Kids | VidyaPlay">
-  <meta property="og:description" content="Free counting game for LKG kids (ages 3.5 to 5): ride the lift up from 21 to 30 and down from 10 to 1. Tap the next floor and meet an animal friend.">
+  <meta property="og:description" content="Free counting game for LKG kids (ages 3.5 to 5): ride the lift up from 1 to 50 and down from 10 to 1. Tap the next floor and meet an animal.">
   <meta property="og:url" content="https://vidyaplay.in/play/animal-lift/">
   <meta property="og:image" content="https://vidyaplay.in/images/og-vidyaplay.jpg">
   <meta property="og:image:width" content="1200">
@@ -100,6 +100,8 @@
     .game-help { max-width: 560px; margin: 0 auto 24px; text-align: center; }
     .game-help .buttons { margin-bottom: 14px; }
     .parent-note { margin: 0 auto 28px; max-width: 560px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
+    .sb-trips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; width: 100%; max-width: 380px; margin-top: 4px; } .sb-trips .sb-go { width: 100%; box-sizing: border-box; min-width: 0; margin: 0; padding: 14px 2px; font-size: clamp(16px, 5vw, 20px); white-space: nowrap; }
+    .win > * { max-width: 100%; box-sizing: border-box; }
     @media (prefers-reduced-motion: reduce) { .choice, .lift, .lift img, .sb-lift, .floor .sign b { animation: none !important; } .bld, .door { transition-duration: 0.2s; } }
   </style>
 
@@ -193,8 +195,14 @@
         <div class="sb-lift" aria-hidden="true"><span class="sb-rope"></span><img src="bear.webp" alt="" width="120" height="150"></div>
         <p class="sb-title">Animal Lift</p>
         <p class="sb-line">Bear is visiting his friends. Which floor comes next?</p>
-        <button class="button btn-play sb-go" data-trip="up" type="button">⬆️ Go up: 21 to 30</button>
-        <button class="button btn-play sb-go down" data-trip="down" type="button">⬇️ Come down: 10 to 1</button>
+        <div class="sb-trips">
+          <button class="button btn-play sb-go" data-trip="up1" type="button">⬆️ 1 to 10</button>
+          <button class="button btn-play sb-go down" data-trip="down" type="button">⬇️ 10 to 1</button>
+          <button class="button btn-play sb-go" data-trip="up11" type="button">⬆️ 11 to 20</button>
+          <button class="button btn-play sb-go" data-trip="up21" type="button">⬆️ 21 to 30</button>
+          <button class="button btn-play sb-go" data-trip="up31" type="button">⬆️ 31 to 40</button>
+          <button class="button btn-play sb-go" data-trip="up41" type="button">⬆️ 41 to 50</button>
+        </div>
       </div>
       <div class="game-top">
         <p class="game-ask" id="ask">Which floor comes next?</p>
@@ -237,14 +245,16 @@
   <script>
   (function () {
     // Animal Lift: the lift counts floor by floor (up = forward, down = backward) and stops 5 times: the child taps the next floor number, the door opens and an animal says hello.
-    var TRIPS = {   // from, to, lowest and highest floor of the building; the lift counts by itself between the 5 questions
-      up:   { from: 21, to: 30, lo: 19, hi: 30, go: "go_up", win: "win_up", ask: "Going up! Which floor comes next?", big: "You reached the top!", text: "You counted forward from 21 to 30.", next: "down", nextText: "⬇️ Now come down: 10 to 1" },
-      down: { from: 10, to: 1, lo: 1, hi: 12, go: "go_down", win: "win_down", ask: "Going down! Which floor comes next?", big: "You came all the way down!", text: "You counted backward from 10 to 1.", next: "up", nextText: "⬆️ Now go up: 21 to 30" } };
+    var TRIPS = {};   // from, to, lowest and highest floor of the building; the lift counts by itself between the 5 questions
+    function trip_(key, from, to, next, nextText) { var up = to > from; TRIPS[key] = { from: from, to: to, lo: Math.max(1, Math.min(from, to) - 2), hi: up ? to : from + 2, go: up ? "go_up" : "go_down", win: up ? "win_up" : "win_down", ask: up ? "Going up! Which floor comes next?" : "Going down! Which floor comes next?",
+      big: up ? "You reached the top!" : "You came all the way down!", text: "You counted " + (up ? "forward" : "backward") + " from " + from + " to " + to + ".", next: next, nextText: nextText }; }
+    trip_("up1", 1, 10, "down", "⬇️ Now come down: 10 to 1"); trip_("down", 10, 1, "up11", "⬆️ Now go up: 11 to 20"); trip_("up11", 11, 20, "up21", "⬆️ Go higher: 21 to 30");
+    trip_("up21", 21, 30, "up31", "⬆️ Go higher: 31 to 40"); trip_("up31", 31, 40, "up41", "⬆️ Go higher: 41 to 50"); trip_("up41", 41, 50, "up1", "⬆️ Start again: 1 to 10");
     var ANIMALS = ["dog", "cat", "rabbit", "monkey", "lion", "elephant", "giraffe", "zebra", "frog", "parrot", "penguin", "duck", "cow", "pig", "tiger", "horse", "goat", "owl", "hen", "fox", "kangaroo", "tortoise"];
     var WALLS = ["#FDE3EC", "#DDEBFB", "#DFF3E2", "#FFF0D3", "#EBE2FA"], DOORS = ["#F48FB1", "#7FB3F0", "#7CC98A", "#F7B955", "#B79BE8"], ROUNDS = 5;
     function $(id) { return document.getElementById(id); }
     var bld = $("bld"), lift = $("lift"), disp = $("disp"), ask = $("ask"), choices = $("choices"), basket = $("basket"), scoreText = $("score"), heard = $("heard"), win = $("win"), card = $("card"), soundBtn = $("sound");
-    var trip, name = "up", at, dir, asks = [], done = 0, locked = true, soundOn = true, audio = null, run = 0, floors = {}, who = {};
+    var trip, name = "up1", at, dir, asks = [], done = 0, locked = true, soundOn = true, audio = null, run = 0, floors = {}, who = {};
 
     // ---- sounds: short tones + Lauren's clips (audio/n1 to n50, hi_dog ..., and the shared yes and try_again) ----
     function tone(f, e, s, l, v) { var t = audio.currentTime + s, o = audio.createOscillator(), g = audio.createGain();
@@ -315,7 +325,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-trip]"), function (b) { b.addEventListener("click", function () { start(b.getAttribute("data-trip")); }); });
     $("again").addEventListener("click", function () { start(name); });
     $("other").addEventListener("click", function () { start(trip.next); });
-    trip = TRIPS.up; dir = 1; at = 21; build(); place(21, true);
+    trip = TRIPS.up21; dir = 1; at = 21; build(); place(21, true);
     window.addEventListener("resize", function () { place(at, true); });
     window.__lift = function () { return { at: at, dir: dir, locked: locked, done: done, asks: asks.slice(), won: !win.hidden }; };   // used by playtest.py
   })();
