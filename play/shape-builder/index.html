@@ -57,9 +57,9 @@
     .game-help .buttons { margin-bottom: 14px; }
     .parent-note { margin: 0 auto 28px; max-width: 560px; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 16px; }
     .view { position: relative; border-radius: 18px; overflow: hidden; border: 3px solid #2C3550; line-height: 0; background: #CDE6FB; } .view svg { display: block; width: 100%; height: auto; }
-    .slot { fill: rgba(255,255,255,0.35); stroke: #6C7893; stroke-width: 2.5; stroke-dasharray: 7 6; }
-    .night .slot { fill: rgba(255,255,255,0.10); stroke: #B9C6E6; }
-    .slot.now { fill: #FFF3B0; stroke: #E8456B; stroke-width: 4; animation: glow 1s ease-in-out infinite; } .night .slot.now { fill: rgba(255,243,176,0.55); }
+    .slot { fill: rgba(255,255,255,0.55); stroke: #4A5673; stroke-width: 2.5; stroke-dasharray: 7 6; }
+    .night .slot { fill: rgba(150,170,215,0.35); stroke: #8FA0C8; }
+    .slot.now { fill: #FFF3B0; stroke: #E8456B; stroke-width: 4; animation: glow 1s ease-in-out infinite; } .night .slot.now { fill: rgba(255,243,176,0.92); }
     .slot.in { display: none; }
     .part { opacity: 0; } .part.in { opacity: 1; } .part.in > g { transform-box: fill-box; transform-origin: center; animation: land 0.45s ease-out; }
     .extra { opacity: 0; transition: opacity 0.4s 0.25s; } .part.in .extra { opacity: 1; }
@@ -283,7 +283,7 @@
         : '<rect width="360" height="290" fill="#BFE3FB"/><circle cx="322" cy="40" r="20" fill="#FFD54F"/><g fill="#FFFFFF"><ellipse cx="130" cy="34" rx="28" ry="10"/><ellipse cx="146" cy="26" rx="16" ry="10"/><ellipse cx="256" cy="52" rx="20" ry="8"/></g><path d="M0 256H360V290H0Z" fill="#7CC96B"/><path d="M306 206H318V258H306Z" fill="#8A5A34" stroke="#17224D" stroke-width="3"/>';
       var fin = B.night ? '<text class="count" id="count" x="290" y="205"></text>' : '<g class="fin" font-size="24"><text x="96" y="282">🌼</text><text x="226" y="284">🌷</text><text x="262" y="280">🌼</text></g>';
       view.className = "view" + (B.night ? " night" : "");
-      view.innerHTML = '<svg viewBox="0 0 360 290" role="img" aria-label="Puppy is building ' + (B.night ? "a rocket" : "a house") + '">' + back + slots + sky + '<g class="ship" id="ship">' + parts + "</g>" + (B.night ? "" : pup(14, 178, 84)) + fin + "</svg>"; }
+      view.innerHTML = '<svg viewBox="0 0 360 290" role="img" aria-label="Puppy is building ' + (B.night ? "a rocket" : "a house") + '">' + back + sky + '<g class="ship" id="ship">' + parts + "</g>" + slots + (B.night ? "" : pup(14, 178, 84)) + fin + "</svg>"; }
     function update() { for (var i = 0; i < basket.children.length; i++) basket.children[i].className = i < at ? "on" : ""; scoreText.textContent = at + " of " + B.parts.length + " done"; }
 
     // ---- one shape at a time ----
