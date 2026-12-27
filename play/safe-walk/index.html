@@ -91,6 +91,7 @@
     .win .vp-sticker-link { display: none !important; }  /* SAMPLE: the sticker is made at go live, then remove this line */
     .view .lookv { position: relative; display: block; width: 100%; height: 236px; } .view .lookv .bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: 50% 60%; } .view .lookv .boy { position: absolute; left: 50%; bottom: 4px; height: 196px; max-width: none; transform: translateX(-50%); } .view .lookv .flip { transform: translateX(-50%) scaleX(-1); }
     .school { width: min(300px, 86%); height: auto; }
+    .view .duo { display: flex; align-items: flex-end; justify-content: center; gap: 34px; height: 224px; } .view .duo img { max-width: 46%; height: 212px; } .view .duo img.red, .view .duo img.green { height: 218px; } .view .duo img.ball { height: 104px; margin-bottom: 4px; }
   </style>
 
   <!-- Google Analytics (only on vidyaplay.in; analytics cookies, no ads; worksheet downloads; owner devices skipped) -->
@@ -179,7 +180,7 @@
     <h1 class="page-title">Walk to School Safely</h1>
     <p class="facts">LKG EVS · Road safety · Ages 3.5 to 5</p>
     <section class="game-card pre" id="card" aria-label="Walk to School Safely game">
-      <div class="start-box"><img src="start.webp" width="230" height="230" alt="">
+      <div class="start-box"><img src="arun-start.webp" width="230" height="230" alt="">
         <p class="sb-title">Walk to School Safely</p><p class="sb-line">Help Arun cross the road. 6 safe steps!</p>
         <button class="button btn-play" id="go" type="button">🚸 Start walking</button></div>
       <div class="game-top"><p class="game-ask" id="ask">&nbsp;</p>
@@ -211,14 +212,15 @@
     // Walk to School Safely: 6 road safety steps for LKG. No timer, no losing: a wrong tap explains why and the child tries again. India: look RIGHT, left, right.
     function $(i) { return document.getElementById(i); }
     function img(n) { return '<img src="' + n + '.webp" alt="" draggable="false">'; }
-    function look(d) { return d ? '<span class="lookv"><img class="bg" src="zebra.webp" alt=""><img class="boy' + (d === "l" ? " flip" : "") + '" src="look.webp" alt=""></span>' : img("wait"); }   // the boy faces the road, so his right is the child's right
-    function man(go) { return img(go ? "green" : "red"); }
+    function look(d) { return d ? '<span class="lookv"><img class="bg" src="zebra.webp" alt=""><img class="boy' + (d === "l" ? " flip" : "") + '" src="arun-look.webp" alt=""></span>' : img("arun-wait"); }   // the boy faces the road, so his right is the child's right
+    function arun(n) { return '<span class="duo"><img src="arun-look.webp" alt=""><img class="' + n + '" src="' + n + '.webp" alt=""></span>'; }   // the same boy in every question, looking at the thing
+    function man(go) { return arun(go ? "green" : "red"); }
     var STEPS = [
-      { ask: "Who helps you cross the road?", view: function () { return img("wait"); }, picks: [["dog", img("dog"), "dog", "A dog cannot help us cross."], ["ball", img("ball"), "ball", "A ball cannot help us cross."], ["mum", img("mother"), "grown-up", ""]], ans: "mum", yes: "Yes! Always hold a grown-up's hand." },
-      { ask: "Where do we walk?", view: function () { return img("wait"); }, picks: [["footpath", img("footpath"), "footpath", ""], ["road", img("road"), "road", "Cars go on the road. We do not walk there."]], ans: "footpath", yes: "Yes! We walk on the footpath." },
-      { ask: "Where do we cross?", view: function () { return img("wait"); }, picks: [["cars", img("parked"), "between cars", "Drivers cannot see us between cars."], ["zebra", img("zebra"), "zebra crossing", ""]], ans: "zebra", yes: "Yes! We cross at the zebra crossing." },
+      { ask: "Who helps you cross the road?", view: function () { return img("arun-wait"); }, picks: [["dog", img("dog"), "dog", "A dog cannot help us cross."], ["ball", img("ball"), "ball", "A ball cannot help us cross."], ["mum", img("mother"), "grown-up", ""]], ans: "mum", yes: "Yes! Always hold a grown-up's hand." },
+      { ask: "Where do we walk?", view: function () { return img("arun-wait"); }, picks: [["footpath", img("footpath"), "footpath", ""], ["road", img("road"), "road", "Cars go on the road. We do not walk there."]], ans: "footpath", yes: "Yes! We walk on the footpath." },
+      { ask: "Where do we cross?", view: function () { return img("arun-wait"); }, picks: [["cars", img("parked"), "between cars", "Drivers cannot see us between cars."], ["zebra", img("zebra"), "zebra crossing", ""]], ans: "zebra", yes: "Yes! We cross at the zebra crossing." },
       { look: ["r", "l", "r"] }, { light: true },
-      { ask: "Where do we play ball?", view: function () { return img("ball"); }, picks: [["park", img("park"), "park", ""], ["road", img("ballroad"), "road", "The road is not for playing."]], ans: "park", yes: "Yes! We play in the park, never on the road." }];
+      { ask: "Where do we play ball?", view: function () { return arun("ball"); }, picks: [["park", img("park"), "park", ""], ["road", img("ballroad"), "road", "The road is not for playing."]], ans: "park", yes: "Yes! We play in the park, never on the road." }];
     var at = 0, lk = 0, green = false, lock = true, on = true, ac = null, timer = 0, card = $("card");
     function tone(a, b, l) { if (!on) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + l); g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + l); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + l); } catch (e) {} }
     // Lauren's clips: audio/l1.mp3 ... l25.mp3, found by their words
