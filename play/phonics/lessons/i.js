@@ -3,7 +3,7 @@
    Script + design: phonics/lesson4_i_design.md. */
 VP.lesson({
   id: "i", letter: "i", bigLetter: "Ii", center: true, soundText: "i", soundClip: "i_sound", synth: "voice",
-  base: "i/", audioV: 1,
+  base: "i/", audioV: 2,
   character: { name: "Izzy the Iguana", img: "izzy.webp", alt: "Izzy the Iguana, smiling and waving" },
   parentNote: '<b>For parents:</b> Sit with your child. This is the short <b>i</b> sound, like the start of ink and insect (not the letter name "eye"). Progress is saved only on this device. We only count how many lessons are started and finished, with no names or personal details. No sign-up needed.',
   vocab: {
@@ -16,8 +16,8 @@ VP.lesson({
   steps: [
     { type: "intro", title: "Meet Izzy the Iguana", img: "izzy_itchy.webp", alt: "Izzy the Iguana scratching, she is itchy", audio: ["i_hello_izzy", "i_hello"], hearLabel: "🔊 Hear the i sound",
       text: "<b>i</b>, <b>i</b>, <b>i</b>! What was that sound? Look! Izzy the Iguana is here! Hello! I am Izzy. I am itchy! <b>i</b>, <b>i</b>, <b>i</b>! I love the sound <b>i</b>, like <b>i</b>nk. Can you say <b>i</b>, ink?" },
-    { type: "intro", title: "Smile and say i", audio: ["i_not_e", "i_smile"], hearLabel: "🔊 Hear the i sound",
-      text: "This is not the name E! It is the sound <b>i</b>, like ink and insect. Smile a little, open your mouth a little, and say <b>i</b>, ink! <span class=\"ph-cap\">(Grown-up: say it first, then let your child try.)</span>" },
+    { type: "intro", title: "Smile and say i", audio: ["i_says_i", "i_not_e", "i_smile"], hearLabel: "🔊 Hear the i sound",
+      text: "I says <b>i</b>. This is not the name E! It is the sound <b>i</b>, like ink and insect. Smile a little, open your mouth a little, and say <b>i</b>, ink! <span class=\"ph-cap\">(Grown-up: say it first, then let your child try.)</span>" },
     { type: "discover", title: "Izzy makes Ii!", audio: "i_trail", hearLabel: "🔊 Say the i sound", seconds: 5,
       text: "Izzy walks and makes a letter <b>i</b>: big <b>I</b> and small <b>i</b>. <b>i</b>, ink!",
       path: "M 90 80 L 90 230 M 50 80 L 130 80 M 50 230 L 130 230 M 212 140 L 212 230 M 212 104 A 3 3 0 1 1 211.9 104" },
