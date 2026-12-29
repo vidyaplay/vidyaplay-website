@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vidyaplay.in/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/about/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/exam-practice/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/english/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/english/a-to-e-revision/</loc>
@@ -171,6 +171,10 @@
   <url>
     <loc>https://vidyaplay.in/lkg/english/phonics-s-a/</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/lkg/english/phonics-satipn/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/lkg/english/vowels/</loc>
@@ -638,7 +642,55 @@
   </url>
   <url>
     <loc>https://vidyaplay.in/play/phonics/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/s/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/a/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/t/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/quiz-s-a-t/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/words-at-sat/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/i/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/p/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/n/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/quiz-i-p-n/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/words-in-pin/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/words-an-ap-it/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://vidyaplay.in/play/phonics/words-tap-nap-sit/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://vidyaplay.in/play/pizza-party/</loc>
