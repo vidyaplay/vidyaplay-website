@@ -15,11 +15,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css?v=11">
   <style>.phx section { margin-top: 26px; } .phx h2 { font-size: 26px; margin: 0 0 12px; }
-  .pls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
-  .pl { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; box-sizing: border-box; padding: 14px 10px 14px; border-radius: 22px; border: 3px solid #13234A; color: #13234A; text-decoration: none; text-align: center; }
-  .pl img { width: 100%; height: 112px; object-fit: contain; margin: 8px 0 8px; } .pl b { font-size: 18px; line-height: 1.15; } .pl small { font-size: 15px; margin-top: 4px; }
-  .pl-n, .pl-t { position: absolute; top: 8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; } .pl-n { left: 8px; background: #13234A; color: #fff; } .pl-t { right: 8px; background: #2EB14A; color: #fff; visibility: hidden; } .pl.done .pl-t { visibility: visible; }
-  .pl:hover, .pl:focus-visible { box-shadow: 0 0 0 4px #FFC72C; outline: none; }</style>
+  .phx .gp { background: #E8F1FF; border: 3px solid #13234A; border-radius: 26px; padding: 18px 16px 20px; color: #13234A; margin-top: 14px; } .gp-l { margin: 0; font-weight: 800; font-size: 18px; } .phx .gp h2 { margin-bottom: 18px; font-size: 30px; line-height: 1.1; }
+  .ab { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: 560px; } .ab a { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 46px; width: 100%; box-sizing: border-box; border-radius: 16px; border: 3px solid #13234A; background: #fff; color: #13234A; font-size: clamp(28px, 8vw, 46px); font-weight: 800; line-height: 1; text-decoration: none; } .ab a.done { background: var(--c); } .ab a.done::after { content: "✓"; position: absolute; right: -7px; top: -13px; width: 21px; height: 21px; border-radius: 50%; background: #1E8A3C; color: #fff; font-size: 13px; display: grid; place-items: center; }
+  .bar { height: 16px; max-width: 560px; border-radius: 9px; border: 3px solid #13234A; background: #fff; overflow: hidden; margin: 16px 0 6px; box-sizing: border-box; } .bar i { display: block; height: 100%; width: 0; background: #2EB14A; } .cnt { margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+  .go { display: flex; align-items: center; gap: 14px; max-width: 560px; box-sizing: border-box; background: #FFC72C; border: 4px solid #13234A; border-radius: 24px; padding: 10px 14px; color: #13234A; text-decoration: none; box-shadow: 0 6px 0 #13234A; } .go img { width: 64px; height: 64px; object-fit: contain; flex: none; } .go b { display: block; white-space: nowrap; font-size: clamp(21px, 6vw, 27px); line-height: 1.1; } .go small { font-size: 17px; font-weight: 700; }
+  .pls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 12px; }
+  .pl { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; box-sizing: border-box; padding: 14px 10px; border-radius: 22px; border: 3px solid #13234A; color: #13234A; text-decoration: none; text-align: center; }
+  .pl img { width: 100%; height: 112px; object-fit: contain; margin: 14px 0 8px; } .pl b { font-size: 18px; line-height: 1.15; } .pl small { font-size: 15px; margin-top: 4px; }
+  .pl-n { position: absolute; left: 8px; top: 8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #13234A; color: #fff; } .pl-t, .pl-x { display: none; position: absolute; right: 8px; top: 9px; border-radius: 99px; padding: 3px 10px; font-weight: 800; font-size: 15px; } .pl-t { background: #1E8A3C; color: #fff; } .pl-x { background: #13234A; color: #fff; }
+  .pl.done { border-color: #1E8A3C; } .pl.done .pl-t, .pl.next .pl-x { display: block; } .pl.next { box-shadow: 0 0 0 5px #FFC72C; } .pl:hover, .pl:focus-visible, .go:focus-visible, .ab a:focus-visible { outline: 4px solid #1F5FD6; outline-offset: 3px; }
+  @media (min-width: 800px) { .gp { display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; align-items: center; } .gp > * { grid-column: 1; } .gp .go { grid-column: 2; grid-row: 1 / 6; padding: 22px 26px; max-width: none; } .go img { width: 110px; height: 110px; } .go b { font-size: 32px; } .go small { font-size: 20px; } .pls { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+  .phx .nxt { border: 3px dashed #7E8CA8; border-radius: 22px; padding: 14px 16px; color: #46536E; } .nxt h2 { font-size: 22px; margin: 0 0 2px; } .nxt p { margin: 0; } .rs { margin-top: 10px; min-height: 44px; border: 2px solid #7E8CA8; background: #fff; color: #13234A; border-radius: 99px; padding: 8px 18px; font: inherit; font-size: 16px; cursor: pointer; }</style>
   <link rel="canonical" href="https://vidyaplay.in/play/phonics/">
   <!-- Share preview (WhatsApp, Facebook and others) -->
   <meta property="og:type" content="website">
@@ -112,37 +118,56 @@
 
   <main class="page page-wide phx">
     <h1 class="page-title">Phonics lessons</h1>
-    <p class="page-intro">Learn the first six sounds, s a t i p n, then join them to read real words. Start at 1 and go in order. One lesson a day is enough.</p>
     <p class="facts">Free · No sign-up · With voice · Ages 3.5 to 5</p>
-    <section aria-labelledby="first-sounds"><h2 id="first-sounds">First sounds: s a t</h2>
+    <section class="gp" aria-labelledby="g1">
+      <p class="gp-l">Level 1</p><h2 id="g1">Group 1: S A T I P N</h2>
+      <ul class="ab" aria-label="The six sounds"><li><a href="s/" data-l="s" style="--c:#FFD23F" aria-label="Sound s">s</a></li><li><a href="a/" data-l="a" style="--c:#FF9C8C" aria-label="Sound a">a</a></li><li><a href="t/" data-l="t" style="--c:#FFB45C" aria-label="Sound t">t</a></li><li><a href="i/" data-l="i" style="--c:#7FD8A4" aria-label="Sound i">i</a></li><li><a href="p/" data-l="p" style="--c:#FF9DBB" aria-label="Sound p">p</a></li><li><a href="n/" data-l="n" style="--c:#B9A4F5" aria-label="Sound n">n</a></li></ul>
+      <div class="bar" role="progressbar" aria-label="Lessons done" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="bar"><i></i></div>
+      <p class="cnt" id="cnt">12 lessons. Start with lesson 1.</p>
+      <a class="go" id="go" href="s/"><img src="../../images/phonics/s.webp" alt="" width="64" height="64" id="goi"><span><b id="got">▶ Start here</b><small id="gos">Lesson 1: Sunny's Slide</small></span></a>
+    </section>
+    <section aria-labelledby="part-1"><h2 id="part-1">Part 1: s a t</h2>
       <ul class="pls">
-        <li><a class="pl" data-l="s" style="background:#FFF1B8" href="s/"><span class="pl-n">1</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/s.webp" width="240" height="260" alt=""><b>Sunny's Slide</b><small>The sound s</small></a></li>
-        <li><a class="pl" data-l="a" style="background:#FFD9D2" href="a/"><span class="pl-n">2</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/a.webp" width="210" height="260" alt=""><b>Andy's Apple Picnic</b><small>The sound a</small></a></li>
-        <li><a class="pl" data-l="t" style="background:#FFE3C2" href="t/"><span class="pl-n">3</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/t.webp" width="210" height="260" alt=""><b>Tara's Toy Train</b><small>The sound t</small></a></li>
-        <li><a class="pl" data-l="quiz-s-a-t" style="background:#DDF3C9" href="quiz-s-a-t/"><span class="pl-n">4</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/quiz-s-a-t.webp" width="254" height="260" alt=""><b>Quick Quiz</b><small>Revise s a t</small></a></li>
-        <li><a class="pl" data-l="words-at-sat" style="background:#D5ECFF" href="words-at-sat/"><span class="pl-n">5</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/words-at-sat.webp" width="260" height="192" alt=""><b>Friends Make Words</b><small>Read at, sat</small></a></li>
+        <li><a class="pl" data-l="s" style="background:#FFF1B8" href="s/"><span class="pl-n">1</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/s.webp" width="240" height="260" alt=""><b>Sunny's Slide</b><small>The sound s</small></a></li>
+        <li><a class="pl" data-l="a" style="background:#FFD9D2" href="a/"><span class="pl-n">2</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/a.webp" width="210" height="260" alt=""><b>Andy's Apple Picnic</b><small>The sound a</small></a></li>
+        <li><a class="pl" data-l="t" style="background:#FFE3C2" href="t/"><span class="pl-n">3</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/t.webp" width="210" height="260" alt=""><b>Tara's Toy Train</b><small>The sound t</small></a></li>
+        <li><a class="pl" data-l="quiz-s-a-t" style="background:#DDF3C9" href="quiz-s-a-t/"><span class="pl-n">4</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/quiz-s-a-t.webp" width="254" height="260" alt=""><b>Quick Quiz</b><small>Revise s a t</small></a></li>
+        <li><a class="pl" data-l="words-at-sat" style="background:#D5ECFF" href="words-at-sat/"><span class="pl-n">5</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/words-at-sat.webp" width="260" height="192" alt=""><b>Friends Make Words</b><small>Read at, sat</small></a></li>
       </ul></section>
-    <section aria-labelledby="more-sounds"><h2 id="more-sounds">More sounds: i p n</h2>
+    <section aria-labelledby="part-2"><h2 id="part-2">Part 2: i p n</h2>
       <ul class="pls">
-        <li><a class="pl" data-l="i" style="background:#D8F3E4" href="i/"><span class="pl-n">6</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/i.webp" width="225" height="260" alt=""><b>Izzy's Icy Igloo</b><small>The sound i</small></a></li>
-        <li><a class="pl" data-l="p" style="background:#FFE0EA" href="p/"><span class="pl-n">7</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/p.webp" width="250" height="260" alt=""><b>Pip's Popcorn Party</b><small>The sound p</small></a></li>
-        <li><a class="pl" data-l="n" style="background:#E3DCFF" href="n/"><span class="pl-n">8</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/n.webp" width="224" height="260" alt=""><b>Nina's Noisy Night</b><small>The sound n</small></a></li>
-        <li><a class="pl" data-l="quiz-i-p-n" style="background:#DDF3C9" href="quiz-i-p-n/"><span class="pl-n">9</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/quiz-i-p-n.webp" width="218" height="260" alt=""><b>Quick Quiz</b><small>Revise i p n</small></a></li>
+        <li><a class="pl" data-l="i" style="background:#D8F3E4" href="i/"><span class="pl-n">6</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/i.webp" width="225" height="260" alt=""><b>Izzy's Icy Igloo</b><small>The sound i</small></a></li>
+        <li><a class="pl" data-l="p" style="background:#FFE0EA" href="p/"><span class="pl-n">7</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/p.webp" width="250" height="260" alt=""><b>Pip's Popcorn Party</b><small>The sound p</small></a></li>
+        <li><a class="pl" data-l="n" style="background:#E3DCFF" href="n/"><span class="pl-n">8</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/n.webp" width="224" height="260" alt=""><b>Nina's Noisy Night</b><small>The sound n</small></a></li>
+        <li><a class="pl" data-l="quiz-i-p-n" style="background:#DDF3C9" href="quiz-i-p-n/"><span class="pl-n">9</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/quiz-i-p-n.webp" width="218" height="260" alt=""><b>Quick Quiz</b><small>Revise i p n</small></a></li>
       </ul></section>
-    <section aria-labelledby="read-words"><h2 id="read-words">Join the sounds and read</h2>
+    <section aria-labelledby="part-3"><h2 id="part-3">Part 3: join and read</h2>
       <ul class="pls">
-        <li><a class="pl" data-l="words-in-pin" style="background:#D5ECFF" href="words-in-pin/"><span class="pl-n">10</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/words-in-pin.webp" width="159" height="260" alt=""><b>Bubble Words</b><small>Read in, ip, pin</small></a></li>
-        <li><a class="pl" data-l="words-an-ap-it" style="background:#D5ECFF" href="words-an-ap-it/"><span class="pl-n">11</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/words-an-ap-it.webp" width="237" height="260" alt=""><b>Word Bridge</b><small>Read an, ap, it</small></a></li>
-        <li><a class="pl" data-l="words-tap-nap-sit" style="background:#FFE9B8" href="words-tap-nap-sit/"><span class="pl-n">12</span><span class="pl-t" aria-hidden="true">✓</span><img src="../../images/phonics/words-tap-nap-sit.webp" width="260" height="231" alt=""><b>Word Machine</b><small>Read tap, nap, sit</small></a></li>
+        <li><a class="pl" data-l="words-in-pin" style="background:#D5ECFF" href="words-in-pin/"><span class="pl-n">10</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/words-in-pin.webp" width="159" height="260" alt=""><b>Bubble Words</b><small>Read in, ip, pin</small></a></li>
+        <li><a class="pl" data-l="words-an-ap-it" style="background:#D5ECFF" href="words-an-ap-it/"><span class="pl-n">11</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/words-an-ap-it.webp" width="237" height="260" alt=""><b>Word Bridge</b><small>Read an, ap, it</small></a></li>
+        <li><a class="pl" data-l="words-tap-nap-sit" style="background:#FFE9B8" href="words-tap-nap-sit/"><span class="pl-n">12</span><span class="pl-t">✓ Done</span><span class="pl-x">Start here</span><img src="../../images/phonics/words-tap-nap-sit.webp" width="260" height="231" alt=""><b>Word Machine</b><small>Read tap, nap, sit</small></a></li>
       </ul></section>
-    <section class="pack"><div><h2 class="pack-title">Print and practise</h2><p class="pack-text">12 free worksheets with the same friends: s a t i p n, small words and reading.</p></div>
+    <section class="nxt"><h2>Group 2</h2><p>New sounds are coming soon.</p></section>
+    <section class="pack"><div><h2 class="pack-title">Print and practise</h2><p class="pack-text">12 free worksheets with the same friends: the six sounds, small words and reading.</p></div>
       <a class="button btn-download" href="../../lkg/english/phonics-satipn/">See the worksheets</a></section>
-    <section class="tips"><h2 class="tips-title">Tips for parents</h2><ul class="tips-list">
-        <li>Say the sound, not the letter name: sss, not ess. Short p, not puh.</li>
-        <li>Let your child say the sound first, then listen.</li>
-        <li>To join sounds, say them closer and closer: s a t, sat.</li></ul></section>
+    <section class="tips"><h2 class="tips-title">How it works</h2><ul class="tips-list">
+        <li>Tap the big yellow button. It always opens the next lesson.</li>
+        <li>One lesson a day is enough. Your child can play a finished lesson again any time.</li>
+        <li>Finished lessons show a green Done. This is saved only on this phone or computer.</li>
+        <li>Say the sound, not the letter name: sss, not ess. Short p, not puh.</li></ul>
+      <button type="button" class="rs" id="rs" hidden>Clear the Done marks</button></section>
   </main>
-  <script>try { var d = JSON.parse(localStorage.getItem("vp_phonics_v2") || "{}"); document.querySelectorAll(".pl").forEach(function (a) { if (d[a.dataset.l]) { a.classList.add("done"); a.setAttribute("aria-label", a.querySelector("b").textContent + ", " + a.querySelector("small").textContent + ", done"); } }); } catch (e) {}</script>
+  <script>(function () {
+    var K = "vp_phonics_v2", d = {}; try { d = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
+    var $ = function (i) { return document.getElementById(i); }, A = [].slice.call(document.querySelectorAll(".pl")), n = 0, next = null;
+    A.forEach(function (a, i) { if (d[a.dataset.l]) { a.classList.add("done"); n++; } else if (!next) { next = a; a.classList.add("next"); a.querySelector(".pl-x").textContent = i ? "Next" : "Start here"; } });
+    document.querySelectorAll(".ab a").forEach(function (a) { if (d[a.dataset.l]) { a.classList.add("done"); a.setAttribute("aria-label", a.getAttribute("aria-label") + ", done"); } });
+    $("bar").setAttribute("aria-valuenow", n); $("bar").firstChild.style.width = n / A.length * 100 + "%";
+    if (n) { $("cnt").textContent = n === A.length ? "All " + n + " lessons done. Well done!" : n + " of " + A.length + " lessons done"; $("rs").hidden = false; }
+    var t = next || A[0]; if (n) { $("got").textContent = next ? "▶ Next lesson" : "↻ Play again"; $("go").href = t.getAttribute("href"); $("goi").src = t.querySelector("img").getAttribute("src"); $("gos").textContent = "Lesson " + (A.indexOf(t) + 1) + ": " + t.querySelector("b").textContent; }
+    var sure = 0; $("rs").onclick = function () { if (!sure) { sure = 1; this.textContent = "Tap again to clear"; return; } try { localStorage.removeItem(K); } catch (e) {} location.reload(); };
+    addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
+  })();</script>
 
   <footer class="footer">
     <p class="footer-links"><a href="../../about/">About</a> <a href="../../parents/">Parent's guide</a> <a href="../../privacy/">Privacy</a></p>
