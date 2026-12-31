@@ -11,6 +11,11 @@
 .home-btn.pink { background: #C9305A; color: #fff; }
 .home-btn.green { background: #1F7A3C; color: #fff; }
 .home-btn.line { border: 2px solid var(--navy); color: var(--navy); }
+.home-btn.big { flex: 1 1 210px; max-width: 280px; text-align: center; font-size: 21px; padding: 13px 18px; border-radius: 18px; color: #fff; }
+.home-btn.big small { display: block; font-size: 15px; font-weight: 600; }
+.home-btn.big.lkg { background: var(--blue); }
+.home-btn.big.nursery { background: #1F7A3C; }
+.home-new { margin: 12px 0 0; font-size: 17px; } .home-new a { color: var(--blue); font-weight: 700; }
 .home-btn:hover { opacity: .92; }
 .home-btn:focus-visible, .home-age:focus-visible, .home-topic:focus-visible, .home-card a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .home-pics { position: relative; height: 340px; }
@@ -46,6 +51,7 @@
 @media (max-width: 760px) {
   .home-hero { grid-template-columns: 1fr; }
   .home-hero h1 { font-size: 34px; }
+  .home-btn.big { flex-basis: 100%; max-width: none; }
   .home-pics { height: 250px; }
   .home-grid.three, .home-grid.two { grid-template-columns: 1fr; }
   .home-topics { grid-template-columns: repeat(2, 1fr); }
