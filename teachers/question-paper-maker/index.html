@@ -287,7 +287,7 @@
           return foot(g, pi + 1, pages.length); }); }
       // ---- the look of our LKG Exam Practice Pack (her ask 31 Dec 2026). English first; Maths and EVS follow after her OK ----
       var PW = {"r":[267,298,292,840,622,759,739,159,454,454,486,683,198,551,210,476,628,320,575,589,629,628,635,546,631,630,213,264,555,723,539,524,1013,674,613,772,707,513,504,778,692,246,530,599,432,861,703,786,579,788,608,587,541,675,676,976,621,584,541,423,658,423,629,733,257,676,676,607,676,620,329,676,640,246,248,515,246,1030,640,640,676,676,373,522,364,640,561,820,479,563,455,462,291,462,519,412,792],"b":[212,392,411,904,658,870,798,221,477,477,534,628,287,580,282,453,652,376,571,605,677,650,637,535,648,615,284,347,551,696,541,538,1080,737,659,762,727,541,547,762,731,295,578,697,477,918,752,786,624,788,652,615,591,705,730,1052,715,671,596,510,802,510,709,780,291,679,679,605,679,616,360,679,674,295,294,618,295,1059,674,637,679,679,428,558,406,674,626,866,588,632,496,499,291,499,636,501,779]}, PACK = { en: 1 }, HEAD = 33, ML = 42, MR = W - 42, MW = MR - ML, TOP1 = H - 138, TOP2 = H - 66, LOW = 66;
-      var SIZE = { cases: [104, 170], match: [124, 210], circle: [84, 136], missing: [96, 180], first: [98, 180], seq: [44, 70], babl: [66, 104], vowels: [48, 70], rhyme: [132, 220] }, SIZEV = { cases: [204, 390], match: [212, 400], rhyme: [212, 400] };   // smallest and biggest height of each question
+      var SIZE = { cases: [124, 190], match: [144, 230], circle: [84, 136], missing: [96, 180], first: [98, 180], seq: [44, 70], babl: [66, 104], vowels: [48, 70], rhyme: [152, 240] }, SIZEV = { cases: [204, 390], match: [212, 400], rhyme: [212, 400] };   // smallest and biggest height of each question
       function pw(t, z, b) { var n = 0, a = PW[b ? 'b' : 'r']; t.split('').forEach(function (c) { var i = c === '\u2022' ? 95 : c === '\u00A9' ? 96 : c.charCodeAt(0) - 32; n += a[i] || 0; }); return n * z / 1000; }
       function fit(t, z, b, w, low) { while (z > (low || 7) && pw(t, z, b) > w) z -= .25; return z; }
       function size(q) { return (q.v && SIZEV[q.t]) || SIZE[q.t]; }
@@ -302,7 +302,7 @@
         g.card = function (x, y, w, h) { g.round(x, y, w, h, { c: g.main }); };                         // y = bottom edge
         g.blank = function (x, y, w, h) { g.round(x, y, w, h, { c: g.main, dash: 1, fill: '#FFFFFF' }); };   // a dashed box to write in
         g.right = function (x, y, t, z, b, c) { g.text(x - pw(t, z, b), y, t, z, b, c); }; g.centre = function (x, y, t, z, b, c) { g.text(x - pw(t, z, b) / 2, y, t, z, b, c); };
-        g.ch = function (t, cx, cy, u, w) { g.word(t, cx, cy - (/[a-z]/.test(t) ? .3 : .5) * u, u, w || u / 9.5); };
+        g.ch = function (t, cx, cy, u, w, low) { g.word(t, cx, cy - (low !== undefined ? low : /[a-z]/.test(t) ? .25 : .5) * u, u, w || u / 9.5); };
         g.mark = function (x, y) { g.dot(x, y, 2.6, g.ink); }; return g; }
       function logo(g, x, y, z) { if (g.ink !== NAVY) { g.text(x, y, 'VidyaPlay', z, 1); return; } [['Vidya', '#1E5BB8'], ['P', '#E8456B'], ['l', '#F39A1E'], ['a', '#2E9E4F'], ['y', '#7B4CC9']].forEach(function (q) { g.text(x, y, q[0], z, 1, q[1]); x += pw(q[0], z, 1); }); }
       function star(g, cx, cy, r) { var p = [], i, a, k; for (i = 0; i <= 10; i++) { k = i % 2 ? r * .45 : r; a = Math.PI / 2 + i * Math.PI / 5; p.push([cx + k * Math.cos(a), cy + k * Math.sin(a)]); } g.line(p, g.ink === NAVY ? '#D97F00' : g.ink, 1.3, 1); }
@@ -310,10 +310,11 @@
         g.right(MR, 40, 'Free printable worksheets at vidyaplay.in', 8, 0, g.grey); g.right(MR, 29, (n > 1 ? 'Page ' + i + ' of ' + n + '  \u2022  ' : '') + '\u00A9 VidyaPlay', 8, 0, g.grey); return g.o; }
       function school(g, t, y, z, w) { if (!t) { logo(g, ML, y, z); return; } if (pw(t, 11, 1) <= w) { g.text(ML, y, t, fit(t, z, 1, w), 1); return; }
         var a = t.split(' '), b = []; while (a.length > 1 && pw(a.join(' '), 12, 1) > w) b.unshift(a.pop()); a = a.join(' '); b = b.join(' '); g.text(ML, y + 8, a, fit(a, 12, 1, w, 5), 1); if (b) g.text(ML, y - 8, b, fit(b, 12, 1, w, 5), 1); }   // a long school name goes on two lines
-      function rows2(g, top, bot, y, h, part) { var n = top.length, cw = MW / n, a = (h - 34) * part, b = h - 34 - a;
+      function rows2(g, top, bot, y, h, part) { var n = top.length, cw = MW / n, a = (h - 56) * part, b = h - 56 - a;   // 56 = room between the boxes, so crossing lines stay clear
+       
         top.forEach(function (v, i) { var cx = ML + cw * (i + .5), wa = v.length > 1 ? Math.min(cw - 12, 116) : Math.min(cw - 12, 62), wb = bot[i].length > 1 ? Math.min(cw - 12, 116) : Math.min(cw - 12, 62);
-          g.card(cx - wa / 2, y - a, wa, a); put(g, v, cx, y - a / 2, wa - 14, a - 8); g.mark(cx, y - a - 8); g.mark(cx, y - a - 26); g.card(cx - wb / 2, y - h, wb, b); put(g, bot[i], cx, y - h + b / 2, wb - 14, b - 8); }); }
-      function put(g, v, cx, cy, w, h) { if (v.length > 1) g.pic(v, cx, cy, w, h); else g.ch(v, cx, cy, Math.min(36, h * (/[A-Z]/.test(v) ? .8 : .66), w * .8)); }
+          g.card(cx - wa / 2, y - a, wa, a); put(g, v, cx, y - a / 2, wa - 14, a - 8); g.mark(cx, y - a - 8); g.mark(cx, y - a - 48); g.card(cx - wb / 2, y - h, wb, b); put(g, bot[i], cx, y - h + b / 2, wb - 14, b - 8); }); }
+      function put(g, v, cx, cy, w, h) { if (v.length > 1) g.pic(v, cx, cy, w, h); else g.ch(v, cx, cy, Math.min(36, h * (/[A-Z]/.test(v) ? .8 : .66), w * .8), 0, v === 'j' ? .2 : 'gpqy'.indexOf(v) > -1 ? .06 : undefined); }
       function sides(g, a, b, y, h) { var n = a.length, gap = 7, rh = (h - gap * (n - 1)) / n;
         a.forEach(function (v, i) { var y0 = y - (i + 1) * rh - i * gap, cy = y0 + rh / 2, wa = v.length > 1 ? 124 : 76, wb = b[i].length > 1 ? 124 : 76, xa = ML + 24, xb = MR - 24; g.card(xa, y0, wa, rh); put(g, v, xa + wa / 2, cy, wa - 16, rh - 7); g.mark(xa + wa + 11, cy); g.mark(xb - wb - 11, cy); g.card(xb - wb, y0, wb, rh); put(g, b[i], xb - wb / 2, cy, wb - 16, rh - 7); }); }
       var NICE = {   // y = top of the space, h = its height
@@ -327,7 +328,7 @@
         seq: function (g, q, y, h, up) { var r = q.rows[0], cw = MW / r.len; for (var k = 0; k < r.len; k++) { var x = ML + k * cw + 3, w = cw - 6, t = ABC[r.from + k]; if (r.gap.indexOf(k) > -1) g.blank(x, y - h, w, h); else { g.card(x, y - h, w, h); g.ch(up ? t.toUpperCase() : t, x + w / 2, y - h / 2, 28); } } },
         babl: function (g, q, y, h, up) { var n = q.c.length, cw = (MW - 20) / 3, x0 = ML + (MW - n * cw - (n - 1) * 10) / 2; q.c.forEach(function (c, i) { var x = x0 + i * (cw + 10), v = c.k === 'before' ? [null, c.n + 1] : c.k === 'after' ? [c.n - 1, null] : [c.n - 1, null, c.n + 1], st = v.length > 2 ? 50 : 66, bh = h - 24; g.card(x, y - h, cw, h); g.centre(x + cw / 2, y - h + 6, c.k.toUpperCase(), 8.5, 1);
           v.forEach(function (m, j) { var cx = x + cw / 2 + (j - (v.length - 1) / 2) * st, cy = y - 5 - bh / 2; if (m === null) g.blank(cx - 23, cy - bh / 2, 46, bh); else g.ch(up ? ABC[m].toUpperCase() : ABC[m], cx, cy, 28); }); }); },
-        vowels: function (g, q, y, h, up) { g.card(ML, y - h, MW, h); q.u.forEach(function (c, i) { g.ch(up ? c.toUpperCase() : c, ML + 14 + (MW - 28) * (i + .5) / 8, y - h / 2, Math.min(30, h * .54)); }); }
+        vowels: function (g, q, y, h, up) { g.card(ML, y - h, MW, h); q.u.forEach(function (c, i) { g.ch(up ? c.toUpperCase() : c, ML + 14 + (MW - 28) * (i + .5) / 8, y - h / 2, Math.min(30, h * .48)); }); }
       };
       function top(g, n, y, t, m) { if (g.soft) g.round(ML - 2, y - 7, pw(t, 12.5, 1) + 40, 22, { c: g.soft, fill: g.soft, r: 11, w: .5 }); g.dot(ML + 9, y + 4, 9, g.main); g.centre(ML + 9, y + (n > 9 ? .8 : .1), String(n), n > 9 ? 9 : 11, 1, '#FFFFFF'); g.text(ML + 25, y, t, 12.5, 1); if (m) g.right(MR, y, m + (m === 1 ? ' mark' : ' marks'), 10, 0, g.grey); }
       function nicePaper(s) { var exam = s.kind === 'exam', good = s.qs.filter(function (q) { return !q.d.bad; }), pages = share(good), tot = good.reduce(function (n, q) { return n + q.m; }, 0), no = 0;
