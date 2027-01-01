@@ -57,3 +57,17 @@
   .home-topics { grid-template-columns: repeat(2, 1fr); }
   .home h2 { font-size: 26px; }
 }
+/* Parent or teacher? (1 Jan 2027) */
+.home-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; margin: 12px 0 0; padding: 12px 18px; background: #FFF9EC; border: 2px solid #F6D08A; border-radius: 20px; }
+.home .home-who h2 { font-size: 21px; line-height: 1.25; }
+.home-who div { display: flex; gap: 10px; }
+.home-who a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 22px; border-radius: 14px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--navy); background: #fff; border: 2px solid #C9305A; white-space: nowrap; }
+.home-who a.teacher { border-color: #B45F06; }
+.home-who a:hover { background: #FFF1D6; } .home-who a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.home-who + .home-hero, .home-who + * + .home-hero { padding-top: 18px; }
+@media (max-width: 760px) {
+  .home-who { padding: 8px 10px 10px; margin-top: 6px; } .home .home-who h2 { font-size: 18px; }
+  .home-who div { width: 100%; gap: 8px; } .home-who a { flex: 1; padding: 4px 6px; font-size: 17px; }
+  .home-who ~ .home-hero .home-tag { display: none; } .home-who ~ .home-hero { padding-top: 6px; }   /* keep the LKG and Nursery buttons high on phones */
+}
+@media (max-width: 350px) { .home-who a { font-size: 15px; gap: 4px; padding: 4px 2px; } .home-who { padding: 8px 8px 10px; } .home-who a span { font-size: 14px; } }
