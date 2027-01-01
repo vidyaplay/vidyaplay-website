@@ -129,11 +129,11 @@
       <p class="page-intro">Type a letter, word, name or number. Get a tracing sheet for your class.</p>
       <div class="nt-in"><div>
       <label for="nt-text">What should children trace?</label>
-      <input id="nt-text" type="text" maxlength="26" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="A a">
-      <div class="nt-try"><span>Try:</span><button type="button">A a</button><button type="button">cat</button><button type="button">Meena</button><button type="button">1 2 3 4 5</button></div>
+      <input id="nt-text" type="text" maxlength="26" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="Aa">
+      <div class="nt-try"><span>Try:</span><button type="button">Aa</button><button type="button">cat</button><button type="button">Meena</button><button type="button">1 2 3 4 5</button></div>
       <p class="nt-msg" id="nt-msg" role="status"></p>
       <fieldset><legend>Size</legend>
-        <label><input type="radio" name="nt-size" value="10" checked> Big</label>
+        <label><input type="radio" name="nt-size" value="8.4" checked> Big</label>
         <label><input type="radio" name="nt-size" value="6"> Small</label></fieldset>
       <label for="nt-rows">How many rows?</label>
       <select id="nt-rows"></select>
@@ -161,10 +161,10 @@
         return out; }
       var cv = document.createElement('canvas').getContext('2d');
       function tw(s, z, b) { cv.font = (b ? '700 ' : '') + z + 'px Helvetica, Arial, sans-serif'; return cv.measureText(s).width; }
-      var TOP = H - 172, LOW = 78, BOX = 120, RED = '#C2185B';   // the rows live between these two heights
+      var TOP = H - 172, LOW = 78, BOX = 120, BIG = 138, RED = '#C2185B';   // the rows live between these two heights
       function pitch(g) { return 3 * g * MM + 20; }
-      function maxRows(g, b) { return Math.floor(((b ? TOP - BOX - 14 : TOP) - LOW + 20) / pitch(g)); }
-      function models(t, how) { var k = t.split(' '); return how === 'book' && k.length < 3 && k.every(function (c) { return c.length === 1; }) ? k : []; }   // one or two single letters get a big model with numbered arrows, as in the school book
+      function maxRows(g, b) { return Math.floor(((b ? TOP - (pick('nt-do') === 'book' ? BOX + 14 : BIG) : TOP) - LOW + 20) / pitch(g)); }
+      function models(t, how) { var k = t.split(' '); if (how !== 'book') { if (/^[A-Za-z]{2}$/.test(t) && t[0] !== t[1] && t[0].toLowerCase() === t[1].toLowerCase()) k = t.split(''); return k.length < 3 && k.every(function (c) { return /^[A-Za-z]$/.test(c); }) ? k : []; }   /* her second picture: Trace A. Trace a. on top */ return how === 'book' && k.length < 3 && k.every(function (c) { return c.length === 1; }) ? k : []; }   // one or two single letters get a big model with numbered arrows, as in the school book
       function numbers(t) { var k = t.split(' '); return t && k.every(function (c) { return /^\d{1,3}$/.test(c); }) ? k : null; }   // only numbers = plain square boxes, no four lines
       function grid(k, g, how) { var n = k.length, cols = n === 1 ? (g > 8 ? 6 : 8) : n > 6 ? 5 : n, side = Math.min((R - L - 6 * (cols - 1)) / cols, g > 8 ? 84 : 62), top = how === 'book' && n === 1 ? TOP - BOX - 14 : TOP; return { cols: cols, side: side, top: top, max: Math.floor((top - LOW + 8) / (side + 8)), once: Math.ceil(n / cols) }; }
       function start(p, u, mid, cut) { var out = [], skip = function (d) { var a = [], i, l; for (i = 1; i < p.length; i++) { l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d < l) { a = [[p[i - 1][0] + (p[i][0] - p[i - 1][0]) * d / l, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * d / l]].concat(p.slice(i)); break; } d -= l; } return a.length > 1 ? a : p; };
@@ -178,16 +178,17 @@
         if (school) { var z = 15; while (z > 8 && tw(school, z, 1) > R - L) z -= .5; text((W - tw(school, z, 1)) / 2, H - 46, school, z, 1, NAVY); }
         text(L, H - 78, 'Name', 12, 0, NAVY); line([[L + 38, H - 80], [R - 175, H - 80]], '#8C95A6', 1);
         text(R - 160, H - 78, 'Date', 12, 0, NAVY); line([[R - 128, H - 80], [R, H - 80]], '#8C95A6', 1);
-        text(L, H - 116, how === 'trace' ? 'Trace' : 'Trace and Write', 24, 1, NAVY); text(L, H - 136, how === 'book' ? nums ? (nums.length === 1 ? 'Follow the arrows. ' : '') + 'Trace the dotted numbers, then write in the empty boxes.' : (models(txt, how).length ? 'Follow the arrows. Trace the first one in each row, then write.' : 'Trace the first one in each row, then write.') : how === 'write' ? nums ? 'Trace the dotted numbers. Then write in the empty boxes.' : 'Trace the dotted letters. Then write on the empty lines.' : 'Finger first, then pencil. Trace slowly.', 11.5, 0, '#4A5568');
+        text(L, H - 116, how === 'trace' ? 'Trace' : 'Trace and Write', 24, 1, NAVY); text(L, H - 136, how === 'book' ? nums ? (nums.length === 1 ? 'Follow the arrows. ' : '') + 'Trace the dotted numbers, then write in the empty boxes.' : (models(txt, how).length ? 'Follow the arrows. Trace the first one in each row, then write.' : 'Trace the first one in each row, then write.') : how === 'write' ? nums ? 'Trace the dotted numbers. Then write in the empty boxes.' : 'Trace the grey letters. Then write on the empty lines.' : nums ? 'Trace the dotted numbers.' : models(txt, how).length ? 'Follow the arrows on the big letters. Then trace the grey ones.' : 'Look at the black one. Trace the grey ones.', 11.5, 0, '#4A5568');
         function letter(ch, x0, base, style) { var seen = 'adgqu'.indexOf(ch) < 0 ? [] : null;
-          G[ch].forEach(function (s) { if (s.d) { dot(x0 + s.d[0] * U, base + s.d[1] * U, 2.2, NAVY); return; }
-            var p = s.p.map(function (q) { return [x0 + q[0] * U, base + q[1] * U]; }); if (style === 'solid') line(p, NAVY, 3.2, 1);
+          G[ch].forEach(function (s) { if (s.d) { dot(x0 + s.d[0] * U, base + s.d[1] * U, 2.4, style === 'grey' ? '#A3A7AE' : '#000000'); return; }
+            var p = s.p.map(function (q) { return [x0 + q[0] * U, base + q[1] * U]; }); if (style === 'solid') line(p, '#000000', 3.4, 1); if (style === 'grey') line(p, '#A3A7AE', 3.4, 1);   /* her picture 1 Jan 2027 evening: first one black, the others plain grey to trace over */
             if (style === 'dotted') { var d = dashes(p, seen); d.forEach(function (q) { line(q, '#FFFFFF', 3.2); }); d.forEach(function (q) { line(q, '#2B3648', 1.8); }); } }); }
-        function model(ch, x, w, plain) { var gm = plain ? 41 : 30, u = 2 * gm, b = box(ch), x0 = x + w / 2 - (b[0] + b[1]) / 2 * u, top = TOP - (plain ? 20 : 15), base = top - 2 * gm, order = G[ch].map(function (s, i) { return i + 1; }), seen = [], mid = [x + w / 2, base + (/[A-Z0-9bdfhklt]/.test(ch) ? .5 : /[gpqy]/.test(ch) ? .05 : .25) * u];
-          if (!plain) { o.push({ k: 'r', x: x + 10, y: base, w: w - 20, h: gm, c: '#FFF4CC' }); [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[x + 10, top - i * gm], [x + w - 10, top - i * gm]], e ? '#D93636' : '#2F6FD0', e ? 1.8 : 1); });
+        function model(ch, x, w, plain) { var gm = plain ? 41 : 30, u = 2 * gm, b = box(ch), x0 = x + w / 2 - (b[0] + b[1]) / 2 * u, soft = how !== 'book' && !plain, top = TOP - (plain ? 20 : soft ? 24 : 15), base = top - 2 * gm, order = G[ch].map(function (s, i) { return i + 1; }), seen = [], mid = [x + w / 2, base + (/[A-Z0-9bdfhklt]/.test(ch) ? .5 : /[gpqy]/.test(ch) ? .05 : .25) * u];
+          if (soft) { text(x, TOP - 4, 'Trace ', 14, 1, NAVY); text(x + tw('Trace ', 14, 1), TOP - 4, ch, 14, 1, '#D93636'); [0, 1, 2, 3].forEach(function (i) { line([[x, top - i * gm], [x + w, top - i * gm]], i % 3 ? '#74B3E8' : '#E5577B', 1.1); }); }
+          else if (!plain) { o.push({ k: 'r', x: x + 10, y: base, w: w - 20, h: gm, c: '#FFF4CC' }); [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[x + 10, top - i * gm], [x + w - 10, top - i * gm]], e ? '#D93636' : '#2F6FD0', e ? 1.8 : 1); });
           line([[x, TOP], [x + w, TOP], [x + w, TOP - BOX], [x, TOP - BOX], [x, TOP]], '#C9D1DE', 1.2); }
           G[ch].forEach(function (s) { if (s.d) { dot(x0 + s.d[0] * u, base + s.d[1] * u, 3.4, NAVY); text(x0 + s.d[0] * u + 8, base + s.d[1] * u - 3, String(order[G[ch].indexOf(s)]), 10, 1, RED); return; }
-            var p = s.p.map(function (q) { return [x0 + q[0] * u, base + q[1] * u]; }); dashes(p, seen).forEach(function (q) { line(q, '#2B3648', 2.6); }); });
+            var p = s.p.map(function (q) { return [x0 + q[0] * u, base + q[1] * u]; }); dashes(p, seen).forEach(function (q) { line(q, soft ? '#8A9099' : '#2B3648', 2.6); }); });
           var busy = []; G[ch].forEach(function (s) { if (s.d) return; var p = s.p.map(function (q) { return [x0 + q[0] * u, base + q[1] * u]; }), a, at, best = null;
             [0, 4, 8, 12, 16, 20, 24].forEach(function (cut) { var c = start(p, u, mid, cut), e = c[1] || c[0], v = Math.atan2(e[1] - c[0][1], e[0] - c[0][0]), m = [c[0][0] - 7 * Math.cos(v), c[0][1] - 7 * Math.sin(v)], near = function (l, r) { return l.reduce(function (t, o) { return t + Math.max(0, r - Math.hypot(o[0] - m[0], o[1] - m[1])); }, 0); }, bad = 3 * near(busy, 9.5) + near(seen, 6) + cut * .05; if (best === null || bad < best) { best = bad; a = c; at = m; } });   // the number moves along its stroke until it is clear
             busy.push(at); for (var k = 0; k < 5; k++) { var f = (a.length - 1) * k / 4, lo = Math.floor(f), hi = Math.ceil(f); busy.push([a[lo][0] + (a[hi][0] - a[lo][0]) * (f - lo), a[lo][1] + (a[hi][1] - a[lo][1]) * (f - lo)]); } var z = a[a.length - 1], y = a[a.length - 2] || a[0], t = Math.atan2(z[1] - y[1], z[0] - y[0]); line(a, RED, 1.1); [2.6, -2.6].forEach(function (k) { line([z, [z[0] + 5.5 * Math.cos(t + k), z[1] + 5.5 * Math.sin(t + k)]], RED, 1.1); });
@@ -196,14 +197,14 @@
           if (q.top < TOP) { var d = nums[0].split(''), mw = Math.max(150, d.length * 70 + 30); frame((W - mw) / 2, TOP - BOX, mw, BOX); d.forEach(function (c, i) { model(c, W / 2 + (i - d.length / 2) * 70, 70, 1); }); }
           for (var rr = 0; rr < rows; rr++) for (var cc = 0; cc < q.cols; cc++) { var t = nums[(rr * q.cols + cc) % nums.length], bx = left + cc * (q.side + 6), by = q.top - (rr + 1) * q.side - rr * 8; frame(bx, by, q.side, q.side); if (rr >= rule) continue; U = q.side * (t.length > 2 ? .38 : t.length > 1 ? .54 : .62); var wd = layout(t); wd.l.forEach(function (e) { letter(e[0], bx + (q.side - wd.w) / 2 + e[1], by + (q.side - U) / 2, 'dotted'); }); } }
         else rowsOnLines(); function rowsOnLines() {
-        var big = models(txt, how), bw = big.length > 1 ? (R - L - 16) / 2 : 190; big.forEach(function (c, i) { model(c, big.length > 1 ? L + i * (bw + 16) : (W - bw) / 2, bw); });
+        var big = models(txt, how), bw = big.length > 1 ? (R - L - (how === 'book' ? 16 : 40)) / 2 : 190; big.forEach(function (c, i) { model(c, big.length > 1 ? L + i * (bw + (how === 'book' ? 16 : 40)) : (W - bw) / 2, bw); });
         function rowText(i) { if (big.length < 2) return txt; if (rows % 2 && i === rows - 1) return txt; var each = Math.ceil((rows - (rows > 3 && rows % 2 === 0 ? 2 : rows % 2)) / 2); return i < each ? big[0] : i < 2 * each ? big[1] : txt; }   // capital rows, small rows, then both together
-        var alone = how === 'write' ? Math.max(1, Math.floor(rows / 2)) : 0, top = big.length ? TOP - BOX - 14 : TOP, room = R - L - 20;
-        for (var ri = 0; ri < rows; ri++) { var base = top - 2 * g, st = ri >= rows - alone ? 'none' : 'dotted'; o.push({ k: 'r', x: L, y: base, w: R - L, h: g, c: '#FFF4CC' });
-          [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[L, top - i * g], [R, top - i * g]], e ? '#D93636' : '#2F6FD0', e ? 1.8 : 1); });
+        var alone = how === 'write' ? Math.max(1, Math.floor(rows / 2)) : 0, top = big.length ? TOP - (how === 'book' ? BOX + 14 : BIG) : TOP, room = R - L - 20;
+        for (var ri = 0; ri < rows; ri++) { var base = top - 2 * g, st = ri >= rows - alone ? 'none' : 'grey'; if (how === 'book') o.push({ k: 'r', x: L, y: base, w: R - L, h: g, c: '#FFF4CC' });
+          [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[L, top - i * g], [R, top - i * g]], how === 'book' ? e ? '#D93636' : '#2F6FD0' : e ? '#E5577B' : '#74B3E8', how === 'book' ? e ? 1.8 : 1 : 1.1); });
           if (how === 'book') layout(rowText(ri)).l.forEach(function (q) { letter(q[0], L + 10 + q[1], base, 'dotted'); });
           else if (st !== 'none') { var n = Math.min(8, Math.max(1, Math.floor((room + GAP) / (lay.w + GAP)))), step = n > 1 ? (room - lay.w) / (n - 1) : 0;
-            for (var i = 0; i < n; i++) lay.l.forEach(function (q) { letter(q[0], L + 10 + i * step + q[1], base, ri === 0 && i === 0 ? 'solid' : st); }); }
+            for (var i = 0; i < n; i++) lay.l.forEach(function (q) { letter(q[0], L + 10 + i * step + q[1], base, i === 0 ? 'solid' : st); }); }
           top -= pitch(g / MM); } }
         line([[L, 60], [R, 60]], '#C9D1DE', 1); var x = L; [['V', '#1E5BB8', .667], ['i', '#1E5BB8', .278], ['d', '#1E5BB8', .611], ['y', '#1E5BB8', .556], ['a', '#1E5BB8', .556], ['P', '#E8456B', .667], ['l', '#F39A1E', .278], ['a', '#2E9E4F', .556], ['y', '#7B4CC9', .556]].forEach(function (q) { text(x, 38, q[0], 18, 1, q[1]); x += q[2] * 18; });
         text(R - tw('Free worksheets at vidyaplay.in', 11), 40, 'Free worksheets at vidyaplay.in', 11, 0, '#4A5568'); return o; }
