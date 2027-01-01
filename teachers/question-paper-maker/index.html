@@ -269,7 +269,8 @@
       function star(g, cx, cy, r) { var p = [], i, a, k; for (i = 0; i <= 10; i++) { k = i % 2 ? r * .45 : r; a = Math.PI / 2 + i * Math.PI / 5; p.push([cx + k * Math.cos(a), cy + k * Math.sin(a)]); } g.line(p, g.ink === NAVY ? '#D97F00' : g.ink, 1.3, 1); }
       function base(g, i, n, kid) { g.line([[ML, 54], [MR, 54]], g.ink, .9); if (kid) { g.text(ML, 34, 'I did it!', 12, 1); for (var k = 0; k < 3; k++) star(g, ML + 74 + k * 27, 38, 10); } else logo(g, ML, 33, 14);
         g.right(MR, 40, 'Free printable worksheets at vidyaplay.in', 8, 0, g.grey); g.right(MR, 29, (n > 1 ? 'Page ' + i + ' of ' + n + '  \u2022  ' : '') + '\u00A9 VidyaPlay', 8, 0, g.grey); return g.o; }
-      function school(g, t, y, z, w) { if (!t) { logo(g, ML, y, z); return; } if (pw(t, 11, 1) <= w) { g.text(ML, y, t, fit(t, z, 1, w), 1); return; }
+      function school(g, t, y, z, w) { if (/^_+$/.test(t)) { g.text(ML, y, 'School', 10); g.line([[ML + 38, y - 2], [ML + w - 10, y - 2]], g.ink, .9); return; }   // only ___ typed = a blank line to fill in by hand
+        if (!t) { logo(g, ML, y, z); return; } if (pw(t, 11, 1) <= w) { g.text(ML, y, t, fit(t, z, 1, w), 1); return; }
         var a = t.split(' '), b = []; while (a.length > 1 && pw(a.join(' '), 12, 1) > w) b.unshift(a.pop()); a = a.join(' '); b = b.join(' '); g.text(ML, y + 8, a, fit(a, 12, 1, w, 5), 1); if (b) g.text(ML, y - 8, b, fit(b, 12, 1, w, 5), 1); }   // a long school name goes on two lines
       function rows2(g, top, bot, y, h, part) { var n = top.length, cw = MW / n, a = (h - 56) * part, b = h - 56 - a;   // 56 = room between the boxes, so crossing lines stay clear
        

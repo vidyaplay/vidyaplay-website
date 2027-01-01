@@ -103,6 +103,7 @@
 .tc-chips a:hover,.tc-chips a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tc-note{background:#FFF7EC;border:2px solid #F39A1E;border-radius:18px;padding:14px 18px;margin:20px 0;text-align:left}
 .tc-note h2{margin:0 0 4px;font-size:21px;color:var(--navy)}.tc-note p{margin:0 0 6px}
+.tc-mail{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px;border-radius:14px;background:#1F7A3C;color:#fff;font-weight:800;font-size:18px;text-decoration:none}.tc-mail:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.tc-gift{border:2px solid #F39A1E}
 .tc-tip{margin:8px 0 0;font-size:16px;text-align:left}
 @media(min-width:800px){.tc-parts{grid-template-columns:1fr 1fr}}
 </style>
@@ -151,8 +152,22 @@
     <h1 class="page-title">Teachers' Corner</h1>
     <p class="page-intro">Free worksheets to print and phonics games to play in your Nursery or LKG class.</p>
     <p class="facts">Free · A4 PDF · No sign-up · Ages 2.5 to 5</p>
-    <nav class="jump-row" aria-label="Choose"><a href="#nursery" style="--tint:#E7F6EC;--accent:#23874A"><span aria-hidden="true">🖍️</span>Nursery sheets</a><a href="#lkg" style="--tint:#FDEBF1;--accent:#C8336A"><span aria-hidden="true">✏️</span>LKG sheets</a><a href="#play" style="--tint:#E8F1FD;--accent:#2A62C9"><span aria-hidden="true">🔤</span>Play in class</a><a href="#packs" style="--tint:#FFF4DC;--accent:#B57A00"><span aria-hidden="true">🖨️</span>Ready packs</a></nav>
-    <a class="season-banner" href="tracing-sheet-maker/">✏️ New: make your own tracing sheet <span>Type a letter, word, name or number, then print.</span></a>
+    <nav class="jump-row" aria-label="Choose"><a href="#make" style="--tint:#F1ECFB;--accent:#6A3FB5"><span aria-hidden="true">🛠️</span>Make your own</a><a href="#nursery" style="--tint:#E7F6EC;--accent:#23874A"><span aria-hidden="true">🖍️</span>Nursery sheets</a><a href="#lkg" style="--tint:#FDEBF1;--accent:#C8336A"><span aria-hidden="true">✏️</span>LKG sheets</a><a href="#play" style="--tint:#E8F1FD;--accent:#2A62C9"><span aria-hidden="true">🔤</span>Play in class</a><a href="#packs" style="--tint:#FFF4DC;--accent:#B57A00"><span aria-hidden="true">🖨️</span>Ready packs</a></nav>
+    <section class="subject-block tc-gift" id="gift" style="--tint:#FFF1D6;--accent:#B45F06">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">🎁</span><h2>New Year gift for teachers<span>3 LKG question papers, ready to print. Free.</span></h2></div>
+      <ul class="topic-list">
+        <li><a href="../downloads/VidyaPlay_LKG_English_Question_Paper_1.pdf"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/VidyaPlay_LKG_English_Question_Paper_1.webp" alt="" loading="lazy"></span><span class="topic-words"><b>LKG English paper</b><small>1 page + answers, PDF</small></span><span class="topic-go" aria-hidden="true">↓</span></a></li>
+        <li><a href="../downloads/VidyaPlay_LKG_Maths_Question_Paper_1.pdf"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/VidyaPlay_LKG_Maths_Question_Paper_1.webp" alt="" loading="lazy"></span><span class="topic-words"><b>LKG Maths paper</b><small>1 page + answers, PDF</small></span><span class="topic-go" aria-hidden="true">↓</span></a></li>
+        <li><a href="../downloads/VidyaPlay_LKG_EVS_Question_Paper_1.pdf"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/VidyaPlay_LKG_EVS_Question_Paper_1.webp" alt="" loading="lazy"></span><span class="topic-words"><b>LKG EVS paper</b><small>1 page + answers, PDF</small></span><span class="topic-go" aria-hidden="true">↓</span></a></li>
+      </ul>
+    </section>
+    <section class="subject-block" id="make" style="--tint:#F1ECFB;--accent:#6A3FB5">
+      <div class="subject-head"><span class="subject-icon" aria-hidden="true">🛠️</span><h2>Make your own sheets<span>Add your school name, then print</span></h2></div>
+      <ul class="topic-list">
+        <li><a href="question-paper-maker/"><span class="topic-thumb" aria-hidden="true">📝</span><span class="topic-words"><b>Question Paper Maker</b><small>LKG English, Maths and EVS, with answers.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+        <li><a href="tracing-sheet-maker/"><span class="topic-thumb" aria-hidden="true">✏️</span><span class="topic-words"><b>Tracing Sheet Maker</b><small>Type a letter, word, name or number.</small></span><span class="topic-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
     <section class="subject-block" id="nursery" style="--tint:#E7F6EC;--accent:#23874A">
       <div class="subject-head"><span class="subject-icon" aria-hidden="true">🖍️</span><h2>Nursery: print for class<span>Ages 2.5 to 4</span></h2></div>
       <ul class="topic-list">
@@ -210,10 +225,15 @@
         <li><a href="../downloads/VidyaPlay_LKG_Exam_Practice_Pack.pdf"><span class="topic-thumb" aria-hidden="true"><img src="../images/worksheets/P-MA-23.webp" alt="" loading="lazy"></span><span class="topic-words"><b>LKG: exam practice</b><small>20 pages, one PDF</small></span><span class="topic-go" aria-hidden="true">↓</span></a></li>
       </ul>
     </section>
+    <section class="tc-note" id="tell-us" style="background:#EAF6EE;border-color:#2E9E4F">
+      <h2>Teachers, tell us what you need</h2>
+      <p>Which sheet or question should we make next for your class?</p>
+      <p><a class="tc-mail" href="mailto:vidyaplay.contact@gmail.com?subject=Teachers%27%20Corner%3A%20my%20class%20needs&amp;body=Class%3A%20Nursery%20or%20LKG%0AWhat%20I%20need%3A%20">✉️ Write to us</a></p>
+      <p><small>Or write to vidyaplay.contact@gmail.com. Please do not send children's names or photos.</small></p>
+    </section>
     <section class="tc-note" id="use">
       <h2>Using the sheets in class</h2>
       <p>You may print our free sheets for the children in your own class. Please do not sell them, change them or upload them to another site. Packs from our shop are for home use only.</p>
-      <p>Need something for your class? Write to <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a>.</p>
     </section>
   </main>
 
