@@ -526,3 +526,15 @@ html { scroll-padding-top: 64px; }
 .video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: #7B4CC9; color: #fff; font-size: 38px; line-height: 84px; text-align: center; padding-left: 6px; box-sizing: border-box; box-shadow: 0 4px 14px rgba(19,35,74,.35); }
 .video-play:focus-visible { outline: 4px solid #F39A1E; outline-offset: -4px; }
 .video-note { font-size: 14px; color: #5A6580; margin: 6px 0 0; }
+
+/* Teachers: the two makers (1 Jan 2027) */
+.mk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+.mk { display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: 24px; color: #fff; text-decoration: none; overflow: hidden; }
+.mk-q { background: #6A3FB5; } .mk-t { background: #B3264F; }
+.mk-pic { flex: 0 0 128px; height: 172px; border-radius: 10px; overflow: hidden; background: #fff; transform: rotate(-3deg); box-shadow: 0 8px 20px rgba(0,0,0,.28); }
+.mk-pic img { display: block; width: 100%; height: auto; }
+.mk-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; font-size: 17px; line-height: 1.35; }
+.mk-txt b { font-size: 24px; line-height: 1.15; font-weight: 800; }
+.mk-txt i { font-style: normal; font-weight: 800; font-size: 18px; margin-top: 6px; padding: 9px 20px; border-radius: 999px; background: #FFD766; color: #13234A; }
+.mk:hover i { background: #FFE699; } .mk:focus-visible { outline: 4px solid #F39A1E; outline-offset: 3px; }
+@media (max-width: 759px) { .mk-grid { grid-template-columns: 1fr; gap: 12px; } .mk { padding: 14px; gap: 14px; } .mk-pic { flex-basis: 96px; height: 130px; } .mk-txt { font-size: 16px; } .mk-txt b { font-size: 21px; } .mk-txt i { font-size: 17px; padding: 8px 16px; } }
