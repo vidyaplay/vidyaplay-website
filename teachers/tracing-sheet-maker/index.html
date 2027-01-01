@@ -169,14 +169,14 @@
         if (school) { var z = 15; while (z > 8 && tw(school, z, 1) > R - L) z -= .5; text((W - tw(school, z, 1)) / 2, H - 46, school, z, 1, NAVY); }
         text(L, H - 78, 'Name', 12, 0, NAVY); line([[L + 38, H - 80], [R - 175, H - 80]], '#8C95A6', 1);
         text(R - 160, H - 78, 'Date', 12, 0, NAVY); line([[R - 128, H - 80], [R, H - 80]], '#8C95A6', 1);
-        text(L, H - 116, how === 'write' ? 'Trace and Write' : 'Trace', 24, 1, NAVY); text(L, H - 136, 'Finger first, then pencil. Start at each green dot.', 11.5, 0, '#4A5568');
+        text(L, H - 116, how === 'write' ? 'Trace and Write' : 'Trace', 24, 1, NAVY); text(L, H - 136, how === 'write' ? 'Trace from each green dot. Then write on the empty lines.' : 'Finger first, then pencil. Start at each green dot.', 11.5, 0, '#4A5568');
         function letter(ch, x0, base, style) { var seen = 'adgqu'.indexOf(ch) < 0 ? [] : null, first;
-          G[ch].forEach(function (s) { if (s.d) { if (style !== 'start') dot(x0 + s.d[0] * U, base + s.d[1] * U, 2.2, NAVY); return; }
+          G[ch].forEach(function (s) { if (s.d) { dot(x0 + s.d[0] * U, base + s.d[1] * U, 2.2, NAVY); return; }
             var p = s.p.map(function (q) { return [x0 + q[0] * U, base + q[1] * U]; }); first = first || p[0]; if (style === 'solid') line(p, NAVY, 3.2, 1);
             if (style === 'dotted') { var d = dashes(p, seen); d.forEach(function (q) { line(q, '#FFFFFF', 3.2); }); d.forEach(function (q) { line(q, '#2B3648', 1.8); }); } });
           dot(first[0], first[1], 2.7, GREEN); }
         var alone = how === 'write' ? Math.max(1, Math.floor(rows / 2)) : 0, top = TOP, room = R - L - 20;
-        for (var ri = 0; ri < rows; ri++) { var base = top - 2 * g, st = ri >= rows - alone ? (ri === rows - 1 && alone > 1 ? 'none' : 'start') : 'dotted'; o.push({ k: 'r', x: L, y: base, w: R - L, h: g, c: '#FFF4CC' });
+        for (var ri = 0; ri < rows; ri++) { var base = top - 2 * g, st = ri >= rows - alone ? 'none' : 'dotted'; o.push({ k: 'r', x: L, y: base, w: R - L, h: g, c: '#FFF4CC' });
           [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[L, top - i * g], [R, top - i * g]], e ? '#D93636' : '#2F6FD0', e ? 1.8 : 1); });
           if (st !== 'none') { var n = Math.min(8, Math.max(1, Math.floor((room + GAP) / (lay.w + GAP)))), step = n > 1 ? (room - lay.w) / (n - 1) : 0;
             for (var i = 0; i < n; i++) lay.l.forEach(function (q) { letter(q[0], L + 10 + i * step + q[1], base, ri === 0 && i === 0 ? 'solid' : st); }); }
