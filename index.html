@@ -21,8 +21,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 
   <!-- Our own styles -->
-  <link rel="stylesheet" href="style.css?v=11">
-  <link rel="stylesheet" href="home.css?v=3">
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="home.css?v=4">
 
   <!-- Main address of this page (helps Google: www and non-www are the same page) -->
   <link rel="canonical" href="https://vidyaplay.in/">
@@ -148,11 +148,18 @@
       <a href="play/phonics/">Phonics</a>
       <a href="play/">Play</a>
       <a href="shop/">Shop</a>
+      <a class="nav-teach" href="teachers/">Teachers</a>
       <a href="about/">About</a>
     </nav>
   </header>
 
   <main class="home">
+
+    <!-- Parent or teacher? (her ask 1 Jan 2027) -->
+    <section class="home-who" aria-labelledby="who">
+      <h2 id="who">Are you a parent or a teacher?</h2>
+      <div><a class="parent" href="#age"><span aria-hidden="true">🏠</span> I'm a Parent</a><a class="teacher" href="teachers/"><span aria-hidden="true">🏫</span> I'm a Teacher</a></div>
+    </section>
 
     <!-- First screen: what a parent wants right now -->
     <section class="home-hero">
@@ -193,6 +200,16 @@
         <li><a class="home-age lkg" href="lkg/"><h3>LKG</h3><p>Ages 3.5 to 5: letters, numbers and EVS.</p>
           <div class="home-chips"><span>Letters A to Z</span><span>Numbers 1 to 20</span><span>EVS</span><span>Brain games</span><span>Revision</span></div></a></li>
       </ul>
+    </section>
+
+    <!-- Teachers: the two makers -->
+    <section class="home-sec" id="teachers">
+      <h2>For teachers: make your own sheets</h2>
+      <div class="mk-grid">
+        <a class="mk mk-q" href="teachers/question-paper-maker/"><span class="mk-pic" aria-hidden="true"><img src="images/worksheets/teachers-question-paper-maker.webp" width="480" height="679" alt=""></span><span class="mk-txt"><b>Question Paper and Activity Maker</b><span>LKG English, Maths and EVS. With pictures and answers.</span><i>Make a paper</i></span></a>
+        <a class="mk mk-t" href="teachers/tracing-sheet-maker/"><span class="mk-pic" aria-hidden="true"><img src="images/worksheets/teachers-tracing-sheet-maker.webp" width="480" height="679" alt=""></span><span class="mk-txt"><b>Tracing Sheet Maker</b><span>Type a letter, word, name or number.</span><i>Make a tracing sheet</i></span></a>
+      </div>
+      <p class="home-new"><a href="teachers/">See everything in the Teachers' Corner</a></p>
     </section>
 
     <!-- The newest sheets (update every week) -->
@@ -311,7 +328,7 @@
   </main>
 
   <footer class="footer">
-    <p class="footer-links"><a href="about/">About</a> <a href="parents/">Parent's guide</a> <a href="privacy/">Privacy</a></p>
+    <p class="footer-links"><a href="about/">About</a> <a href="parents/">Parent's guide</a> <a href="teachers/">Teachers' Corner</a> <a href="privacy/">Privacy</a></p>
     <p>© 2026 VidyaPlay · <a href="mailto:vidyaplay.contact@gmail.com">vidyaplay.contact@gmail.com</a></p>
   </footer>
 
