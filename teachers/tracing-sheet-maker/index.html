@@ -139,7 +139,8 @@
       <select id="nt-rows"></select>
       <fieldset><legend>What should children do?</legend>
         <label><input type="radio" name="nt-do" value="trace" checked> Trace every row</label>
-        <label><input type="radio" name="nt-do" value="write"> Trace, then write alone</label></fieldset>
+        <label><input type="radio" name="nt-do" value="write"> Trace, then write alone</label>
+        <label><input type="radio" name="nt-do" value="book"> Trace one, write the rest</label></fieldset>
       <label for="nt-school">School or class name (if you like)</label>
       <input id="nt-school" type="text" maxlength="50" autocomplete="off" placeholder="Leave empty if not needed">
       <button id="nt-get" type="button">Download my sheet (PDF)</button>
@@ -160,25 +161,43 @@
         return out; }
       var cv = document.createElement('canvas').getContext('2d');
       function tw(s, z, b) { cv.font = (b ? '700 ' : '') + z + 'px Helvetica, Arial, sans-serif'; return cv.measureText(s).width; }
-      var TOP = H - 172, LOW = 78;   // the rows live between these two heights
+      var TOP = H - 172, LOW = 78, BOX = 120, RED = '#C2185B';   // the rows live between these two heights
       function pitch(g) { return 3 * g * MM + 20; }
-      function maxRows(g) { return Math.floor((TOP - LOW + 20) / pitch(g)); }
+      function maxRows(g, b) { return Math.floor(((b ? TOP - BOX - 14 : TOP) - LOW + 20) / pitch(g)); }
+      function models(t, how) { var k = t.split(' '); return how === 'book' && k.length < 3 && k.every(function (c) { return c.length === 1; }) ? k : []; }   // one or two single letters get a big model with numbered arrows, as in the school book
+      function start(p, u, mid, cut) { var out = [], skip = function (d) { var a = [], i, l; for (i = 1; i < p.length; i++) { l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d < l) { a = [[p[i - 1][0] + (p[i][0] - p[i - 1][0]) * d / l, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * d / l]].concat(p.slice(i)); break; } d -= l; } return a.length > 1 ? a : p; };
+        if (p.length > 2) { var xs = p.map(function (c) { return c[0]; }), ys = p.map(function (c) { return c[1]; }); if (Math.max.apply(0, xs) - Math.min.apply(0, xs) > .25 * u) mid = [(Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2]; } p = skip(cut); out = [p[0]]; var left = .42 * u, tot = 0, i, d, a, b; for (i = 1; i < p.length; i++) tot += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); left = Math.min(left, tot * .6);
+        for (i = 1; i < p.length && left > 0; i++) { a = p[i - 1]; b = p[i]; d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!d) continue; if (i > 1 && Math.abs(Math.atan2(Math.sin(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(a[1] - p[i - 2][1], a[0] - p[i - 2][0])), Math.cos(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(a[1] - p[i - 2][1], a[0] - p[i - 2][0])))) > .8) break; d = Math.min(1, left / d); out.push([a[0] + (b[0] - a[0]) * d, a[1] + (b[1] - a[1]) * d]); left -= d * Math.hypot(b[0] - a[0], b[1] - a[1]); }
+        var q = out[Math.floor(out.length / 2)], z = out[out.length - 1], tx = z[0] - out[0][0], ty = z[1] - out[0][1], side = (-ty * (q[0] - mid[0]) + tx * (q[1] - mid[1])); if (Math.abs(side) < .02 * u * u) side = tx > 0 ? -1 : 1;   // the arrow runs on the outer side; a middle bar gets it below
+        return out.map(function (c, j) { var e = out[Math.max(0, j - 1)], f = out[Math.min(out.length - 1, j + 1)], l = Math.hypot(f[0] - e[0], f[1] - e[1]) || 1, m = (side > 0 ? 8.5 : -8.5) / l; return [c[0] - (f[1] - e[1]) * m, c[1] + (f[0] - e[0]) * m]; }); }   // the first part of a stroke, moved a little aside
       function sheet(txt, g0, rows, how, school) {   // list of shapes, y up in points: used for the picture AND the PDF
         var o = [], lay = layout(txt), GAP = Math.max(26, .5 * U), g = U / 2;
         function line(p, c, w, cap) { o.push({ k: 'l', p: p, c: c, w: w, cap: cap || 0 }); } function dot(x, y, r, c) { o.push({ k: 'c', x: x, y: y, r: r, c: c }); } function text(x, y, s, z, b, c) { o.push({ k: 't', x: x, y: y, s: s, z: z, b: b, c: c }); }
         if (school) { var z = 15; while (z > 8 && tw(school, z, 1) > R - L) z -= .5; text((W - tw(school, z, 1)) / 2, H - 46, school, z, 1, NAVY); }
         text(L, H - 78, 'Name', 12, 0, NAVY); line([[L + 38, H - 80], [R - 175, H - 80]], '#8C95A6', 1);
         text(R - 160, H - 78, 'Date', 12, 0, NAVY); line([[R - 128, H - 80], [R, H - 80]], '#8C95A6', 1);
-        text(L, H - 116, how === 'write' ? 'Trace and Write' : 'Trace', 24, 1, NAVY); text(L, H - 136, how === 'write' ? 'Trace from each green dot. Then write on the empty lines.' : 'Finger first, then pencil. Start at each green dot.', 11.5, 0, '#4A5568');
+        text(L, H - 116, how === 'trace' ? 'Trace' : 'Trace and Write', 24, 1, NAVY); text(L, H - 136, how === 'book' ? (models(txt, how).length ? 'Follow the arrows. Trace the first one in each row, then write.' : 'Trace the first one in each row, then write.') : how === 'write' ? 'Trace from each green dot. Then write on the empty lines.' : 'Finger first, then pencil. Start at each green dot.', 11.5, 0, '#4A5568');
         function letter(ch, x0, base, style) { var seen = 'adgqu'.indexOf(ch) < 0 ? [] : null, first;
           G[ch].forEach(function (s) { if (s.d) { dot(x0 + s.d[0] * U, base + s.d[1] * U, 2.2, NAVY); return; }
             var p = s.p.map(function (q) { return [x0 + q[0] * U, base + q[1] * U]; }); first = first || p[0]; if (style === 'solid') line(p, NAVY, 3.2, 1);
             if (style === 'dotted') { var d = dashes(p, seen); d.forEach(function (q) { line(q, '#FFFFFF', 3.2); }); d.forEach(function (q) { line(q, '#2B3648', 1.8); }); } });
           dot(first[0], first[1], 2.7, GREEN); }
-        var alone = how === 'write' ? Math.max(1, Math.floor(rows / 2)) : 0, top = TOP, room = R - L - 20;
+        function model(ch, x, w) { var gm = 30, u = 2 * gm, b = box(ch), x0 = x + w / 2 - (b[0] + b[1]) / 2 * u, top = TOP - 15, base = top - 2 * gm, order = G[ch].map(function (s, i) { return i + 1; }), seen = [], mid = [x + w / 2, base + (/[A-Z0-9bdfhklt]/.test(ch) ? .5 : /[gpqy]/.test(ch) ? .05 : .25) * u];
+          o.push({ k: 'r', x: x + 10, y: base, w: w - 20, h: gm, c: '#FFF4CC' }); [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[x + 10, top - i * gm], [x + w - 10, top - i * gm]], e ? '#D93636' : '#2F6FD0', e ? 1.8 : 1); });
+          line([[x, TOP], [x + w, TOP], [x + w, TOP - BOX], [x, TOP - BOX], [x, TOP]], '#C9D1DE', 1.2);
+          G[ch].forEach(function (s) { if (s.d) { dot(x0 + s.d[0] * u, base + s.d[1] * u, 3.4, NAVY); text(x0 + s.d[0] * u + 8, base + s.d[1] * u - 3, String(order[G[ch].indexOf(s)]), 10, 1, RED); return; }
+            var p = s.p.map(function (q) { return [x0 + q[0] * u, base + q[1] * u]; }); dashes(p, seen).forEach(function (q) { line(q, '#2B3648', 2.6); }); });
+          var nums = []; G[ch].forEach(function (s) { if (s.d) return; var p = s.p.map(function (q) { return [x0 + q[0] * u, base + q[1] * u]; }), a, at, best = null;
+            [0, 4, 8, 12, 16, 20, 24].forEach(function (cut) { var c = start(p, u, mid, cut), e = c[1] || c[0], v = Math.atan2(e[1] - c[0][1], e[0] - c[0][0]), m = [c[0][0] - 7 * Math.cos(v), c[0][1] - 7 * Math.sin(v)], near = function (l, r) { return l.reduce(function (t, o) { return t + Math.max(0, r - Math.hypot(o[0] - m[0], o[1] - m[1])); }, 0); }, bad = 3 * near(nums, 9.5) + near(seen, 6) + cut * .05; if (best === null || bad < best) { best = bad; a = c; at = m; } });   // the number moves along its stroke until it is clear
+            nums.push(at); for (var k = 0; k < 5; k++) { var f = (a.length - 1) * k / 4, lo = Math.floor(f), hi = Math.ceil(f); nums.push([a[lo][0] + (a[hi][0] - a[lo][0]) * (f - lo), a[lo][1] + (a[hi][1] - a[lo][1]) * (f - lo)]); } var z = a[a.length - 1], y = a[a.length - 2] || a[0], t = Math.atan2(z[1] - y[1], z[0] - y[0]); line(a, RED, 1.1); [2.6, -2.6].forEach(function (k) { line([z, [z[0] + 5.5 * Math.cos(t + k), z[1] + 5.5 * Math.sin(t + k)]], RED, 1.1); });
+            text(at[0] - 2.8, at[1] - 3.6, String(order[G[ch].indexOf(s)]), 10, 1, RED); }); }
+        var big = models(txt, how), bw = big.length > 1 ? (R - L - 16) / 2 : 190; big.forEach(function (c, i) { model(c, big.length > 1 ? L + i * (bw + 16) : (W - bw) / 2, bw); });
+        function rowText(i) { if (big.length < 2) return txt; if (rows % 2 && i === rows - 1) return txt; var each = Math.ceil((rows - (rows > 3 && rows % 2 === 0 ? 2 : rows % 2)) / 2); return i < each ? big[0] : i < 2 * each ? big[1] : txt; }   // capital rows, small rows, then both together
+        var alone = how === 'write' ? Math.max(1, Math.floor(rows / 2)) : 0, top = big.length ? TOP - BOX - 14 : TOP, room = R - L - 20;
         for (var ri = 0; ri < rows; ri++) { var base = top - 2 * g, st = ri >= rows - alone ? 'none' : 'dotted'; o.push({ k: 'r', x: L, y: base, w: R - L, h: g, c: '#FFF4CC' });
           [0, 1, 2, 3].forEach(function (i) { var e = i === 0 || i === 3; line([[L, top - i * g], [R, top - i * g]], e ? '#D93636' : '#2F6FD0', e ? 1.8 : 1); });
-          if (st !== 'none') { var n = Math.min(8, Math.max(1, Math.floor((room + GAP) / (lay.w + GAP)))), step = n > 1 ? (room - lay.w) / (n - 1) : 0;
+          if (how === 'book') layout(rowText(ri)).l.forEach(function (q) { letter(q[0], L + 10 + q[1], base, 'dotted'); });
+          else if (st !== 'none') { var n = Math.min(8, Math.max(1, Math.floor((room + GAP) / (lay.w + GAP)))), step = n > 1 ? (room - lay.w) / (n - 1) : 0;
             for (var i = 0; i < n; i++) lay.l.forEach(function (q) { letter(q[0], L + 10 + i * step + q[1], base, ri === 0 && i === 0 ? 'solid' : st); }); }
           top -= pitch(g / MM); }
         line([[L, 60], [R, 60]], '#C9D1DE', 1); var x = L; [['V', '#1E5BB8', .667], ['i', '#1E5BB8', .278], ['d', '#1E5BB8', .611], ['y', '#1E5BB8', .556], ['a', '#1E5BB8', .556], ['P', '#E8456B', .667], ['l', '#F39A1E', .278], ['a', '#2E9E4F', .556], ['y', '#7B4CC9', .556]].forEach(function (q) { text(x, 38, q[0], 18, 1, q[1]); x += q[2] * 18; });
@@ -199,12 +218,12 @@
         return d + 'xref\n0 8\n0000000000 65535 f \n' + off.map(function (n) { return ('000000000' + n).slice(-10) + ' 00000 n \n'; }).join('') + 'trailer<</Size 8/Root 1 0 R/Info 7 0 R>>\nstartxref\n' + x + '\n%%EOF'; }
       function pick(n) { return document.querySelector('[name=' + n + ']:checked').value; }
       var now = null, chosen = 0;   // chosen = rows the teacher picked; 0 = fill the page
-      function fillRows(g) { var sel = $('nt-rows'), m = maxRows(g); sel.innerHTML = ''; for (var i = 2; i <= m; i++) sel.add(new Option(i + ' rows', i)); sel.value = chosen ? Math.min(chosen, m) : m; }
+      function fillRows(g, b) { var sel = $('nt-rows'), m = maxRows(g, b); sel.innerHTML = ''; for (var i = 2; i <= m; i++) sel.add(new Option(i + ' rows', i)); sel.value = chosen ? Math.min(chosen, m) : m; }
       function update() { var g = +pick('nt-size'), raw = $('nt-text').value, m = '', t = raw.replace(/[^A-Za-z0-9 ]/g, '').replace(/ +/g, ' ').trim();
         if (/[^A-Za-z0-9 ]/.test(raw)) { m = 'Only English letters and numbers work here. Please take out other signs.'; t = ''; }
         var use = g; U = 2 * use * MM; while (t && layout(t).w > R - L - 20 && use > 5) { use = Math.max(5, use - .5); U = 2 * use * MM; }
         if (t && layout(t).w > R - L - 20) { m = 'This is too long for one line. Please type less.'; t = ''; } else if (use < g && !m) m = 'Made a little smaller so it fits on one line.';
-        fillRows(use); var sr = $('nt-school').value, sc = sr.replace(/[\u2018\u2019]/g, "'").replace(/[^\x20-\x7E]/g, '').trim(); if (/[^\x20-\x7E\u2018\u2019]/.test(sr)) m = 'The school name works in English letters only.';
+        fillRows(use, models(t, pick('nt-do')).length); var sr = $('nt-school').value, sc = sr.replace(/[\u2018\u2019]/g, "'").replace(/[^\x20-\x7E]/g, '').trim(); if (/[^\x20-\x7E\u2018\u2019]/.test(sr)) m = 'The school name works in English letters only.';
         $('nt-msg').textContent = m; $('nt-get').disabled = !t; now = t ? sheet(t, use, +$('nt-rows').value, pick('nt-do'), sc) : null; $('nt-sheet').innerHTML = now ? svg(now) : ''; }
       ['nt-text', 'nt-school'].forEach(function (i) { $(i).addEventListener('input', update); }); $('nt-rows').addEventListener('change', function () { chosen = +this.value; update(); });
       [].forEach.call(document.querySelectorAll('.nt input[type=radio]'), function (r) { r.addEventListener('change', update); });
