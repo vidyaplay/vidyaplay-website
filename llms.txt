@@ -104,7 +104,7 @@ Good to know:
 - [LKG Maths: Learning numbers 1 to 10 Worksheets (Free PDF) | VidyaPlay](https://vidyaplay.in/lkg/maths/numbers-1-to-10/): Free printable LKG Maths worksheets: Learning numbers 1 to 10. A4 PDF, prints in black and white, ages 3.5 to 5.
 
 ## Early Coding (age 5 to 6)
-- [Free Coding Worksheets for Kids Age 5 to 6 | VidyaPlay](https://vidyaplay.in/early-coding-for-kids/): Free coding worksheets for kids age 5 to 6. Early coding without a screen: follow instructions, arrows, steps in order and grid puzzles. Printable A4 PDF.
+- [Free Coding Worksheets for Kids Age 5 to 6 | VidyaPlay](https://vidyaplay.in/early-coding/): Free coding worksheets for kids age 5 to 6. Early coding without a screen: follow instructions, arrows, steps in order and grid puzzles. Printable A4 PDF.
 
 ## Learning games (play in the browser)
 - [ABC Train: Alphabet Order Game for Kids | VidyaPlay](https://vidyaplay.in/play/abc-train/): Free alphabet game for LKG kids: which letter comes next? Tap it to add a carriage to the ABC train. Works on phones, no sign-up.
