@@ -70,14 +70,21 @@
 
   <script type="application/ld+json" data-seo="vidyaplay">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vidyaplay.in/"},{"@type":"ListItem","position":2,"name":"Early Coding","item":"https://vidyaplay.in/early-coding-for-kids/"}]}</script>
 <style>
-.ec-short{background:#FFF6E9;border:3px solid #F39A1E;border-radius:18px;padding:16px 20px;margin:16px 0;font-size:18px}.ec-short p{margin:0}
-.ec-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.ec-jump a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid #9DB9E6;color:var(--navy);font-weight:700;text-decoration:none}
-.ec-week{margin:26px 0 0;scroll-margin-top:70px}.ec-week h2,.ec-text h2{margin:0 0 4px;font-size:27px;line-height:1.2;font-weight:800;color:var(--navy)}
-.ec-week>p{margin:0 0 10px;font-size:18px}.ec-try{background:#EAF6EE;border-radius:16px;padding:12px 16px}
-.ec-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.ec-btns .button,.sheet-card .button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 16px;font-size:17px}
-.ec-week .btn-download{background:#1F7A3C}.ec-week .ec-bw{background:#fff;color:var(--navy);border:2px solid var(--navy)}.sheet-card .ec-bw{margin-top:8px}
-.ec-week a:focus-visible,.ec-jump a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.ec-week .sheet-grid{margin-bottom:8px}.ec-text{max-width:720px}.ec-text h2{margin-top:30px}.ec-text h3{margin:16px 0 2px;font-size:20px;color:var(--navy)}.ec-text p,.ec-text li{font-size:18px}.ec-text p{margin:0 0 8px}.ec-text a{color:var(--blue)}
+.ec-start{background:#FFF6E9;border:3px solid #F39A1E;border-radius:22px;padding:18px 20px;margin:16px 0 0;font-size:18px}.ec-start>p{margin:0 0 12px;max-width:760px}
+.ec-start h2,.ec-plan h2,.ec-week h2,.ec-text h2{margin:0 0 4px;font-size:27px;line-height:1.2;font-weight:800;color:var(--navy)}
+.ec-start ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px;max-width:760px}.ec-start li{counter-increment:s;position:relative;padding-left:50px;min-height:38px}
+.ec-start li::before{content:counter(s);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:20px;line-height:36px;text-align:center}
+.ec-start b{color:var(--navy);font-weight:800}.ec-first{display:flex;align-items:center;gap:16px;margin-top:10px}.ec-first>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ec-first img{width:84px;height:auto;border-radius:8px;border:1px solid #D5DEEE;background:#fff}.ec-first .button{background:#1F7A3C;font-size:20px;font-weight:800;padding:13px 20px}
+.ec-plain{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:17px}.ec-start .ec-stuck{margin:16px 0 0;background:#fff;border-radius:14px;padding:12px 16px}
+.ec-plan{margin:26px 0 0}.ec-plan p{margin:0;font-size:18px;max-width:760px}
+.ec-week{margin:20px 0 0;scroll-margin-top:70px}.ec-week p{font-size:18px;margin:0 0 10px}.ec-week .sheet-text{font-size:16px}.ec-week p.ec-try{background:#EAF6EE;border-radius:16px;padding:12px 16px}
+.ec-tag{display:inline-block;margin:0 0 4px;padding:3px 14px;border-radius:999px;background:#1F7A3C;color:#fff;font-weight:700;font-size:16px}.ec-all a{color:var(--blue);font-weight:700;display:inline-block;padding:8px 2px}
+.ec-week details{border:2px solid #D5DEEE;border-radius:18px;padding:0 16px}.ec-week details[open]{padding-bottom:10px}.ec-week summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;list-style:none}.ec-week summary::-webkit-details-marker{display:none}
+.ec-week summary h2{flex:1;margin:0;font-size:20px}.ec-week summary span{color:#5B6478;font-size:16px;white-space:nowrap}.ec-week summary::after{content:"+";font-size:28px;font-weight:800;line-height:1;color:var(--blue)}.ec-week details[open] summary::after{content:"\2212"}
+.sheet-card .button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 16px;font-size:17px;background:#fff}.sheet-card .ec-col{color:#1F7A3C;border:2px solid #1F7A3C}.sheet-card .ec-bw{color:var(--navy);border:2px solid #9AA6BC;margin-top:8px}
+.ec-week a:focus-visible,.ec-start a:focus-visible,.ec-week summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ec-week .sheet-grid{margin-bottom:12px}.ec-text{max-width:720px}.ec-text h2{margin-top:30px}.ec-text h3{margin:16px 0 2px;font-size:20px;color:var(--navy)}.ec-text p,.ec-text li{font-size:18px}.ec-text p{margin:0 0 8px}.ec-text a{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -129,170 +136,170 @@
     <h1 class="page-title">Early Coding for Kids: Screen-Free Activities and Worksheets</h1>
     <p class="page-intro">Free printable coding worksheets for age 5 to 6. No computer, no tablet, no sign-up.</p>
 
-    <div class="ec-short"><p><strong>What is early coding?</strong> Coding means giving clear instructions in the right order. Children can learn this with a pencil, arrows and simple puzzles, long before they use a computer.</p></div>
+    <section class="ec-start" aria-labelledby="start">
+      <h2 id="start">Start here: your first day</h2>
+      <p>Coding means giving clear instructions in the right order. At this age, children learn it with play and paper. You do not need to know coding.</p>
+      <ol>
+        <li><b>Play first, 2 minutes.</b> Say: "Stand up. Clap. Sit down." Your child does all three in order. That is the first idea of coding!</li>
+        <li><b>Print the first sheet.</b> Keep a pencil and crayons ready.
+          <span class="ec-first"><img src="../images/worksheets/EC-B01.webp" width="720" height="1018" alt=""><span><a class="button btn-download" href="../downloads/EC-B01_Follow_My_Instruction.pdf" download>Get the first sheet</a>
+          <a class="ec-plain" href="../downloads/EC-B01_Follow_My_Instruction_Black_and_White.pdf" download>or in black and white</a></span></span></li>
+        <li><b>Sit together.</b> Read one instruction aloud. Let your child do it. Then read the next one.</li>
+        <li><b>Stop and say "Well done!"</b> One sheet is enough, about 10 to 15 minutes. Do the next sheet another day.</li>
+      </ol>
+      <p class="ec-stuck"><strong>If your child is stuck:</strong> say "Show me with your finger", and do the first one together. A mistake is fine. Ask "Shall we try again?"</p>
+    </section>
 
-    <p class="facts">12 worksheets · 4 weeks · 3 sheets a week · 10 to 15 minutes each · A4 PDF in colour or black and white outline</p>
-
-    <nav class="ec-jump" aria-label="Choose a week">
-      <a href="#week-1">Week 1: Following instructions</a>
-      <a href="#week-2">Week 2: Arrows and directions</a>
-      <a href="#week-3">Week 3: Steps in order</a>
-      <a href="#week-4">Week 4: Moving on a grid</a>
-    </nav>
+    <div class="ec-plan">
+      <h2>After the first day</h2>
+      <p>Do 3 sheets a week, in order. Finish Week 1, then open Week 2. The sheets get a little harder each week.</p>
+    </div>
 
     <section class="ec-week" id="week-1" aria-labelledby="w1">
+      <span class="ec-tag">Begin with this week</span>
       <h2 id="w1">Week 1: Following instructions</h2>
       <p>Coding starts with one clear instruction at a time.</p>
-      <div class="ec-btns">
-        <a class="button btn-download" href="../downloads/EC-Week_1_Instructions.pdf" download>Week 1, all 3 sheets: colour</a>
-        <a class="button ec-bw" href="../downloads/EC-Week_1_Instructions_Black_and_White.pdf" download>Week 1: black and white</a>
-      </div>
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B01.webp" width="720" height="1018" alt="Coding worksheet Follow My Instruction: circle, tick, colour and draw a line">
-          <span class="sheet-code">Worksheet 1 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 1 · your first sheet</span>
           <h3 class="sheet-title">Follow My Instruction</h3>
           <p class="sheet-text">Circle the bus, tick the mango, colour the star and draw a line. One instruction at a time.</p>
-          <a class="button btn-download" href="../downloads/EC-B01_Follow_My_Instruction.pdf" download aria-label="Download Follow My Instruction in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B01_Follow_My_Instruction.pdf" download aria-label="Download Follow My Instruction in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B01_Follow_My_Instruction_Black_and_White.pdf" download aria-label="Download Follow My Instruction in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B02.webp" width="720" height="1018" alt="Coding worksheet What Comes First?: number three pictures in order">
-          <span class="sheet-code">Worksheet 2 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 2</span>
           <h3 class="sheet-title">What Comes First?</h3>
           <p class="sheet-text">Number the pictures 1, 2, 3: a chick grows up, my morning, put on my shoe, from cow to curd.</p>
-          <a class="button btn-download" href="../downloads/EC-B02_What_Comes_First.pdf" download aria-label="Download What Comes First? in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B02_What_Comes_First.pdf" download aria-label="Download What Comes First? in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B02_What_Comes_First_Black_and_White.pdf" download aria-label="Download What Comes First? in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B03.webp" width="720" height="1018" alt="Coding worksheet Do What I Say: draw the missing parts of a house and a robot">
-          <span class="sheet-code">Worksheet 3 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 3</span>
           <h3 class="sheet-title">Do What I Say</h3>
           <p class="sheet-text">Follow three steps to finish a house, then three steps to finish a robot.</p>
-          <a class="button btn-download" href="../downloads/EC-B03_Do_What_I_Say.pdf" download aria-label="Download Do What I Say in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B03_Do_What_I_Say.pdf" download aria-label="Download Do What I Say in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B03_Do_What_I_Say_Black_and_White.pdf" download aria-label="Download Do What I Say in black and white, PDF">Black and white PDF</a>
         </li>
       </ul>
-      <p class="ec-try"><strong>Play it without paper:</strong> Say three commands: stand up, clap, sit down. Your child does them in order. Then swap, and let your child give the commands to you.</p>
+      <p class="ec-try"><strong>Play it without paper:</strong> Play the three commands game again, but swap. Now your child says the commands and you do them.</p>
+      <p class="ec-all">Print all 3 sheets of Week 1 together: <a href="../downloads/EC-Week_1_Instructions.pdf" download>colour</a> or <a href="../downloads/EC-Week_1_Instructions_Black_and_White.pdf" download>black and white</a>.</p>
     </section>
 
     <section class="ec-week" id="week-2" aria-labelledby="w2">
-      <h2 id="w2">Week 2: Arrows and directions</h2>
+      <details>
+      <summary><h2 id="w2">Week 2: Arrows and directions</h2><span>3 sheets</span></summary>
       <p>Each arrow means one move: up, down, left or right.</p>
-      <div class="ec-btns">
-        <a class="button btn-download" href="../downloads/EC-Week_2_Directions.pdf" download>Week 2, all 3 sheets: colour</a>
-        <a class="button ec-bw" href="../downloads/EC-Week_2_Directions_Black_and_White.pdf" download>Week 2: black and white</a>
-      </div>
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B04.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Learn the Four Arrows: trace and draw up, down, left and right arrows">
-          <span class="sheet-code">Worksheet 4 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 4</span>
           <h3 class="sheet-title">Learn the Four Arrows</h3>
           <p class="sheet-text">Say, point and trace up, down, left and right. Then draw the arrow that takes each animal to its food or home.</p>
-          <a class="button btn-download" href="../downloads/EC-B04_Learn_the_Four_Arrows.pdf" download aria-label="Download Learn the Four Arrows in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B04_Learn_the_Four_Arrows.pdf" download aria-label="Download Learn the Four Arrows in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B04_Learn_the_Four_Arrows_Black_and_White.pdf" download aria-label="Download Learn the Four Arrows in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B05.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Follow the Arrows: follow arrow codes on small grids">
-          <span class="sheet-code">Worksheet 5 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 5</span>
           <h3 class="sheet-title">Follow the Arrows</h3>
           <p class="sheet-text">Move a finger one square for each arrow. Circle the picture where the animal stops.</p>
-          <a class="button btn-download" href="../downloads/EC-B05_Follow_the_Arrows.pdf" download aria-label="Download Follow the Arrows in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B05_Follow_the_Arrows.pdf" download aria-label="Download Follow the Arrows in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B05_Follow_the_Arrows_Black_and_White.pdf" download aria-label="Download Follow the Arrows in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B06.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Help the Animal Reach Its Food: draw arrows to take animals to their food">
-          <span class="sheet-code">Worksheet 6 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 6</span>
           <h3 class="sheet-title">Help the Animal Reach Its Food</h3>
           <p class="sheet-text">Draw one arrow for each move, so the crow, goat, pigeon and elephant can eat.</p>
-          <a class="button btn-download" href="../downloads/EC-B06_Help_the_Animal_Reach_Its_Food.pdf" download aria-label="Download Help the Animal Reach Its Food in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B06_Help_the_Animal_Reach_Its_Food.pdf" download aria-label="Download Help the Animal Reach Its Food in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B06_Help_the_Animal_Reach_Its_Food_Black_and_White.pdf" download aria-label="Download Help the Animal Reach Its Food in black and white, PDF">Black and white PDF</a>
         </li>
       </ul>
       <p class="ec-try"><strong>Play it without paper:</strong> Draw four arrows on paper and put them on the floor. Your child takes one step for each arrow.</p>
+      <p class="ec-all">Print all 3 sheets of Week 2 together: <a href="../downloads/EC-Week_2_Directions.pdf" download>colour</a> or <a href="../downloads/EC-Week_2_Directions_Black_and_White.pdf" download>black and white</a>.</p>
+      </details>
     </section>
 
     <section class="ec-week" id="week-3" aria-labelledby="w3">
-      <h2 id="w3">Week 3: Steps in order</h2>
+      <details>
+      <summary><h2 id="w3">Week 3: Steps in order</h2><span>3 sheets</span></summary>
       <p>The same steps in a different order can give a different result.</p>
-      <div class="ec-btns">
-        <a class="button btn-download" href="../downloads/EC-Week_3_Order.pdf" download>Week 3, all 3 sheets: colour</a>
-        <a class="button ec-bw" href="../downloads/EC-Week_3_Order_Black_and_White.pdf" download>Week 3: black and white</a>
-      </div>
-      <p>One sheet is for cutting, so print Week 3 on <strong>one side only</strong>.</p>
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B07.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Build the Tower: match steps to shape towers">
-          <span class="sheet-code">Worksheet 7 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 7</span>
           <h3 class="sheet-title">Build the Tower</h3>
           <p class="sheet-text">Match the two steps to the right tower. Then draw your own towers, step by step.</p>
-          <a class="button btn-download" href="../downloads/EC-B07_Build_the_Tower.pdf" download aria-label="Download Build the Tower in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B07_Build_the_Tower.pdf" download aria-label="Download Build the Tower in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B07_Build_the_Tower_Black_and_White.pdf" download aria-label="Download Build the Tower in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B08.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Put the Steps in Order: cut and paste steps for lemon juice and a sandwich">
-          <span class="sheet-code">Worksheet 8 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 8</span>
           <h3 class="sheet-title">Put the Steps in Order</h3>
           <p class="sheet-text">Cut out six cards. Paste them in order to make lemon juice and a tomato sandwich. <strong>Print on one side only.</strong></p>
-          <a class="button btn-download" href="../downloads/EC-B08_Put_the_Steps_in_Order.pdf" download aria-label="Download Put the Steps in Order in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B08_Put_the_Steps_in_Order.pdf" download aria-label="Download Put the Steps in Order in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B08_Put_the_Steps_in_Order_Black_and_White.pdf" download aria-label="Download Put the Steps in Order in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B09.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Find the Missing Step: choose the missing step for an ice cream, car, kite and fish">
-          <span class="sheet-code">Worksheet 9 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 9</span>
           <h3 class="sheet-title">Find the Missing Step</h3>
           <p class="sheet-text">Look at the finished picture. Which step is missing? Write A or B.</p>
-          <a class="button btn-download" href="../downloads/EC-B09_Find_the_Missing_Step.pdf" download aria-label="Download Find the Missing Step in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B09_Find_the_Missing_Step.pdf" download aria-label="Download Find the Missing Step in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B09_Find_the_Missing_Step_Black_and_White.pdf" download aria-label="Download Find the Missing Step in black and white, PDF">Black and white PDF</a>
         </li>
       </ul>
       <p class="ec-try"><strong>Play it without paper:</strong> Put three arrow cards in a row and move a toy the same way. Then change the order of the cards. Does the toy stop in the same place?</p>
+      <p class="ec-all">Print all 3 sheets of Week 3 together: <a href="../downloads/EC-Week_3_Order.pdf" download>colour</a> or <a href="../downloads/EC-Week_3_Order_Black_and_White.pdf" download>black and white</a>. One sheet is for cutting, so print on <strong>one side only</strong>.</p>
+      </details>
     </section>
 
     <section class="ec-week" id="week-4" aria-labelledby="w4">
-      <h2 id="w4">Week 4: Moving on a grid</h2>
+      <details>
+      <summary><h2 id="w4">Week 4: Moving on a grid</h2><span>3 sheets</span></summary>
       <p>A grid has rows and columns. Move one square at a time.</p>
-      <div class="ec-btns">
-        <a class="button btn-download" href="../downloads/EC-Week_4_Grid.pdf" download>Week 4, all 3 sheets: colour</a>
-        <a class="button ec-bw" href="../downloads/EC-Week_4_Grid_Black_and_White.pdf" download>Week 4: black and white</a>
-      </div>
       <ul class="sheet-grid">
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B10.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Find the Square: find rows, columns and squares on a grid">
-          <span class="sheet-code">Worksheet 10 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 10</span>
           <h3 class="sheet-title">Find the Square</h3>
           <p class="sheet-text">Colour a row and a column, count the moves, and write where each picture is, like B 3.</p>
-          <a class="button btn-download" href="../downloads/EC-B10_Find_the_Square.pdf" download aria-label="Download Find the Square in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B10_Find_the_Square.pdf" download aria-label="Download Find the Square in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B10_Find_the_Square_Black_and_White.pdf" download aria-label="Download Find the Square in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B11.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Find the Right Code: test three arrow codes and tick the one that works">
-          <span class="sheet-code">Worksheet 11 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 11</span>
           <h3 class="sheet-title">Find the Right Code</h3>
           <p class="sheet-text">Try three codes with a finger. Tick the one that takes the dog home and the cat to the milk.</p>
-          <a class="button btn-download" href="../downloads/EC-B11_Find_the_Right_Code.pdf" download aria-label="Download Find the Right Code in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B11_Find_the_Right_Code.pdf" download aria-label="Download Find the Right Code in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B11_Find_the_Right_Code_Black_and_White.pdf" download aria-label="Download Find the Right Code in black and white, PDF">Black and white PDF</a>
         </li>
         <li class="sheet-card">
           <img src="../images/worksheets/EC-B12.webp" width="720" height="1018" loading="lazy" alt="Coding worksheet Help the Cat: a coding maze: take the cat around the puddles">
-          <span class="sheet-code">Worksheet 12 · Age 5 to 6</span>
+          <span class="sheet-code">Sheet 12</span>
           <h3 class="sheet-title">Help the Cat</h3>
           <p class="sheet-text">Go around the puddles to the fish and the hat. Write the code with arrows.</p>
-          <a class="button btn-download" href="../downloads/EC-B12_Help_the_Cat.pdf" download aria-label="Download Help the Cat in colour, PDF">Colour PDF</a>
+          <a class="button ec-col" href="../downloads/EC-B12_Help_the_Cat.pdf" download aria-label="Download Help the Cat in colour, PDF">Colour PDF</a>
           <a class="button ec-bw" href="../downloads/EC-B12_Help_the_Cat_Black_and_White.pdf" download aria-label="Download Help the Cat in black and white, PDF">Black and white PDF</a>
         </li>
       </ul>
       <p class="ec-try"><strong>Play it without paper:</strong> Make a 4 by 4 grid on the floor with chalk or tape. Call out the moves, and let your child walk them.</p>
+      <p class="ec-all">Print all 3 sheets of Week 4 together: <a href="../downloads/EC-Week_4_Grid.pdf" download>colour</a> or <a href="../downloads/EC-Week_4_Grid_Black_and_White.pdf" download>black and white</a>.</p>
+      </details>
     </section>
 
     <div class="ec-text">
-    <h2>How to use the sheets</h2>
+    <h2>Good to know</h2>
     <ul>
-      <li>Start with Week 1. The sheets get a little harder each week.</li>
-      <li>Do one sheet at a time, about 10 to 15 minutes.</li>
-      <li>Read the note for parents at the top. Let your child show the way with a finger first, then use a pencil.</li>
-      <li>If an answer is wrong, ask "Where did it go wrong?" and try again. Finding a mistake is part of coding.</li>
-      <li>Print on A4 paper. The answers are in small print at the bottom.</li>
+      <li>Each sheet has a short note for you at the top, and the answers in small print at the bottom.</li>
+      <li>Print on A4 paper, in colour or black and white.</li>
+      <li>If a sheet is too hard, go back to an easier one and try again next week.</li>
     </ul>
 
     <h2>What comes next</h2>
