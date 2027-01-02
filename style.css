@@ -538,3 +538,18 @@ html { scroll-padding-top: 64px; }
 .mk-txt i { font-style: normal; font-weight: 800; font-size: 18px; margin-top: 6px; padding: 9px 20px; border-radius: 999px; background: #FFD766; color: #13234A; }
 .mk:hover i { background: #FFE699; } .mk:focus-visible { outline: 4px solid #F39A1E; outline-offset: 3px; }
 @media (max-width: 759px) { .mk-grid { grid-template-columns: 1fr; gap: 12px; } .mk { padding: 14px; gap: 14px; } .mk-pic { flex-basis: 96px; height: 130px; } .mk-txt { font-size: 16px; } .mk-txt b { font-size: 21px; } .mk-txt i { font-size: 17px; padding: 8px 16px; } }
+
+/* ===== Search button (add_search.py) ===== */
+.search-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 8px; padding: 0 16px; min-height: 40px;
+  border: 2px solid var(--blue); border-radius: 999px; color: var(--blue); background: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; }
+.search-btn:hover { background: #E8EFFA; }
+.search-btn[aria-current="page"] { background: #E8EFFA; }
+.search-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 879px) {            /* phones and tablets: top row = logo, Search, Teachers */
+  .search-btn { position: absolute; top: 6px; right: 117px; margin: 0; padding: 0 12px; }
+}
+@media (max-width: 345px), (min-width: 880px) and (max-width: 959px) {            /* little room: only the picture of the glass */
+  .search-btn { padding: 0 10px; }
+  .search-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* ===== end search button ===== */
